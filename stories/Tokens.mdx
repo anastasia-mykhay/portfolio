@@ -11,6 +11,7 @@ export const textPairs = [
   ["link-hover", "canvas-dark"],
   ["text", "accent"],
   ["accent", "canvas-dark"],
+  ["error", "canvas-dark"],
   ["text", "project-miri"],
   ["text", "project-rentflow"],
   ["text", "project-studio"],
@@ -176,6 +177,11 @@ export const ContrastTable = ({ pairs, mode = "text" }) => {
     subtitle="link-hover, accent"
     colors={{ "link-hover": "var(--color-link-hover)", accent: "var(--color-accent)" }}
   />
+  <ColorItem
+    title="Помилки"
+    subtitle="error: лише на canvas-dark"
+    colors={{ error: "var(--color-error)" }}
+  />
 </ColorPalette>
 
 ## Контраст пар
@@ -288,6 +294,7 @@ export const ContrastTable = ({ pairs, mode = "text" }) => {
     ["control", "rounded-control"],
     ["card", "rounded-card"],
     ["image", "rounded-image"],
+    ["field", "rounded-field"],
   ].map(([name, cls]) => (
     <div key={name} className="flex flex-col items-start gap-2">
       <div className={`${cls} h-16 w-32 border border-text bg-project-miri`} />
