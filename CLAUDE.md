@@ -83,12 +83,13 @@
 
 ## Компоненти
 
-Лежать у `components/`. Бери готовий замість нового. Пропси, поведінка й приклади: у Storybook. Полів форм у проєкті зараз немає.
+Лежать у `components/`. Бери готовий замість нового. Пропси, поведінка й приклади: у Storybook.
 
 | Компонент | Для чого | Варіанти й стани |
 | --- | --- | --- |
 | `BackToTop` | кнопка «Back to top», лише у футері на `canvas-dark` | default, hover, focus-visible, коротко після кліку (кільце вгорі) |
 | `Button` | кнопка дії або посилання-кнопка, на `canvas` і `canvas-dark` (проп `background`) | `primary`, `secondary`; `md`, `lg`; default, hover, focus-visible, disabled з поясненням |
+| `FormField` | поле форми з міткою, підказкою й помилкою, лише на `canvas-dark`; проп `id` для посилань зі зведення помилок, `autoComplete` | однорядкове (`text`, `email`) і `multiline`; default, focus-visible, filled, error (з прихованим префіксом «Error:») |
 | `NavLink` | посилання меню у верхній смузі hero, лише на `canvas-dark` | default, hover, focus-visible |
 | `Pill` | плашка-тег на картках проєктів | один варіант, неінтерактивна |
 | `Marker` | декоративна крапка-маркер перед текстом | `hollow`, `filled`; неінтерактивна |
