@@ -17,7 +17,7 @@ type ButtonProps = {
   onClick?: () => void;
   /** Вимкнена кнопка: лишається у фокусі (aria-disabled) і показує пояснення. */
   disabled?: boolean;
-  /** Пояснення під вимкненою кнопкою: чому вона не працює і що зробити. */
+  /** Пояснення під вимкненою кнопкою: чому вона не працює і що зробити. Порожній рядок прибирає його, коли причину вже називає текст кнопки («Sending…»). */
   disabledHint?: string;
 };
 
@@ -76,14 +76,16 @@ export function Button({
         <button
           type="button"
           aria-disabled="true"
-          aria-describedby={hintId}
+          aria-describedby={disabledHint ? hintId : undefined}
           className={`${shared} ${look} cursor-not-allowed`}
         >
           {children}
         </button>
-        <span id={hintId} className={`text-center text-small ${colors.hint}`}>
-          {disabledHint}
-        </span>
+        {disabledHint && (
+          <span id={hintId} className={`text-center text-small ${colors.hint}`}>
+            {disabledHint}
+          </span>
+        )}
       </span>
     );
   }

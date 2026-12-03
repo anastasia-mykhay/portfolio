@@ -13,7 +13,7 @@ type FormFieldProps = {
   multiline?: boolean;
   /** Підказка браузеру, чим заповнити поле, наприклад «name» або «email». */
   autoComplete?: string;
-  /** Вимога під полем, наприклад «Up to 1,000 characters». */
+  /** Вимога під полем, наприклад «Up to 1,000 characters». Поки є помилка, її місце займає помилка. */
   hint?: string;
   /** Текст помилки. З ним поле переходить у стан помилки. */
   error?: string;
@@ -37,9 +37,7 @@ export function FormField({
   const fieldId = id ?? generatedId;
   const errorId = `${fieldId}-error`;
   const hintId = `${fieldId}-hint`;
-  const describedBy = [error && errorId, hint && hintId]
-    .filter(Boolean)
-    .join(" ");
+  const describedBy = error ? errorId : hint ? hintId : undefined;
 
   const control = {
     id: fieldId,
@@ -47,7 +45,7 @@ export function FormField({
     autoComplete,
     defaultValue,
     "aria-invalid": error ? true : undefined,
-    "aria-describedby": describedBy || undefined,
+    "aria-describedby": describedBy,
     className: `w-full rounded-field bg-transparent px-4 py-3 text-body text-text-on-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-dark ${
       error ? "border-2 border-error" : "border border-text-muted-on-dark"
     }`,
@@ -58,7 +56,13 @@ export function FormField({
       <label htmlFor={fieldId} className="text-small">
         {label}
       </label>
-      {error && (
+      {multiline ? (
+        <textarea {...control} rows={5} className={`${control.className} resize-y`} />
+      ) : (
+        <input {...control} type={type} />
+      )}
+      {/* Під полем: помилка, а без неї підказка. */}
+      {error ? (
         <p id={errorId} className="flex gap-2 text-small text-error">
           {/* Іконка разом із текстом: колір не єдиний сигнал помилки. */}
           <span aria-hidden="true" className="flex h-lh shrink-0 items-center">
@@ -77,16 +81,12 @@ export function FormField({
             {error}
           </span>
         </p>
-      )}
-      {multiline ? (
-        <textarea {...control} rows={5} className={`${control.className} resize-y`} />
       ) : (
-        <input {...control} type={type} />
-      )}
-      {hint && (
-        <p id={hintId} className="text-small text-text-muted-on-dark">
-          {hint}
-        </p>
+        hint && (
+          <p id={hintId} className="text-small text-text-muted-on-dark">
+            {hint}
+          </p>
+        )
       )}
     </div>
   );

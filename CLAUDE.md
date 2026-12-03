@@ -7,7 +7,7 @@
 Портфоліо UI/UX-дизайну: головна (hero, проєкти, контакт) і, за планом, сторінка на кожен проєкт (ще не зроблені, структуру не вирішено). Тексти сайту лише англійською. Факти про проєкти (ролі, статуси, тестування) бери з плану сайту, не вигадуй.
 
 - Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript, Tailwind CSS 4, Storybook 10. Імпорти через `@/`.
-- `app/`: сторінки (`page.tsx`) і секції головної (`ProjectsSection.tsx`, `SiteFooter.tsx`), `layout.tsx`, `globals.css` (токени), `fonts.ts`.
+- `app/`: сторінки (`page.tsx`) і секції головної (`ProjectsSection.tsx`, `ContactSection.tsx`, `SiteFooter.tsx` та інші), контактна форма (`ContactForm.tsx`, серверна функція `contactAction.ts`; листа вона ще не надсилає), `layout.tsx`, `globals.css` (токени), `fonts.ts`.
 - `components/`: компоненти, поруч історії `*.stories.tsx`. `stories/Tokens.mdx`: сторінка токенів.
 - `assets/`: картинки. Їх імпортують (`import miriHome from "@/assets/miri-home.png"`) і показують через `next/image`. Виняток: `app/favicon.ico`.
 - Команди: `npm run dev` (сайт, порт 3000), `npm run lint`, `npm run build` (спершу Storybook у `public/storybook`, потім сайт: збірка Next.js з перевіркою типів), `npm run storybook`, `npm run build-storybook`. Тестів немає.
@@ -43,10 +43,10 @@
 | --- | --- |
 | `text-display-xl` | заголовок hero |
 | `text-display-l` | заголовок «Projects» |
-| `text-display-m` | назва картки й велика фраза в «How I work» та «About me» |
+| `text-display-m` | назва картки, велика фраза в «How I work» та «About me», заголовок «Contact me» |
 | `text-display-s` | підзаголовок картки й окремий підзаголовок на сторінках кейсів |
 | `text-email` | лише email у футері: 20–84 px, трекінг -0.03em; підібраний, щоб адреса на 26 символів стояла в один рядок |
-| `text-step` | лише назва кроку в «How I work»: 24–36 px |
+| `text-step` | лише назва кроку в «How I work» й повідомлення про успіх контактної форми до `lg`: 24–36 px. Від `lg` це повідомлення має `lg:text-display-s`, щоб стояти в два рядки: виняток із правила про `display-*` лише тут |
 | `text-body-l` | лише текст кроку в «How I work»: 18–20 px |
 | `text-body` | основний текст |
 | `text-label` | мітки: меню, мета картки, нижні смуги |
@@ -88,8 +88,8 @@
 | Компонент | Для чого | Варіанти й стани |
 | --- | --- | --- |
 | `BackToTop` | кнопка «Back to top», лише у футері на `canvas-dark` | default, hover, focus-visible, коротко після кліку (кільце вгорі) |
-| `Button` | кнопка дії або посилання-кнопка, на `canvas` і `canvas-dark` (проп `background`) | `primary`, `secondary`; `md`, `lg`; default, hover, focus-visible, disabled з поясненням |
-| `FormField` | поле форми з міткою, підказкою й помилкою, лише на `canvas-dark`; проп `id` для посилань зі зведення помилок, `autoComplete` | однорядкове (`text`, `email`) і `multiline`; default, focus-visible, filled, error (з прихованим префіксом «Error:») |
+| `Button` | кнопка дії або посилання-кнопка, на `canvas` і `canvas-dark` (проп `background`) | `primary`, `secondary`; `md`, `lg`; default, hover, focus-visible, disabled з поясненням (без нього лише тоді, коли причину називає текст кнопки, «Sending…») |
+| `FormField` | поле форми з міткою, підказкою й помилкою, лише на `canvas-dark`; проп `id` для посилань зі зведення помилок, `autoComplete` | однорядкове (`text`, `email`) і `multiline`; default, focus-visible, filled, error (під полем замість підказки, з прихованим префіксом «Error:») |
 | `NavLink` | посилання меню у верхній смузі hero, лише на `canvas-dark` | default, hover, focus-visible |
 | `Pill` | плашка-тег на картках проєктів | один варіант, неінтерактивна |
 | `Marker` | декоративна крапка-маркер перед текстом | `hollow`, `filled`; неінтерактивна |
