@@ -1,4 +1,5 @@
 import { BackToTop } from "@/components/BackToTop";
+import { FooterEmail } from "@/components/FooterEmail";
 
 /** Футер із контактом. Бічні поля й ширина такі самі, як у hero. Ціль пункту меню «Contact». */
 export function SiteFooter() {
@@ -13,11 +14,7 @@ export function SiteFooter() {
 
       <div className="px-6 pt-12">
         <div className="mx-auto flex w-full max-w-page flex-col gap-10">
-          {/* Адреси ще немає, тому це текст-заглушка, а не посилання. У ній 26 символів, як у майбутній адресі. */}
-          {/* ТИМЧАСОВО: ховер на заглушці, лише щоб подивитися. w-fit: спрацьовує тільки над текстом. */}
-          <p className="w-fit text-email wrap-anywhere hover:text-link-hover">
-            [your.email@address.later]
-          </p>
+          <FooterEmail />
 
           <div className="flex flex-wrap items-center justify-between gap-6 border-t border-line-dark pt-4">
             <p className="text-label uppercase text-text-muted-on-dark">
