@@ -32,7 +32,7 @@ Links: Projects · About me · Contact
 - Line 1: Turning AI features into screens built around the person using them.
 - Line 2: Four projects, each shown from the first question to the final screens, with the reasoning in between.
 - Label: UI/UX designer · Human–AI interaction
-- Button: Discuss your project (leads to the contact form)
+- Button: Discuss your project, at the right end of the top menu (leads to the contact form)
 
 The text stays as it is. Only the button is new.
 

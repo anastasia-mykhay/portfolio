@@ -1,4 +1,5 @@
-﻿import { Marker } from "@/components/Marker";
+﻿import { Button } from "@/components/Button";
+import { Marker } from "@/components/Marker";
 import { NavLink } from "@/components/NavLink";
 import { ProjectsSection } from "./ProjectsSection";
 import { SiteFooter } from "./SiteFooter";
@@ -16,9 +17,18 @@ export default function Home() {
                 <span>Anastasiya</span>
                 <span>M.</span>
               </p>
-              <nav aria-label="Main" className="ml-auto flex gap-8">
+              <nav
+                aria-label="Main"
+                className="ml-auto flex flex-wrap items-center justify-end gap-x-8 gap-y-6"
+              >
                 <NavLink href="#projects">Projects</NavLink>
                 <NavLink href="#contact">Contact</NavLink>
+                {/* -my-2: кнопка вища за посилання, але не зсуває меню вниз. */}
+                <div className="-my-2">
+                  <Button href="#contact" background="dark">
+                    Discuss your project
+                  </Button>
+                </div>
               </nav>
             </header>
 
