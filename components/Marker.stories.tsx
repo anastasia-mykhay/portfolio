@@ -29,10 +29,10 @@ const description = `
 
 За замовчуванням крапка бере колір тексту батьківського елемента (currentColor): і для контуру, і для заливки. Окремого пропса кольору немає.
 
-Якщо крапка має відрізнятися від тексту, передайте клас кольору самій крапці: \`className="text-project-miri"\`. Колір тексту поруч при цьому не змінюється. Клас \`text-*\` тут фарбує лише крапку, тобто це маркер, а не текст. У hero:
+Якщо крапка має відрізнятися від тексту, передайте клас кольору самій крапці: \`className="text-accent"\`. Колір тексту поруч при цьому не змінюється. Клас \`text-*\` тут фарбує лише крапку, тобто це маркер, а не текст. У hero:
 
-- заповнена крапка: \`text-project-miri\`;
-- порожня крапка: \`text-text-on-dark\`, хоча абзац біля неї має колір \`text-muted-on-dark\`.
+- заповнена крапка: \`text-accent\`;
+- порожня крапка: теж \`text-accent\`, хоча абзац біля неї має колір \`text-muted-on-dark\`.
 
 ### Розташування
 
@@ -56,8 +56,7 @@ const description = `
 | \`text\` на \`project-rentflow\` | картка RentFlow | 11.89 : 1 |
 | \`text\` на \`project-studio\` | картка Studio | 8.90 : 1 |
 | \`text\` на \`project-sema\` | картка SeMA | 4.80 : 1 |
-| \`project-miri\` на \`canvas-dark\` | заповнена крапка в hero | 7.27 : 1 |
-| \`text-on-dark\` на \`canvas-dark\` | порожня крапка в hero | 16.29 : 1 |
+| \`accent\` на \`canvas-dark\` | заповнена й порожня крапки в hero | 7.93 : 1 |
 
 ### Коли використовувати
 
@@ -81,8 +80,8 @@ import { Marker } from "@/components/Marker";
 <Marker variant="filled" />
 
 // Власний колір крапки, як у hero
-<Marker variant="filled" className="text-project-miri" />
-<Marker variant="hollow" className="text-text-on-dark" />
+<Marker variant="filled" className="text-accent" />
+<Marker variant="hollow" className="text-accent" />
 \`\`\`
 `;
 
@@ -98,13 +97,13 @@ const cards = [
 const heroExamples = [
   {
     variant: "filled",
-    markerColor: "text-project-miri",
+    markerColor: "text-accent",
     textColor: "text-text-on-dark",
     text: "Turning AI features into screens built around the person using them.",
   },
   {
     variant: "hollow",
-    markerColor: "text-text-on-dark",
+    markerColor: "text-accent",
     textColor: "text-text-muted-on-dark",
     text: "Four projects, each shown from the first question to the final screens, with the reasoning in between.",
   },
@@ -156,7 +155,7 @@ function DocsPage() {
           ))}
         </div>
       </Unstyled>
-      <h3>На canvas-dark: project-miri та text-on-dark</h3>
+      <h3>На canvas-dark: крапки кольору accent</h3>
       <Unstyled>
         <div className="flex flex-col gap-4 bg-canvas-dark p-6">
           {heroExamples.map(({ variant, markerColor, textColor, text }) => (

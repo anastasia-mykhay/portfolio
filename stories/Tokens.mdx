@@ -9,6 +9,8 @@ export const textPairs = [
   ["text-on-dark", "canvas-dark"],
   ["text-muted-on-dark", "canvas-dark"],
   ["link-hover", "canvas-dark"],
+  ["text", "accent"],
+  ["accent", "canvas-dark"],
   ["text", "project-miri"],
   ["text", "project-rentflow"],
   ["text", "project-studio"],
@@ -171,8 +173,8 @@ export const ContrastTable = ({ pairs, mode = "text" }) => {
   />
   <ColorItem
     title="Інтерактив"
-    subtitle="link-hover"
-    colors={{ "link-hover": "var(--color-link-hover)" }}
+    subtitle="link-hover, accent"
+    colors={{ "link-hover": "var(--color-link-hover)", accent: "var(--color-accent)" }}
   />
 </ColorPalette>
 

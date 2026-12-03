@@ -48,7 +48,7 @@ const description = `
 | Пара | Контраст | Потрібно |
 | --- | --- | --- |
 | \`text-on-dark\` на \`canvas-dark\` (текст у default і focus) | 16.29 : 1 | 4.5 : 1 |
-| \`link-hover\` на \`canvas-dark\` (текст на hover) | 7.27 : 1 | 4.5 : 1 |
+| \`link-hover\` на \`canvas-dark\` (текст на hover) | 7.93 : 1 | 4.5 : 1 |
 | контур фокуса \`text-on-dark\` на \`canvas-dark\` | 16.29 : 1 | 3 : 1 |
 
 ### Ряд посилань

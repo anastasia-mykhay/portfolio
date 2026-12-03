@@ -18,13 +18,15 @@
   --color-line: #c9c3b6; /* розділювачі на світлому і неактивні крапки рейки */
   --color-line-dark: #444444; /* розділювачі на темному фоні */
 
+  --color-accent: #c3a6ff; /* акцент головної дії й дрібних деталей; текст на ньому кольору text */
+
   /* Кольори проєктів: це тема портфоліо. Лише заливки й маркери, не текст на canvas. */
   --color-project-miri: #d2a574;
   --color-project-rentflow: #f0dc8c;
   --color-project-studio: #b9c4a0;
   --color-project-sema: #c4785a;
 
-  --color-link-hover: var(--color-project-miri); /* ховер посилань на темному фоні */
+  --color-link-hover: var(--color-accent); /* ховер посилань на темному фоні */
 
   /* ---------- Розміри тексту: розмір, висота рядка, трекінг, жирність ---------- */
   --text-*: initial;

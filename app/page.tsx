@@ -32,7 +32,7 @@ export default function Home() {
 
               <div className="relative mt-4 flex items-start gap-6 pr-16 max-lg:text-balance md:col-span-5 md:col-start-5 lg:pr-4 xl:pr-16 lg:col-span-3 lg:col-start-8 lg:row-start-4 lg:mt-0 lg:-translate-x-16 xl:-translate-x-8 lg:-translate-y-16 lg:self-end">
                 <span className="flex h-lh shrink-0 items-center text-body">
-                  <Marker variant="filled" className="text-project-miri" />
+                  <Marker variant="filled" className="text-accent" />
                 </span>
                 <p className="text-body">
                   Turning AI features into screens built around the person using
@@ -42,7 +42,7 @@ export default function Home() {
 
               <div className="relative mt-4 ml-16 flex max-w-xs items-start gap-6 max-md:self-end max-md:pl-4 max-lg:text-balance md:col-span-6 md:col-start-7 md:ml-0 md:justify-self-end lg:justify-self-auto lg:col-span-3 lg:col-start-10 lg:row-start-4 lg:mt-0 lg:self-end">
                 <span className="flex h-lh shrink-0 items-center text-body">
-                  <Marker variant="hollow" />
+                  <Marker variant="hollow" className="text-accent" />
                 </span>
                 <p className="text-body text-text-muted-on-dark">
                   Four projects, each shown from the first question to the final
