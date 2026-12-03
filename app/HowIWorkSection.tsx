@@ -63,7 +63,7 @@ export function HowIWorkSection() {
           {steps.map((step) => (
             <li key={step.title} className="flex flex-col gap-4">
               <h3 className={`text-step ${step.color}`}>{step.title}</h3>
-              <p className="text-body-l text-text-muted-on-dark">
+              <p className="text-body text-text-muted-on-dark">
                 {step.lines.map((line) => (
                   <span key={line} className="block">
                     {line}{" "}

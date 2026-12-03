@@ -59,7 +59,7 @@
   --text-display-s--letter-spacing: -0.01em;
   --text-display-s--font-weight: 300;
 
-  /* Лише блок «How I work»: назви кроків і текст кроків. */
+  /* Назви кроків у «How I work» й успіх контактної форми. body-l зараз не використовується. */
   --text-step: clamp(24px, 2.8vw, 36px);
   --text-step--line-height: 1.15;
   --text-step--letter-spacing: -0.01em;
