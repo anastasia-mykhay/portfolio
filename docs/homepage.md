@@ -97,4 +97,4 @@ Two paragraphs below it, stepped, each with a dot:
 
 **Visitor question:** Is there another way to reach this designer?
 
-Email address, name (Anastasiya M.) and the "Back to top" button, as now.
+Name (Anastasiya M.) and the "Back to top" button, under a thin divider. No email address for now; it may come back later.

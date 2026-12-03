@@ -1,28 +1,18 @@
 import { BackToTop } from "@/components/BackToTop";
-import { FooterEmail } from "@/components/FooterEmail";
 
-/** Футер із контактом. Бічні поля й ширина такі самі, як у hero. */
+/**
+ * Футер: імʼя та «Back to top». Бічні поля й ширина такі самі, як у hero.
+ * Email тут зараз не показуємо. Компонент із захистом від ботів лишається в
+ * components/FooterEmail.tsx, щоб його можна було повернути.
+ */
 export function SiteFooter() {
   return (
-    <footer className="bg-canvas-dark pb-6 text-text-on-dark">
-      {/* Плавна смуга з чотирьох кольорів проєктів: три градієнти поспіль. */}
-      <div aria-hidden="true" className="flex h-1">
-        <span className="flex-1 bg-linear-to-r from-project-miri to-project-rentflow" />
-        <span className="flex-1 bg-linear-to-r from-project-rentflow to-project-studio" />
-        <span className="flex-1 bg-linear-to-r from-project-studio to-project-sema" />
-      </div>
-
-      <div className="px-6 pt-12">
-        <div className="mx-auto flex w-full max-w-page flex-col gap-10">
-          <FooterEmail />
-
-          <div className="flex flex-wrap items-center justify-between gap-6 border-t border-line-dark pt-4">
-            <p className="text-label uppercase text-text-muted-on-dark">
-              Anastasiya M.
-            </p>
-            <BackToTop />
-          </div>
-        </div>
+    <footer className="bg-canvas-dark px-6 pb-6 text-text-on-dark">
+      <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-6 border-t border-line-dark pt-4">
+        <p className="text-label uppercase text-text-muted-on-dark">
+          Anastasiya M.
+        </p>
+        <BackToTop />
       </div>
     </footer>
   );
