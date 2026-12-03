@@ -1,5 +1,6 @@
 "use server";
 
+import { Resend } from "resend";
 import {
   TRAP_FIELD,
   initialContactFormState,
@@ -15,10 +16,38 @@ function read(formData: FormData, key: string) {
   return typeof value === "string" ? value.replace(/\r\n/g, "\n") : "";
 }
 
-/**
- * Перевіряє контактну форму на сервері.
- * ТИМЧАСОВО: листа ще не надсилає, лише повертає успіх. Надсилання буде наступним кроком.
- */
+/** Текст помилки для логів без ключа: деякі помилки повторюють у собі заголовок із ключем. */
+function describe(error: unknown) {
+  const { name, message } = (error ?? {}) as { name?: string; message?: string };
+  const text = `${name ?? "Error"}: ${message ?? String(error)}`;
+  const key = process.env.RESEND_API_KEY?.trim();
+  return (key ? text.replaceAll(key, "[key]") : text).replace(
+    /re_[A-Za-z0-9_]+/g,
+    "[key]",
+  );
+}
+
+/** Надсилає заявку листом через Resend. Будь-яка невдача кидає помилку. */
+async function sendLetter(name: string, email: string, message: string) {
+  const apiKey = process.env.RESEND_API_KEY;
+  const to = process.env.CONTACT_EMAIL;
+  if (!apiKey) throw new Error("RESEND_API_KEY is not set");
+  if (!to) throw new Error("CONTACT_EMAIL is not set");
+
+  // Клієнт створюється тут, а не на рівні файлу: без ключа збірка не падає.
+  const resend = new Resend(apiKey);
+  const { error } = await resend.emails.send({
+    from: "Портфоліо <onboarding@resend.dev>",
+    to,
+    replyTo: email,
+    // Тема в один рядок, навіть якщо в імені прийшли переноси.
+    subject: `Заявка з сайту від ${name.replace(/\s+/g, " ")}`,
+    text: `Імʼя: ${name}\nПошта: ${email}\n\nПовідомлення:\n${message}`,
+  });
+  if (error) throw error;
+}
+
+/** Перевіряє контактну форму на сервері й надсилає заявку листом. */
 export async function submitContactForm(
   _previousState: ContactFormState,
   formData: FormData,
@@ -51,6 +80,18 @@ export async function submitContactForm(
 
   if (Object.keys(errors).length > 0) {
     return { status: "error", errors, values };
+  }
+
+  try {
+    await sendLetter(name, email, message);
+  } catch (error) {
+    console.error("Contact form: sending failed.", describe(error));
+    return {
+      status: "failed",
+      errors: {},
+      values,
+      contactEmail: process.env.CONTACT_EMAIL?.trim(),
+    };
   }
 
   return success;

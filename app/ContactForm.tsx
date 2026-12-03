@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useEffect, useRef } from "react";
+import { useActionState, useEffect, useRef, type Ref } from "react";
 import { Button } from "@/components/Button";
+import { buildAddress } from "@/components/FooterEmail";
 import { FormField } from "@/components/FormField";
 import { submitContactForm } from "./contactAction";
 import {
@@ -14,7 +15,40 @@ import {
 const fieldNames: ContactFieldName[] = ["name", "email", "message"];
 const fieldId = (name: ContactFieldName) => `contact-${name}`;
 
-/** Контактна форма: поля, зведення помилок і повідомлення про успіх. Тексти такі самі, як у docs/homepage.md. */
+/** Повідомлення про збій над формою: лист не надіслався, введене лишається в полях. */
+function FailureNotice({
+  ref,
+  email,
+}: {
+  ref: Ref<HTMLDivElement>;
+  email?: string;
+}) {
+  // Без CONTACT_EMAIL показуємо адресу з футера. Компонент зʼявляється лише в браузері.
+  const address = email || buildAddress();
+
+  return (
+    <div
+      ref={ref}
+      tabIndex={-1}
+      aria-labelledby="contact-failure-text"
+      role="group"
+      className="rounded-field border-2 border-error p-4 text-small text-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-dark"
+    >
+      <p id="contact-failure-text" className="wrap-anywhere">
+        Your message was not sent. Try again or email me at{" "}
+        <a
+          href={["mailto", address].join(":")}
+          className="underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-dark"
+        >
+          {address}
+        </a>
+        .
+      </p>
+    </div>
+  );
+}
+
+/** Контактна форма: поля, зведення помилок, повідомлення про збій і про успіх. Тексти такі самі, як у docs/homepage.md. */
 export function ContactForm() {
   const [state, formAction, isPending] = useActionState(
     submitContactForm,
@@ -24,10 +58,11 @@ export function ContactForm() {
   /* Замок від подвійного надсилання: спрацьовує ще до того, як кнопка стане вимкненою. */
   const isSending = useRef(false);
 
-  // Після кожної відповіді з помилками фокус переходить на зведення.
+  // Після відповіді з помилками чи збоєм фокус переходить на повідомлення над формою.
   useEffect(() => {
     isSending.current = false;
-    if (state.status === "error") summaryRef.current?.focus();
+    if (state.status === "error" || state.status === "failed")
+      summaryRef.current?.focus();
   }, [state]);
 
   const invalid = fieldNames.filter((name) => state.errors[name]);
@@ -66,6 +101,10 @@ export function ContactForm() {
           state.status === "success" ? "invisible" : ""
         }`}
       >
+        {state.status === "failed" && (
+          <FailureNotice ref={summaryRef} email={state.contactEmail} />
+        )}
+
         {invalid.length > 0 && (
           <div
             ref={summaryRef}

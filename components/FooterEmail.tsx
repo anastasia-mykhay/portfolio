@@ -11,7 +11,8 @@ import { useSyncExternalStore } from "react";
 const NAME_PARTS = ["your", "email"];
 const DOMAIN_PARTS = ["address", "later"];
 
-function buildAddress() {
+/** Адреса сайту, складена з частин. Викликай лише в браузері, щоб вона не потрапила в HTML. */
+export function buildAddress() {
   return [NAME_PARTS.join("."), DOMAIN_PARTS.join(".")].join(
     String.fromCharCode(64),
   );

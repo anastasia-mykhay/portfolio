@@ -3,11 +3,14 @@
 export type ContactFieldName = "name" | "email" | "message";
 
 export type ContactFormState = {
-  status: "idle" | "error" | "success";
+  /** error: поля не пройшли перевірку. failed: лист не надіслався. */
+  status: "idle" | "error" | "failed" | "success";
   /** Тексти помилок за назвою поля. */
   errors: Partial<Record<ContactFieldName, string>>;
   /** Введене, щоб повернути його в поля після помилки. */
   values: Record<ContactFieldName, string>;
+  /** Адреса для повідомлення про збій. Є лише зі status «failed» і заданою CONTACT_EMAIL. */
+  contactEmail?: string;
 };
 
 export const initialContactFormState: ContactFormState = {

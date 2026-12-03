@@ -7,7 +7,7 @@
 Портфоліо UI/UX-дизайну: головна (hero, проєкти, контакт) і, за планом, сторінка на кожен проєкт (ще не зроблені, структуру не вирішено). Тексти сайту лише англійською. Факти про проєкти (ролі, статуси, тестування) бери з плану сайту, не вигадуй.
 
 - Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript, Tailwind CSS 4, Storybook 10. Імпорти через `@/`.
-- `app/`: сторінки (`page.tsx`) і секції головної (`ProjectsSection.tsx`, `ContactSection.tsx`, `SiteFooter.tsx` та інші), контактна форма (`ContactForm.tsx`, серверна функція `contactAction.ts`; листа вона ще не надсилає), `layout.tsx`, `globals.css` (токени), `fonts.ts`.
+- `app/`: сторінки (`page.tsx`) і секції головної (`ProjectsSection.tsx`, `ContactSection.tsx`, `SiteFooter.tsx` та інші), контактна форма (`ContactForm.tsx`, серверна функція `contactAction.ts`; див. «Форма заявки»), `layout.tsx`, `globals.css` (токени), `fonts.ts`.
 - `components/`: компоненти, поруч історії `*.stories.tsx`. `stories/Tokens.mdx`: сторінка токенів.
 - `assets/`: картинки. Їх імпортують (`import miriHome from "@/assets/miri-home.png"`) і показують через `next/image`. Виняток: `app/favicon.ico`.
 - Команди: `npm run dev` (сайт, порт 3000), `npm run lint`, `npm run build` (спершу Storybook у `public/storybook`, потім сайт: збірка Next.js з перевіркою типів), `npm run storybook`, `npm run build-storybook`. Тестів немає.
@@ -99,6 +99,15 @@
 
 - На сторінці бери `ProjectRail`, не пункт окремо: без кільця поточний пункт видно лише за кольором. Ширину пункту задає батьківський елемент.
 - `ProjectRail` сам стежить за елементами з `targetId` і прокручує до них. Сторінка задає лише місце: ширину колонки, відстані, sticky, ряд на всю ширину, відступ прокрутки карток. `className` лише для цього.
+
+## Форма заявки
+
+- Форма: секція `id="contact"` (`app/ContactSection.tsx`, `app/ContactForm.tsx`), тексти дослівно з `docs/homepage.md`.
+- Серверна функція: `app/contactAction.ts` (`submitContactForm`): перевіряє поля й поле-пастку, потім надсилає лист через Resend (`resend.emails.send()`, клієнт створюється всередині функції).
+- Ключ: змінна `RESEND_API_KEY` у `.env.local` і в налаштуваннях проєкту на Vercel. Адреса отримувача: змінна `CONTACT_EMAIL`, там само. Її ж бачить відвідувач у повідомленні про збій.
+- Відправник `onboarding@resend.dev` тестовий: без підтвердженого домену Resend доставляє лише на пошту власника акаунта.
+- Будь-який збій (немає змінної, виняток, `error` від Resend): успіху немає, введене лишається, помилка йде в `console.error` без ключа.
+- Файли `.env*` не відкривай і не читай; ключ і адресу в код не записуй; `.env*` не коміть.
 
 ## Правила
 
