@@ -202,7 +202,7 @@ export const ContrastTable = ({ pairs, mode = "text" }) => {
 
 Шрифт: `font-sans` (Archivo, запасний Arial). Великі літери для `label` і `label-strong` додає компонент (`uppercase`).
 
-Стилі `display-*` і `email` мають діапазон: розмір росте разом із шириною екрана, від найменшого до найбільшого. Адаптивні класи для цього не потрібні. Стилі `body`, `label`, `label-strong` і `small` мають один розмір на всіх екранах.
+Стилі `display-*` і `email` мають діапазон: розмір росте разом із шириною екрана, від найменшого до найбільшого. Адаптивні класи для цього не потрібні. Стилі `step` і `body-l` теж мають діапазон. Стилі `body`, `label`, `label-strong` і `small` мають один розмір на всіх екранах.
 
 <Unstyled>
   <table className="mb-8 w-full border-collapse text-small text-text">
@@ -222,6 +222,8 @@ export const ContrastTable = ({ pairs, mode = "text" }) => {
         ["text-email", "20–84 px", "22 px", "46 px", "76 px"],
         ["text-display-m", "52–84 px", "52 px", "52 px", "≈ 82 px"],
         ["text-display-s", "16–30 px", "16 px", "≈ 18 px", "≈ 29 px"],
+        ["text-step", "24–36 px", "24 px", "24 px", "≈ 36 px"],
+        ["text-body-l", "18–20 px", "18 px", "18 px", "20 px"],
         ["text-body", "один розмір", "16 px", "16 px", "16 px"],
         ["text-label, text-label-strong, text-small", "один розмір", "14 px", "14 px", "14 px"],
       ].map(([name, range, phone, tablet, desktop]) => (
@@ -255,6 +257,8 @@ export const ContrastTable = ({ pairs, mode = "text" }) => {
         ["text-email", "Email у футері", "text-email"],
         ["text-display-m", "Назва картки", "text-display-m"],
         ["text-display-s", "Підзаголовок картки", "text-display-s"],
+        ["text-step", "Назва кроку в «How I work»", "text-step"],
+        ["text-body-l", "Текст кроку в «How I work»", "text-body-l"],
         ["text-body", "Основний текст", "text-body"],
         ["text-label", "Мітки: меню, мета картки, нижні смуги", "text-label uppercase"],
         ["text-label-strong", "Назви «Question» і «Decision» у картках", "text-label-strong uppercase"],

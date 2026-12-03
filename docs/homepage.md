@@ -66,7 +66,11 @@ Intro:
 
 Heading: About me
 
-> I studied how people, systems and cultures connect, earning a BA in International Relations and Development. Years of photography as a hobby shaped how I see composition, detail and balance. Design is where both of those instincts converge.
+Large statement:
+> Design is where both of those instincts converge.
+
+Two paragraphs below it, stepped, each with a dot:
+> I studied how people, systems and cultures connect, earning a BA in International Relations and Development. Years of photography as a hobby shaped how I see composition, detail and balance.
 
 > Today I'm drawn to designing around AI, where the rules are still taking shape. I enjoy asking careful questions and turning new possibilities into products people love to use.
 

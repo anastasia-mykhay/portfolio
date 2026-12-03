@@ -58,6 +58,17 @@
   --text-display-s--letter-spacing: -0.01em;
   --text-display-s--font-weight: 300;
 
+  /* Лише блок «How I work»: назви кроків і текст кроків. */
+  --text-step: clamp(24px, 2.8vw, 36px);
+  --text-step--line-height: 1.15;
+  --text-step--letter-spacing: -0.01em;
+  --text-step--font-weight: 300;
+
+  --text-body-l: clamp(18px, 1.6vw, 20px);
+  --text-body-l--line-height: 1.5;
+  --text-body-l--letter-spacing: 0;
+  --text-body-l--font-weight: 400;
+
   --text-body: 16px; /* основний текст */
   --text-body--line-height: 1.5;
   --text-body--letter-spacing: 0;

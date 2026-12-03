@@ -42,9 +42,11 @@
 | --- | --- |
 | `text-display-xl` | заголовок hero |
 | `text-display-l` | заголовок «Projects» |
-| `text-display-m` | назва картки |
+| `text-display-m` | назва картки й велика фраза в «How I work» та «About me» |
 | `text-display-s` | підзаголовок картки й окремий підзаголовок на сторінках кейсів |
 | `text-email` | лише email у футері: 20–84 px, трекінг -0.03em; підібраний, щоб адреса на 26 символів стояла в один рядок |
+| `text-step` | лише назва кроку в «How I work»: 24–36 px |
+| `text-body-l` | лише текст кроку в «How I work»: 18–20 px |
 | `text-body` | основний текст |
 | `text-label` | мітки: меню, мета картки, нижні смуги |
 | `text-label-strong` | назви «Question» і «Decision» у картках |

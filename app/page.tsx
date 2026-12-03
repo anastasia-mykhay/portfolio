@@ -1,6 +1,9 @@
 ﻿import { Button } from "@/components/Button";
 import { Marker } from "@/components/Marker";
 import { NavLink } from "@/components/NavLink";
+import { AboutSection } from "./AboutSection";
+import { ContactSection } from "./ContactSection";
+import { HowIWorkSection } from "./HowIWorkSection";
 import { ProjectsSection } from "./ProjectsSection";
 import { SiteFooter } from "./SiteFooter";
 
@@ -22,6 +25,7 @@ export default function Home() {
                 className="ml-auto flex flex-wrap items-center justify-end gap-x-8 gap-y-6"
               >
                 <NavLink href="#projects">Projects</NavLink>
+                <NavLink href="#about">About me</NavLink>
                 <NavLink href="#contact">Contact</NavLink>
                 {/* -my-2: кнопка вища за посилання, але не зсуває меню вниз. */}
                 <div className="-my-2">
@@ -78,6 +82,9 @@ export default function Home() {
         </section>
 
         <ProjectsSection />
+        <HowIWorkSection />
+        <AboutSection />
+        <ContactSection />
       </main>
       <SiteFooter />
     </>

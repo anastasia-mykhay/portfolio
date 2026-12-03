@@ -1,10 +1,10 @@
 import { BackToTop } from "@/components/BackToTop";
 import { FooterEmail } from "@/components/FooterEmail";
 
-/** Футер із контактом. Бічні поля й ширина такі самі, як у hero. Ціль пункту меню «Contact». */
+/** Футер із контактом. Бічні поля й ширина такі самі, як у hero. */
 export function SiteFooter() {
   return (
-    <footer id="contact" className="bg-canvas-dark pb-6 text-text-on-dark">
+    <footer className="bg-canvas-dark pb-6 text-text-on-dark">
       {/* Плавна смуга з чотирьох кольорів проєктів: три градієнти поспіль. */}
       <div aria-hidden="true" className="flex h-1">
         <span className="flex-1 bg-linear-to-r from-project-miri to-project-rentflow" />
