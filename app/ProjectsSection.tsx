@@ -129,7 +129,8 @@ export function ProjectsSection() {
               >
                 <div className="contents lg:flex lg:flex-col lg:justify-between lg:gap-8">
                   <p className="text-label uppercase">
-                    {`${project.number} · ${project.meta}`}
+                    {/* Нерозривні пробіли ( ) перед роком: він не лишається сам у рядку. */}
+                    {`${project.number} · ${project.meta.replace(/ · (\d{4})$/, " · $1")}`}
                   </p>
                   <h3 className="text-display-m">
                     {project.name}
