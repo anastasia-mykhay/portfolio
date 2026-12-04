@@ -10,14 +10,14 @@ import type { ReactNode } from "react";
 import { NavLink } from "./NavLink";
 
 const description = `
-Одне текстове посилання меню у верхній смузі hero, наприклад «Projects» чи «Contact». Лежить на темному фоні \`canvas-dark\`. Без заливки, рамки й підкреслення. Великі літери додає сам компонент.
+Одне текстове посилання меню в шапці сайту, наприклад «Projects» чи «Contact». Лежить на темному фоні \`canvas-dark\`. Без заливки, рамки й підкреслення. Великі літери додає сам компонент.
 
 ### Параметри
 
 | Проп | Тип | За замовчуванням | Що це |
 | --- | --- | --- | --- |
 | \`children\` | \`string\` | немає, обовʼязковий | текст посилання |
-| \`href\` | \`string\` | немає, обовʼязковий | адреса, наприклад \`#projects\` |
+| \`href\` | \`string\` | немає, обовʼязковий | адреса, наприклад \`/#projects\` |
 
 ### Варіанти і стани
 
@@ -35,7 +35,7 @@ const description = `
 
 ### Доступність
 
-Це справжнє посилання (\`<a>\` з \`href\`). Для адрес, що починаються з \`#\`, це звичайний \`<a>\`, для решти \`Link\` з Next.js. На нього переходять клавішею Tab, а відкривають клавішею Enter.
+Це справжнє посилання (\`<a>\` з \`href\`). Для якорів (адреси, що починаються з \`#\` або \`/#\`) це звичайний \`<a>\`, тому повторний клік знову прокручує; для решти \`Link\` з Next.js. Якорі розділів головної пишіть як \`/#…\`, щоб вони працювали з будь-якої сторінки. На нього переходять клавішею Tab, а відкривають клавішею Enter.
 
 ### Токени
 
@@ -53,7 +53,7 @@ const description = `
 
 ### Ряд посилань
 
-Компонент не має зовнішніх відступів. Проміжок між посиланнями (\`gap-8\`) задає той, хто складає ряд, тобто верхня смуга hero. Ряд нижче на цій сторінці лише приклад.
+Компонент не має зовнішніх відступів. Проміжок між посиланнями (\`gap-8\`) задає той, хто складає ряд, тобто шапка сайту. Ряд нижче на цій сторінці лише приклад.
 
 ### Коли використовувати
 
@@ -70,7 +70,7 @@ const description = `
 \`\`\`tsx
 import { NavLink } from "@/components/NavLink";
 
-<NavLink href="#projects">Projects</NavLink>
+<NavLink href="/#projects">Projects</NavLink>
 \`\`\`
 `;
 
@@ -98,8 +98,8 @@ function DocsPage() {
       <Unstyled>
         <DarkCanvas>
           <div className="flex gap-8">
-            <NavLink href="#projects">Projects</NavLink>
-            <NavLink href="#contact">Contact</NavLink>
+            <NavLink href="/#projects">Projects</NavLink>
+            <NavLink href="/#contact">Contact</NavLink>
           </div>
         </DarkCanvas>
       </Unstyled>
@@ -115,7 +115,7 @@ const meta = {
     children: { control: "text", description: "Текст посилання." },
     href: { control: "text", description: "Адреса посилання." },
   },
-  args: { children: "Projects", href: "#projects" },
+  args: { children: "Projects", href: "/#projects" },
   parameters: {
     nextjs: { appDirectory: true },
     docs: { description: { component: description }, page: DocsPage },

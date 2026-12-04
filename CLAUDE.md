@@ -7,7 +7,7 @@
 Портфоліо UI/UX-дизайну: головна (hero, проєкти, контакт) і, за планом, сторінка на кожен проєкт (ще не зроблені, структуру не вирішено). Тексти сайту лише англійською. Факти про проєкти (ролі, статуси, тестування) бери з плану сайту, не вигадуй.
 
 - Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript, Tailwind CSS 4, Storybook 10. Імпорти через `@/`.
-- `app/`: сторінки (`page.tsx`) і секції головної (`ProjectsSection.tsx`, `ContactSection.tsx`, `SiteFooter.tsx` та інші), контактна форма (`ContactForm.tsx`, серверна функція `contactAction.ts`; див. «Форма заявки»), `layout.tsx`, `globals.css` (токени), `fonts.ts`.
+- `app/`: сторінки (`page.tsx`) і секції головної (`ProjectsSection.tsx`, `ContactSection.tsx` та інші), шапка й футер (`SiteHeader.tsx`, `SiteFooter.tsx`), контактна форма (`ContactForm.tsx`, серверна функція `contactAction.ts`; див. «Форма заявки»), `layout.tsx`, `globals.css` (токени), `fonts.ts`.
 - `components/`: компоненти, поруч історії `*.stories.tsx`. `stories/Tokens.mdx`: сторінка токенів.
 - `assets/`: картинки. Їх імпортують (`import miriHome from "@/assets/miri-home.png"`) і показують через `next/image`. Виняток: `app/favicon.ico`.
 - Команди: `npm run dev` (сайт, порт 3000), `npm run lint`, `npm run build` (спершу Storybook у `public/storybook`, потім сайт: збірка Next.js з перевіркою типів), `npm run storybook`, `npm run build-storybook`. Тестів немає.
@@ -90,7 +90,7 @@
 | `BackToTop` | кнопка «Back to top», лише у футері на `canvas-dark` | default, hover, focus-visible, коротко після кліку (кільце вгорі) |
 | `Button` | кнопка дії або посилання-кнопка, на `canvas` і `canvas-dark` (проп `background`) | `primary`, `secondary`; `md`, `lg`; default, hover, focus-visible, disabled з поясненням (без нього лише тоді, коли причину називає текст кнопки, «Sending…») |
 | `FormField` | поле форми з міткою, підказкою й помилкою, лише на `canvas-dark`; проп `id` для посилань зі зведення помилок, `autoComplete` | однорядкове (`text`, `email`) і `multiline`; default, focus-visible, filled, error (під полем замість підказки, з прихованим префіксом «Error:») |
-| `NavLink` | посилання меню у верхній смузі hero, лише на `canvas-dark` | default, hover, focus-visible |
+| `NavLink` | посилання меню в шапці сайту, лише на `canvas-dark` | default, hover, focus-visible |
 | `Pill` | плашка-тег на картках проєктів | один варіант, неінтерактивна |
 | `Marker` | декоративна крапка-маркер перед текстом | `hollow`, `filled`; неінтерактивна |
 | `RoleItem` | пункт картки проєкту: крапка, назва, текст («Question», «Decision») | крапка `hollow` або `filled`; неінтерактивний |
@@ -111,6 +111,8 @@
 
 ## Правила
 
+- Шапку (`SiteHeader`) і футер (`SiteFooter`) підключає лише `app/layout.tsx`; сторінки їх не повторюють. `'use client'` в `app/layout.tsx` не додавай.
+- Виняток лише для головної: щоб шапка й перший блок вміщалися в один екран, в `app/globals.css` є окреме правило (`data-home-hero`). Для інших сторінок і блоків його не використовуй.
 - Мій дизайн і узгодженість сайту важливіші за зручність коду. Спочатку відтвори дизайн наявними токенами, компонентами й правилами. Лише якщо так не виходить, поясни простими словами, що саме відрізнятиметься, покажи варіанти й спитай мене. Не змінюй дизайн і не погіршуй його мовчки. Мій дозвіл на виняток діє тільки для названого місця й не поширюється на інші; нове загальне правило додавай лише з моєю окремою згодою.
 - Кольори, розміри тексту й радіуси лише з `@theme`. `text-white`, `bg-black`, `text-sm`, `rounded-lg` мовчки нічого не дають. `rounded-full`, стандартні тіні (`shadow-lg`) й пропорції (`aspect-video`) спрацюють, але їх не використовуємо.
 - Виняток: `max-w-xs` лише для другого абзацу hero (`app/page.tsx`), для інших елементів не використовуй.
@@ -134,4 +136,5 @@
 ## Посилання
 
 - План сайту: `docs/portfolio-website-plan.md`
+- Спільне для всіх сторінок (меню й футер): `docs/layout.md`
 - Storybook: публікується разом із сайтом за шляхом `/storybook/`: https://portfolio-green-ten-17.vercel.app/storybook/. Локально: `npm run storybook`, http://localhost:6006

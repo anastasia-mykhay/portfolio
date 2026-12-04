@@ -18,11 +18,7 @@
 
 ## 1. Navigation
 
-**Visitor question:** Where can I go on this page?
-
-Name: Anastasiya M.
-
-Links: Projects · About me · Contact
+Shared by all pages: moved to [layout.md](layout.md).
 
 ## 2. Hero
 
@@ -32,7 +28,7 @@ Links: Projects · About me · Contact
 - Line 1: Turning AI features into screens built around the person using them.
 - Line 2: Four projects, each shown from the first question to the final screens, with the reasoning in between.
 - Label: UI/UX designer · Human–AI interaction
-- Button: Discuss your project, at the right end of the top menu (leads to the contact form)
+- Button: Discuss your project, in the top menu (see [layout.md](layout.md))
 
 The text stays as it is. Only the button is new.
 
@@ -95,6 +91,4 @@ Two paragraphs below it, stepped, each with a dot:
 
 ## 7. Footer
 
-**Visitor question:** Is there another way to reach this designer?
-
-Name (Anastasiya M.) and the "Back to top" button, under a thin divider. No email address for now; it may come back later.
+Shared by all pages: moved to [layout.md](layout.md).

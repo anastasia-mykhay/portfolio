@@ -3,17 +3,17 @@ import Link from "next/link";
 type NavLinkProps = {
   /** Текст посилання. */
   children: string;
-  /** Адреса, куди веде посилання, наприклад «#projects». */
+  /** Адреса, куди веде посилання, наприклад «/#projects». */
   href: string;
 };
 
-/** Посилання меню у верхній смузі hero. Лише для темного фону canvas-dark. */
+/** Посилання меню в шапці сайту. Лише для темного фону canvas-dark. */
 export function NavLink({ children, href }: NavLinkProps) {
   /*
-    Для якоря на цій самій сторінці беремо звичайний <a>. Link прокручує лише тоді,
+    Для якорів («#…» і «/#…») беремо звичайний <a>. Link прокручує лише тоді,
     коли частина адреси після # змінюється, тому повторний клік нічого не робив.
   */
-  const Anchor = href.startsWith("#") ? "a" : Link;
+  const Anchor = /^\/?#/.test(href) ? "a" : Link;
 
   return (
     <Anchor

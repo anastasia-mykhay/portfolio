@@ -134,3 +134,39 @@
     @apply bg-canvas font-sans text-body text-text;
   }
 }
+
+/*
+  ЛИШЕ ГОЛОВНА: шапка (з layout) і перший блок разом займають один екран.
+  Висота шапки різна на різній ширині, тому браузер рахує її сам:
+  body стає сіткою, рядок 1 це шапка, рядок 2 це hero (1fr), а невидимий
+  body::before тримає обидва рядки не нижчими за екран. display: contents на
+  main потрібен, щоб hero став рядком цієї сітки.
+  Правило діє, лише поки видно main з data-home-hero. Умова про display: none
+  потрібна, бо Next.js не видаляє попередню сторінку, а ховає її.
+  Для інших сторінок і блоків це правило не використовуй.
+*/
+@layer base {
+  body:has(> main:not([style*="display: none"]) > [data-home-hero]) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+
+    &::before {
+      content: "";
+      grid-area: 1 / 1 / 3 / 2;
+      min-height: 100svh;
+    }
+
+    > div:has(> header) {
+      grid-area: 1 / 1;
+    }
+
+    > main:not([style*="display: none"]) {
+      display: contents;
+
+      > [data-home-hero] {
+        grid-area: 2 / 1;
+      }
+    }
+  }
+}
