@@ -10,7 +10,7 @@ export function SiteFooter() {
     <footer className="bg-canvas-dark px-6 pb-6 text-text-on-dark">
       <div className="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-6 border-t border-line-dark pt-4">
         <p className="text-label uppercase text-text-muted-on-dark">
-          Anastasiya M.
+          Anastasiya Mykhaylovska
         </p>
         <BackToTop />
       </div>

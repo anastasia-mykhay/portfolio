@@ -5,8 +5,8 @@ import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Anastasiya M. — UI/UX designer",
-  description: "I design AI-assisted interfaces. Portfolio of Anastasiya M.",
+  title: "Anastasiya Mykhaylovska — UI/UX designer",
+  description: "I design AI-assisted interfaces. Portfolio of Anastasiya Mykhaylovska.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -1,0 +1,18 @@
+import { IntroSection } from "./IntroSection";
+import { InvitationSection } from "./InvitationSection";
+import { PerspectiveSection } from "./PerspectiveSection";
+import { PhotographySection } from "./PhotographySection";
+import { ThinkingSection } from "./ThinkingSection";
+
+/** Сторінка «About me». Тексти й порядок такі самі, як у docs/about.md. */
+export default function About() {
+  return (
+    <main>
+      <IntroSection />
+      <ThinkingSection />
+      <PerspectiveSection />
+      <PhotographySection />
+      <InvitationSection />
+    </main>
+  );
+}

@@ -13,7 +13,7 @@ export function SiteHeader() {
       <header className="mx-auto flex w-full max-w-page flex-wrap-reverse items-end justify-between gap-6">
         <p className="flex flex-col text-label uppercase">
           <span>Anastasiya</span>
-          <span>M.</span>
+          <span>Mykhaylovska</span>
         </p>
         <nav
           aria-label="Main"
