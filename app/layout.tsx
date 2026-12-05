@@ -5,7 +5,7 @@ import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
 export const metadata: Metadata = {
-  title: "Anastasiya Mykhaylovska — UI/UX designer",
+  title: "Anastasiya Mykhaylovska",
   description: "I design AI-assisted interfaces. Portfolio of Anastasiya Mykhaylovska.",
 };
 
