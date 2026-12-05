@@ -103,10 +103,11 @@ Only for the places named here.
 
 ## Later: home page step (not part of building `/contact`)
 
-Done after `/contact` exists. Update [homepage.md](homepage.md) in that step.
+Done, after `/contact` was built. Texts are in [homepage.md](homepage.md).
 
-- The home contact section (`id="contact"`) heading changes from "Contact me" to **Let’s talk about your project**. No extra line.
-- `text-display-m` as now, three set lines at all widths: "Let’s talk" / "about your" / "project". "talk" is italic in `accent`.
+- The home contact section (`id="contact"`) heading changed from "Contact me" to **Let’s talk about your project**. No extra line near the heading.
+- `text-display-m` as before, three set lines at all widths: "Let’s talk" / "about your" / "project". "talk" is italic in `accent`.
+- Under the form, only on the home page and outside `ContactForm`: "Prefer email or LinkedIn? Visit my Contact page." with "Contact page" linking to `/contact`.
 - Everything else in the section stays: layout, position of the heading, form.
 
 ## Later: menu step

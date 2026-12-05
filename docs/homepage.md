@@ -96,11 +96,13 @@ Look: light background, no dots. The label and the statement on the left, the pa
 
 **Visitor question:** How do I get in touch?
 
-- Heading: Contact me
+- Section id: `contact`
+- Heading, three set lines at all widths: Let’s talk / about your / project. The word "talk" is italic in `accent`.
 - Fields: Name, Email, Message
 - Under the message field: Up to 1,000 characters
 - Button: Send message (while sending: Sending…)
 - Under the button: I reply within one business day.
+- Under the form, only on the home page (not part of the form component): Prefer email or LinkedIn? Visit my Contact page. Only "Contact page" is a link, to `/contact` (underlined, hover `link-hover`, visible focus outline).
 - Error summary above the form: Check these fields:
 - Errors:
   - Enter your name
