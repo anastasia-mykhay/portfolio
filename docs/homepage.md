@@ -70,15 +70,27 @@ Look: dark background, the intro as a staircase from 768. Step names are small (
 
 **Visitor question:** Who is this person?
 
-Heading: About me
+Heading: About me (section id: `about`)
 
-Large statement:
-> Design is where both of those instincts converge.
+Large statement, three set lines:
+> Design / starts with / understanding.
 
-Two paragraphs below it, stepped, each with a dot:
-> I studied how people, systems and cultures connect, earning a BA in International Relations and Development. Years of photography as a hobby shaped how I see composition, detail and balance.
+Two paragraphs:
+> I'm a UI/UX designer with a background in / International Relations and Development.
 
-> Today I'm drawn to designing around AI, where the rules are still taking shape. I enjoy asking careful questions and turning new possibilities into products people love to use.
+From 768 the second line of this paragraph starts with "International".
+
+> My studies taught me to see different sides of a question, and more than ten years of photography trained my eye for detail and composition.
+
+Link: **More about me**, to `/about`.
+
+Look: light background, no dots. The label and the statement on the left, the paragraphs and the link on the right. At 768 the label starts higher than the texts, which begin level with the word "Design" (48 px lower). From 1024 the bottoms of the two sides are aligned. The statement is `text-display-m` below 1024 and `text-display-l` from 1024. Only the word "Design" is in `accent` (approved although its contrast on the light background is low, about 2 : 1). The link is uppercase `text-label`, underlined, dark; on hover the underline is thicker and in `accent`.
+
+| Width | Columns (of 12) |
+| --- | --- |
+| 375 | One column: statement, 32 px, texts. |
+| 768 | Statement in columns 1–6, texts in 7–12. |
+| 1024, 1440 | Statement in columns 1–7, texts in 9–12. |
 
 ## 6. Contact form
 
