@@ -6,29 +6,37 @@
 const steps = [
   {
     title: "Understand",
-    lines: ["I start with the topic", "and the people", "I’m designing for."],
+    lines: [
+      "I learn how the business",
+      "works, who its people are",
+      "and what needs solving.",
+    ],
     color: "text-project-miri",
   },
   {
-    title: "Find the direction",
-    lines: ["I turn open questions", "into solutions", "for what to design."],
+    title: "Research",
+    lines: [
+      "I study context, competitors",
+      "and visual references to shape",
+      "a solution for your business.",
+    ],
     color: "text-project-rentflow",
   },
   {
-    title: "Explore ideas",
+    title: "Test the idea",
     lines: [
-      "I explore different ideas,",
-      "question my first assumptions",
-      "and choose what works best.",
+      "I question each idea first:",
+      "does it solve the problem,",
+      "or does it only look good?",
     ],
     color: "text-project-studio",
   },
   {
-    title: "Create",
+    title: "Design and refine",
     lines: [
-      "I turn insights into experiences",
-      "and refine the details",
-      "until they feel clear.",
+      "I turn the idea into screens",
+      "and keep refining them until",
+      "they’re useful and enjoyable.",
     ],
     color: "text-project-sema",
   },
@@ -58,11 +66,15 @@ export function HowIWorkSection() {
           </p>
         </div>
 
-        {/* До md одна колонка, від md дві. Від lg ряд: колонки завширшки як їхній текст, тому проміжки між ними візуально однакові. */}
-        <ol className="grid gap-12 md:grid-cols-2 md:gap-x-6 md:pt-8 lg:flex lg:justify-between lg:gap-x-6">
+        {/* До md одна колонка. Колонки завширшки як їхній текст. Від md дві колонки з однаковими проміжками ліворуч, посередині й праворуч. Від lg ряд від краю до краю з однаковими проміжками. */}
+        <ol className="grid gap-12 md:auto-cols-max md:justify-evenly md:gap-x-6 md:pt-8 lg:flex lg:justify-between">
           {steps.map((step) => (
-            <li key={step.title} className="flex flex-col gap-4">
-              <h3 className={`text-step ${step.color}`}>{step.title}</h3>
+            <li
+              key={step.title}
+              className="flex flex-col gap-4 md:odd:col-start-1 md:even:col-start-2"
+            >
+              {/* Виняток лише тут: text-body-l для назви кроку. */}
+              <h3 className={`text-body-l ${step.color}`}>{step.title}</h3>
               <p className="text-body text-text-muted-on-dark">
                 {step.lines.map((line) => (
                   <span key={line} className="block">

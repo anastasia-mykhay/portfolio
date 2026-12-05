@@ -47,14 +47,24 @@ Heading: How I work
 Intro:
 > Every project is different, but these four steps guide my work.
 
+Each step is exactly three set lines, shown here with " / ".
+
 1. **Understand**
-   > I start with the topic and the people I'm designing for.
-2. **Find the direction**
-   > I turn open questions into solutions for what to design.
-3. **Explore ideas**
-   > I explore different ideas, question my first assumptions and choose what works best.
-4. **Create**
-   > I turn insights into experiences and refine the details until they feel clear.
+   > I learn how the business / works, who its people are / and what needs solving.
+2. **Research**
+   > I study context, competitors / and visual references to shape / a solution for your business.
+3. **Test the idea**
+   > I question each idea first: / does it solve the problem, / or does it only look good?
+4. **Design and refine**
+   > I turn the idea into screens / and keep refining them until / they're useful and enjoyable.
+
+Look: dark background, the intro as a staircase from 768. Step names are small (`text-body-l`), each in its project colour.
+
+| Width | Steps |
+| --- | --- |
+| 375 | One column. |
+| 768 | Two columns, as wide as their text, with equal space on the left, between them and on the right. |
+| 1024, 1440 | One row, columns as wide as their text with equal gaps: the first starts where "Every" starts, the last ends where "work." ends. |
 
 ## 5. About me
 
