@@ -22,8 +22,7 @@ export function InvitationSection() {
         </p>
         {/* До md кнопка на всю ширину, від md завширшки як її текст. */}
         <div className="flex flex-col md:items-start">
-          {/* Коли зʼявиться сторінка Contact, адресу замінити на /contact. */}
-          <Button href="/#contact" size="lg" background="dark">
+          <Button href="/contact" size="lg" background="dark">
             Get in touch
           </Button>
         </div>

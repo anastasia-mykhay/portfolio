@@ -1,0 +1,20 @@
+import { ChannelsSection } from "./ChannelsSection";
+import { FormSection } from "./FormSection";
+import { IntroSection } from "./IntroSection";
+
+/** Сторінка «Contact». Тексти й порядок такі самі, як у docs/contact.md. */
+export default function Contact() {
+  return (
+    // Уся сторінка один темний блок: 64 px (py-section) і ще 32 px зверху та знизу.
+    <main className="bg-canvas-dark px-6 py-section text-text-on-dark">
+      <div className="mx-auto w-full max-w-page py-8">
+        <IntroSection />
+        {/* Єдина лінія на сторінці, по 48 px над і під нею. Від lg канали в колонках 1–6, форма в 7–12. */}
+        <div className="mt-12 flex flex-col gap-12 border-t border-line-dark pt-12 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6">
+          <ChannelsSection />
+          <FormSection />
+        </div>
+      </div>
+    </main>
+  );
+}

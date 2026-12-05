@@ -93,7 +93,7 @@ Background `canvas-dark`, text `text-on-dark`. 64 px section padding plus 32 px 
   > Looking for a designer?
 - Text (`text-body`):
   > Whether you need a new website or app, or a designer for your team, I'd be glad to hear from you.
-- Button: `Button`, primary, size `lg`, for a dark background: **Get in touch**. It leads to `/#contact` (the form on the home page). When the Contact page exists, it leads to `/contact`.
+- Button: `Button`, primary, size `lg`, for a dark background: **Get in touch**. It leads to `/contact` (see [contact.md](contact.md)).
 
 | Width | Behaviour |
 | --- | --- |
