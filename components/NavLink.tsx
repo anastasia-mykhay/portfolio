@@ -8,13 +8,15 @@ type NavLinkProps = {
   href: string;
   /** Поточна сторінка: лінія кольору accent під словом і aria-current="page". */
   current?: boolean;
-  /** Де стоїть посилання, від цього залежить зона натискання. inline: без полів. menu: до lg на всю ширину з полями 12 px, від lg без полів. footer: поля 8 px. */
+  /** Де стоїть посилання, від цього залежить зона натискання. inline: без полів. menu: до lg на всю ширину з полями 12 px зверху й знизу, від lg поля 4 px з усіх боків, які не зсувають сусідів. footer: поля 8 px. */
   placement?: "inline" | "menu" | "footer";
 };
 
 const placementClasses = {
   inline: "",
-  menu: "block py-3 lg:py-0",
+  /* Від lg: поле p-1 робить зону натискання не нижчою за 24 px, -m-1 повертає
+     місце, а контур фокуса без відступу лишається там, де був. */
+  menu: "block py-3 lg:-m-1 lg:p-1 lg:focus-visible:outline-offset-0",
   footer: "block py-2",
 };
 

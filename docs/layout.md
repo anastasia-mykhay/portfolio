@@ -4,7 +4,7 @@ The navigation and the footer are on every page. Only `app/layout.tsx` includes 
 
 Design approved 2026-12-05. 375 has no prefix, 768 is `md:`, 1024 is `lg:`, 1440 is `xl:` (the content stays within `max-w-page`). Side padding is 24 px. Both blocks are dark: background `canvas-dark`.
 
-## Navigation
+## Navigation (id: nav)
 
 **Visitor question:** Where can I go on this page?
 
@@ -23,7 +23,7 @@ The navigation is not sticky.
 | --- | --- | --- |
 | 375 | Name on the left, menu button on the right, centred on one middle line. | Not in the navigation and not in the menu. On the home page only, it is lower on the first screen (see below). |
 | 768 | Name on the left; button and menu button on the right. All on one line, centred on one middle line. 24 px between the button and the menu button. | In the top line, size `md`. |
-| 1024 | One row, as built before: name on the left; the three links and the button on the right. No menu button. | At the right end of the row, size `md`. |
+| 1024 | One row, as built before: name on the left; the three links and the button on the right. No menu button. Each link's tap area is at least 24 px high (4 px around the text, taking no extra room). | At the right end of the row, size `md`. |
 | 1440 | As at 1024, within `max-w-page`. | As at 1024. |
 
 **Home page at 375:** the button stands on the first screen under the two hero paragraphs, above the bottom strip: full width, size `lg`, 32 px under the second paragraph. Hidden from 768. Other pages have no such button at 375 (the About page ends with "Get in touch", the Contact page has the form).
@@ -73,7 +73,7 @@ Projects is a section of the home page and is never marked. The same mark is use
 
 Tab order follows what is seen at each width.
 
-## Footer
+## Footer (id: footer)
 
 **Visitor question:** Is there another way to reach this designer?
 

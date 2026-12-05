@@ -83,6 +83,7 @@ export function SiteHeader() {
     /* relative: від цієї смуги на всю ширину вікна рахується випадне меню. */
     <div className="relative bg-canvas-dark px-6 pt-8 text-text-on-dark">
       <header
+        id="nav"
         onClick={handleClick}
         className="mx-auto flex w-full max-w-page items-center justify-between gap-6 lg:items-end"
       >

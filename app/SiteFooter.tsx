@@ -8,7 +8,7 @@ import { NavLink } from "@/components/NavLink";
  */
 export function SiteFooter() {
   return (
-    <footer className="bg-canvas-dark px-6 pb-6 text-text-on-dark">
+    <footer id="footer" className="bg-canvas-dark px-6 pb-6 text-text-on-dark">
       {/* До md два ряди (імʼя знизу під другою лінією), від md один ряд з імʼям ліворуч. */}
       <div className="mx-auto flex w-full max-w-page flex-col-reverse gap-4 border-t border-line-dark pt-4 md:flex-row md:items-center md:justify-between md:gap-6">
         <p className="border-t border-line-dark pt-4 text-label uppercase text-text-muted-on-dark md:border-t-0 md:pt-0">
