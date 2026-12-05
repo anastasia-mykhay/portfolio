@@ -32,7 +32,7 @@ Background `canvas-dark`, text `text-on-dark`. It continues the dark navigation 
   > understand
   > before I design
 - Intro (`text-body`), 32 px under the heading:
-  > I'm a UI/UX designer who starts with questions and turns what I learn into screens that are useful and enjoyable to use.
+  > I'm a designer who starts with questions and turns what I learn into screens that are useful and enjoyable to use.
 - Portrait: a photo of the designer, prepared as a 4:5 file, shown with `next/image` in that proportion, corners `rounded-image`, no shadow. Alt text: `Portrait of Anastasiya Mykhaylovska`.
 
 No dot or marker beside the intro. No other photo on the page.
@@ -40,9 +40,9 @@ No dot or marker beside the intro. No other photo on the page.
 | Width | Behaviour |
 | --- | --- |
 | 375 | Heading lines are left-aligned, no steps. Intro wraps naturally, left-aligned. Portrait under the intro (32 px), columns 3–10, centred. |
-| 768 | Heading and intro in columns 1–8. Heading in small steps: line 1 starts at column 1, line 2 at column 2, line 3 at column 3. Intro is two set lines, broken after "and turns". The intro lines are left-aligned, and the block is placed so that its longest line ends level with the end of the words "before I design". Portrait on the right, columns 9–12. The bottom of the portrait is level with the bottom of the intro. |
-| 1024 | Heading and intro in columns 1–9, with bigger steps: lines start at columns 1, 3 and 5. Intro as at 768. Portrait on the right, columns 10–12. The bottom of the portrait is level with the bottom of the intro. |
-| 1440 | As at 1024, within `max-w-page`. |
+| 768 | A four-step staircase on the right: heading lines start at columns 5, 6 and 7, the intro at column 8. The intro wraps naturally in columns 8–12, left-aligned. Portrait on the left, columns 1–4. The bottom of the portrait is level with the bottom of the intro. |
+| 1024 | As at 768, with the portrait in columns 1–3. |
+| 1440 | As at 1024, within `max-w-page`. From `xl` the intro is two set lines, the second starting with "I learn". |
 
 ## 2–4. Light rows
 

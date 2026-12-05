@@ -9,49 +9,39 @@ export function IntroSection() {
       aria-labelledby="about-intro-title"
       className="bg-canvas-dark px-6 py-section text-text-on-dark"
     >
-      {/* До md портрет під текстом, від md праворуч, а низ портрета на рівні низу вступу (md:items-end). */}
+      {/* До md портрет під текстом, від md ліворуч, а низ портрета на рівні низу вступу (md:items-end). */}
       <div className="mx-auto flex w-full max-w-page flex-col gap-8 md:grid md:grid-cols-12 md:items-end md:gap-x-6 md:gap-y-0">
-        <div className="flex flex-col gap-8 md:col-span-8 lg:col-span-9">
-          {/* Виняток лише тут: text-display-m для h1. Від md сходинки: на планшеті менші (колонки 1, 2 і 3 із 8), від lg більші (колонки 1, 3 і 5 із 12). */}
+        {/* Від md чотири сходинки: три рядки заголовка (колонки 5, 6 і 7 із 12) і вступ (колонка 8). */}
+        <div className="flex flex-col gap-8 md:col-span-8 md:col-start-5 md:row-start-1">
+          {/* Виняток лише тут: text-display-m для h1. */}
           <h1
             id="about-intro-title"
-            className="text-display-m md:grid md:grid-cols-8 md:gap-x-6 lg:grid-cols-12"
+            className="text-display-m md:grid md:grid-cols-8 md:gap-x-6"
           >
             <span className="block md:col-span-full">I like to </span>
-            <span className="block md:col-span-7 md:col-start-2 lg:col-span-10 lg:col-start-3">
+            <span className="block md:col-span-7 md:col-start-2">
               understand{" "}
             </span>
-            <span className="block md:col-span-6 md:col-start-3 lg:col-span-8 lg:col-start-5">
+            <span className="block md:col-span-6 md:col-start-3">
               before I design
             </span>
           </h1>
 
-          {/* Від md блок вступу зсунутий праворуч: його найдовший рядок закінчується там, де слова «before I design», а самі рядки вирівняні по лівому краю. Невидима копія цих слів задає ширину, а ширший за неї абзац виступає ліворуч. */}
-          <div className="md:grid md:grid-cols-8 md:gap-x-6 lg:grid-cols-12">
-            <div className="md:col-span-6 md:col-start-3 md:w-max lg:col-span-8 lg:col-start-5">
-              <span
-                aria-hidden="true"
-                className="invisible hidden h-0 text-display-m md:block"
-              >
-                before I design
+          {/* Два задані рядки лише від xl: вужче вони не вміщаються від своєї колонки, тому текст переноситься сам. */}
+          <div className="md:grid md:grid-cols-8 md:gap-x-6">
+            <p className="text-body md:col-span-5 md:col-start-4">
+              <span className="xl:block">
+                I’m a designer who starts with questions and turns what{" "}
               </span>
-              <div className="md:flex md:w-0 md:min-w-full md:justify-end">
-                <p className="text-body md:w-max md:shrink-0">
-                  <span className="md:block">
-                    I’m a UI/UX designer who starts with questions and turns{" "}
-                  </span>
-                  <span className="md:block">
-                    what I learn into screens that are useful and enjoyable to
-                    use.
-                  </span>
-                </p>
-              </div>
-            </div>
+              <span className="xl:block">
+                I learn into screens that are useful and enjoyable to use.
+              </span>
+            </p>
           </div>
         </div>
 
         {/* Виняток лише тут: портрет із rounded-image і без тіні. */}
-        <div className="grid grid-cols-12 gap-x-6 md:col-span-4 md:block lg:col-span-3">
+        <div className="grid grid-cols-12 gap-x-6 md:col-span-4 md:col-start-1 md:row-start-1 md:block lg:col-span-3">
           <Image
             src={portrait}
             alt="Portrait of Anastasiya Mykhaylovska"
