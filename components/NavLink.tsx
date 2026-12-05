@@ -1,14 +1,30 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 
 type NavLinkProps = {
-  /** Текст посилання. */
-  children: string;
-  /** Адреса, куди веде посилання, наприклад «/#projects». */
+  /** Текст посилання. Імʼя в меню передають двома рядками (два span із класом block). */
+  children: ReactNode;
+  /** Адреса, куди веде посилання, наприклад «/about». */
   href: string;
+  /** Поточна сторінка: лінія кольору accent під словом і aria-current="page". */
+  current?: boolean;
+  /** Де стоїть посилання, від цього залежить зона натискання. inline: без полів. menu: до lg на всю ширину з полями 12 px, від lg без полів. footer: поля 8 px. */
+  placement?: "inline" | "menu" | "footer";
 };
 
-/** Посилання меню в шапці сайту. Лише для темного фону canvas-dark. */
-export function NavLink({ children, href }: NavLinkProps) {
+const placementClasses = {
+  inline: "",
+  menu: "block py-3 lg:py-0",
+  footer: "block py-2",
+};
+
+/** Посилання меню в шапці й футері сайту. Лише для темного фону canvas-dark. */
+export function NavLink({
+  children,
+  href,
+  current = false,
+  placement = "inline",
+}: NavLinkProps) {
   /*
     Для якорів («#…» і «/#…») беремо звичайний <a>. Link прокручує лише тоді,
     коли частина адреси після # змінюється, тому повторний клік нічого не робив.
@@ -18,7 +34,12 @@ export function NavLink({ children, href }: NavLinkProps) {
   return (
     <Anchor
       href={href}
-      className="text-label uppercase no-underline text-text-on-dark hover:text-link-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text-on-dark"
+      aria-current={current ? "page" : undefined}
+      className={`text-label uppercase text-text-on-dark hover:text-link-hover focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-text-on-dark ${
+        current
+          ? "underline decoration-accent decoration-2 underline-offset-8"
+          : "no-underline"
+      } ${placementClasses[placement]}`}
     >
       {children}
     </Anchor>

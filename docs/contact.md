@@ -112,4 +112,4 @@ Done, after `/contact` was built. Texts are in [homepage.md](homepage.md).
 
 ## Later: menu step
 
-The menu's "Contact" link and the "Discuss your project" button are not changed when `/contact` is built. If page changes stop reloading the whole site, check the form on `/` and `/contact` one after the other: both use the same field ids.
+Done with the menu (see [layout.md](layout.md)). The menu's "Contact" link leads to `/contact`; the "Discuss your project" button still leads to `/#contact`. Page changes through links no longer reload the whole site, so the form on `/` and `/contact` has to be checked one after the other: both use the same field ids.

@@ -1,4 +1,5 @@
-﻿import { Marker } from "@/components/Marker";
+﻿import { Button } from "@/components/Button";
+import { Marker } from "@/components/Marker";
 import { AboutSection } from "./AboutSection";
 import { ContactSection } from "./ContactSection";
 import { HowIWorkSection } from "./HowIWorkSection";
@@ -39,6 +40,13 @@ export default function Home() {
                 Four projects, each shown from the first question to the final
                 screens, with the reasoning in between.
               </p>
+            </div>
+
+            {/* Лише до md: від md ця кнопка стоїть у шапці. */}
+            <div className="mt-8 flex flex-col md:hidden">
+              <Button href="/#contact" size="lg" background="dark">
+                Discuss your project
+              </Button>
             </div>
           </div>
 

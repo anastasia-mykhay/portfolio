@@ -8,6 +8,7 @@
 
 - Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript, Tailwind CSS 4, Storybook 10. Імпорти через `@/`.
 - `app/`: сторінки (`page.tsx`; `about/` і `contact/` зі своїми секціями) і секції головної (`ProjectsSection.tsx`, `ContactSection.tsx` та інші), шапка й футер (`SiteHeader.tsx`, `SiteFooter.tsx`), контактна форма (`ContactForm.tsx`, серверна функція `contactAction.ts`; див. «Форма заявки»), `layout.tsx`, `globals.css` (токени), `fonts.ts`.
+- Меню (`app/SiteHeader.tsx`, клієнтський файл): імʼя веде на `/`, пункти Projects (`/#projects`), About me (`/about`), Contact (`/contact`), кнопка «Discuss your project» веде на `/#contact`. До `lg` пункти у випадному меню за кнопкою «Menu»; кнопка «Discuss your project» від `md` у верхньому рядку, а до `md` лише на першому екрані головної (`app/page.tsx`). Футер: імʼя, посилання About me і Contact, «Back to top». Подробиці: `docs/layout.md`.
 - `components/`: компоненти, поруч історії `*.stories.tsx`. `stories/Tokens.mdx`: сторінка токенів.
 - `assets/`: картинки. Їх імпортують (`import miriHome from "@/assets/miri-home.png"`) і показують через `next/image`. Виняток: `app/favicon.ico`.
 - Команди: `npm run dev` (сайт, порт 3000), `npm run lint`, `npm run build` (спершу Storybook у `public/storybook`, потім сайт: збірка Next.js з перевіркою типів), `npm run storybook`, `npm run build-storybook`. Тестів немає.
@@ -28,7 +29,7 @@
 - `text-muted`: приглушений текст і неактивні номери на `canvas`. `text-muted-on-dark`: приглушений текст на темному.
 - `line`: розділювачі на світлому й неактивні крапки рейки. `line-dark`: розділювачі на темному.
 - `project-miri`, `project-rentflow`, `project-studio`, `project-sema` (`bg-project-miri`): лише заливки й маркери, ніколи не для тексту на `canvas`. На картках текст завжди `text`, не `text-on-dark`.
-- `accent`: акцент головної дії й дрібних деталей. Заливка основної `Button` (текст на ній `text`) і ховер другорядної, крапка й кільце біля абзаців hero, слово «talk» у заголовках `/contact` і контактної секції головної (див. «Правила»). На `canvas` лише як заливка під текстом `text` з межею: не для тексту й дрібних деталей (два винятки в блоці «About me» головної: див. «Правила»).
+- `accent`: акцент головної дії й дрібних деталей. Заливка основної `Button` (текст на ній `text`) і ховер другорядної, крапка й кільце біля абзаців hero, слово «talk» у заголовках `/contact` і контактної секції головної (див. «Правила»). На `canvas` лише як заливка під текстом `text` з межею: не для тексту й дрібних деталей (два винятки в блоці «About me» головної: див. «Правила»). Також лінія 2 px під посиланням поточної сторінки в меню (`NavLink` з `current`).
 - `error`: лише помилки форми (текст, іконка, межа) на `canvas-dark`, не на `canvas`. Колір не єдиний сигнал помилки.
 - `link-hover` (той самий колір, що `accent`): ховер посилань на темному фоні.
 - Лінія над ролями в картці: колір тексту на 35% (`border-text/35`).
@@ -43,7 +44,7 @@
 | --- | --- |
 | `text-display-xl` | заголовок hero |
 | `text-display-l` | заголовок «Projects», `h1` сторінки Contact і від `lg` велика фраза «About me» головної |
-| `text-display-m` | назва картки, велика фраза в «How I work» та (до `lg`) в «About me», заголовок контактної секції головної («Let’s talk about your project») |
+| `text-display-m` | назва картки, велика фраза в «How I work» та (до `lg`) в «About me», заголовок контактної секції головної («Let’s talk about your project»). На екранах вужчих за 375 px меншає (≈ 44 px на 320) |
 | `text-display-s` | підзаголовок картки й окремий підзаголовок на сторінках кейсів |
 | `text-email` | лише email у футері (`FooterEmail`, зараз на сайті не показується): 20–84 px, трекінг -0.03em; підібраний, щоб адреса на 26 символів стояла в один рядок |
 | `text-step` | лише вступ сторінки Contact і повідомлення про успіх контактної форми до `lg`: 24–36 px. Від `lg` це повідомлення має `lg:text-display-s`, щоб стояти в два рядки: виняток із правила про `display-*` лише тут |
@@ -90,7 +91,7 @@
 | `BackToTop` | кнопка «Back to top», лише у футері на `canvas-dark` | default, hover, focus-visible, коротко після кліку (кільце вгорі) |
 | `Button` | кнопка дії або посилання-кнопка, на `canvas` і `canvas-dark` (проп `background`) | `primary`, `secondary`; `md`, `lg`; default, hover, focus-visible, disabled з поясненням (без нього лише тоді, коли причину називає текст кнопки, «Sending…») |
 | `FormField` | поле форми з міткою, підказкою й помилкою, лише на `canvas-dark`; проп `id` для посилань зі зведення помилок, `autoComplete` | однорядкове (`text`, `email`) і `multiline`; default, focus-visible, filled, error (під полем замість підказки, з прихованим префіксом «Error:») |
-| `NavLink` | посилання меню в шапці сайту, лише на `canvas-dark` | default, hover, focus-visible |
+| `NavLink` | посилання меню: імʼя й пункти шапки, випадне меню, посилання футера; лише на `canvas-dark` | default, current, hover, focus-visible; `placement`: `inline`, `menu`, `footer` |
 | `Pill` | плашка-тег на картках проєктів | один варіант, неінтерактивна |
 | `Marker` | декоративна крапка-маркер перед текстом | `hollow`, `filled`; неінтерактивна |
 | `RoleItem` | пункт картки проєкту: крапка, назва, текст («Question», «Decision») | крапка `hollow` або `filled`; неінтерактивний |
@@ -130,6 +131,7 @@
 - Виняток лише для слова «talk» у заголовку `/contact` і в заголовку контактної секції головної: курсив, колір `accent`.
 - Виняток лише для назв чотирьох кроків у «How I work» (`app/HowIWorkSection.tsx`): `text-body-l`.
 - Винятки лише для блока «About me» головної (`app/AboutSection.tsx`): велика фраза від `lg` має `lg:text-display-l`; лише слово «Design» у ній кольору `accent` на `canvas` (контраст близько 2 : 1, нижче норми; погоджено тільки для цього слова); посилання «More about me» підкреслене, на ховер лінія товща й кольору `accent`.
+- Винятки лише для меню (`docs/layout.md`): маленька іконка кнопки меню намальована прямо в `app/SiteHeader.tsx` (не компонент, без історії); друга кнопка «Discuss your project» на першому екрані головної до `md`.
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#fff]`) заборонені.
 - Якщо токена бракує, спитай мене. Нових кольорів і токенів без моєї згоди не додавай.
 - Нових елементів, яких немає в моєму дизайні, не вигадуй. Тимчасові заглушки й пробні стани в коді (позначені `ТИМЧАСОВО`, «Screens in progress», текст замість email) не є частиною дизайн-системи: не копіюй їх.

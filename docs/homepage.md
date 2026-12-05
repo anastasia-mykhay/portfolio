@@ -28,7 +28,7 @@ Shared by all pages: moved to [layout.md](layout.md).
 - Line 1: Turning AI features into screens built around the person using them.
 - Line 2: Four projects, each shown from the first question to the final screens, with the reasoning in between.
 - Label: UI/UX designer · Human–AI interaction
-- Button: Discuss your project, in the top menu (see [layout.md](layout.md))
+- Button: Discuss your project, in the top menu from 768; at 375 on the first screen, under the two lines (see [layout.md](layout.md))
 
 The text stays as it is. Only the button is new.
 

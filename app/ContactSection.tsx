@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ContactForm } from "./ContactForm";
 
-/** Блок контактної форми на темному фоні. Ціль пункту меню «Contact» і кнопки в hero. */
+/** Блок контактної форми на темному фоні. Ціль кнопки «Discuss your project». */
 export function ContactSection() {
   return (
     <section
