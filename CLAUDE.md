@@ -152,6 +152,7 @@
 ## Посилання
 
 - План сайту: `docs/portfolio-website-plan.md`
+- Опис головної сторінки (`/`): `docs/homepage.md`
 - Опис сторінки About (`/about`): `docs/about.md`
 - Опис сторінки Contact (`/contact`), там само вигляд заголовка контактної секції головної й погоджені винятки: `docs/contact.md`
 - Спільне для всіх сторінок (меню й футер): `docs/layout.md`
