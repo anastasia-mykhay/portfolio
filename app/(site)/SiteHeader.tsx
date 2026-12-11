@@ -42,7 +42,7 @@ function DiscussButton() {
 
 /**
  * Шапка сайту: імʼя, меню й кнопка. Бічні поля й ширина такі самі, як у hero.
- * Підключає її лише app/layout.tsx. До lg посилання сховані за кнопкою меню.
+ * Підключає її лише app/(site)/layout.tsx. До lg посилання сховані за кнопкою меню.
  * Опис: docs/layout.md.
  */
 export function SiteHeader() {

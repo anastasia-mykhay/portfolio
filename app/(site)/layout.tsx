@@ -1,6 +1,6 @@
 ﻿import type { Metadata } from "next";
-import "./globals.css";
-import { archivo } from "./fonts";
+import "@/app/globals.css";
+import { archivo } from "@/app/fonts";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 

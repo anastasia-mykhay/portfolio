@@ -7,10 +7,14 @@
 Портфоліо UI/UX-дизайну: головна (`/`: hero, проєкти, контакт), About (`/about`), Contact (`/contact`) і, за планом, сторінка на кожен проєкт (ще не зроблені, структуру не вирішено). Тексти сайту лише англійською. Факти про проєкти (ролі, статуси, тестування) бери з плану сайту, не вигадуй.
 
 - Next.js 16 (App Router, `cacheComponents`), React 19, TypeScript, Tailwind CSS 4, Storybook 10. Імпорти через `@/`.
-- `app/`: сторінки (`page.tsx`; `about/` і `contact/` зі своїми секціями) і секції головної (`ProjectsSection.tsx`, `ContactSection.tsx` та інші), шапка й футер (`SiteHeader.tsx`, `SiteFooter.tsx`), контактна форма (`ContactForm.tsx`, серверна функція `contactAction.ts`; див. «Форма заявки»), `layout.tsx`, `globals.css` (токени), `fonts.ts`.
-- Меню (`app/SiteHeader.tsx`, клієнтський файл): імʼя веде на `/`, пункти Projects (`/#projects`), About me (`/about`), Contact (`/contact`), кнопка «Discuss your project» веде на `/#contact`. До `lg` пункти у випадному меню за кнопкою «Menu»; кнопка «Discuss your project» від `md` у верхньому рядку, а до `md` лише на першому екрані головної (`app/page.tsx`). Футер: імʼя, посилання About me і Contact, «Back to top». Подробиці: `docs/layout.md`.
+- `app/`: два окремі кореневі layout через route groups (дужки в назві теки в адресу не входять).
+  - `app/(site)/`: сайт. Сторінки (`page.tsx`; `about/` і `contact/` зі своїми секціями) і секції головної (`ProjectsSection.tsx`, `ContactSection.tsx` та інші), шапка й футер (`SiteHeader.tsx`, `SiteFooter.tsx`), контактна форма (`ContactForm.tsx`, серверна функція `contactAction.ts`; див. «Форма заявки»), `layout.tsx` (кореневий layout сайту). Нові сторінки сайту кладуться сюди.
+  - `app/(admin)/`: адмінка Keystatic (`/keystatic`), свій кореневий `layout.tsx` без шапки, футера й стилів сайту. Див. «CMS Keystatic».
+  - Прямо в `app/` лишаються спільні файли: `globals.css` (токени), `fonts.ts`, `favicon.ico`, а також `api/keystatic/` (API адмінки).
+- Меню (`app/(site)/SiteHeader.tsx`, клієнтський файл): імʼя веде на `/`, пункти Projects (`/#projects`), About me (`/about`), Contact (`/contact`), кнопка «Discuss your project» веде на `/#contact`. До `lg` пункти у випадному меню за кнопкою «Menu»; кнопка «Discuss your project» від `md` у верхньому рядку, а до `md` лише на першому екрані головної (`app/(site)/page.tsx`). Футер: імʼя, посилання About me і Contact, «Back to top». Подробиці: `docs/layout.md`.
 - `components/`: компоненти, поруч історії `*.stories.tsx`. `stories/Tokens.mdx`: сторінка токенів.
-- `assets/`: картинки. Їх імпортують (`import miriHome from "@/assets/miri-home.png"`) і показують через `next/image`. Виняток: `app/favicon.ico`.
+- `assets/`: картинки. Їх імпортують (`import miriHome from "@/assets/miri-home.png"`) і показують через `next/image`. Виняток: `app/favicon.ico` і картинки кейсів (див. «Правила»).
+- `keystatic.config.ts` (корінь проєкту): конфіг CMS. Кейси: `content/work/<slug>/index.mdoc`. Див. «CMS Keystatic».
 - Команди: `npm run dev` (сайт, порт 3000), `npm run lint`, `npm run build` (спершу Storybook у `public/storybook`, потім сайт: збірка Next.js з перевіркою типів), `npm run storybook`, `npm run build-storybook`. Тестів немає.
 
 ## Робота з Git
@@ -63,7 +67,7 @@
 - **Тінь**: `shadow-screen`, для скріншотів.
 - **Пропорції**: токенів `--aspect-*` немає. Скріншоти в природних пропорціях, без обрізання й розтягування.
 
-**Розкладка сторінки** (лише в сторінках і секціях в `app/`, у `components/` ніколи):
+**Розкладка сторінки** (лише в сторінках і секціях в `app/(site)/`, у `components/` ніколи):
 
 - `max-w-page` (1232 px): ширина вмісту.
 - `--spacing-section` (64 px): відстань між великими секціями (`gap-section`, `pt-section`, `py-section`).
@@ -103,8 +107,8 @@
 
 ## Форма заявки
 
-- Форма: один компонент `app/ContactForm.tsx` на двох сторінках: секція `id="contact"` на головній (`app/ContactSection.tsx`) і `id="contact-form"` на `/contact` (`app/contact/FormSection.tsx`). Не копіюй його. Тексти дослівно з `docs/homepage.md`. Рядок із посиланням на `/contact` під формою є лише на головній: він у `app/ContactSection.tsx`, не в `ContactForm`.
-- Серверна функція: `app/contactAction.ts` (`submitContactForm`): перевіряє поля й поле-пастку, потім надсилає лист через Resend (`resend.emails.send()`, клієнт створюється всередині функції).
+- Форма: один компонент `app/(site)/ContactForm.tsx` на двох сторінках: секція `id="contact"` на головній (`app/(site)/ContactSection.tsx`) і `id="contact-form"` на `/contact` (`app/(site)/contact/FormSection.tsx`). Не копіюй його. Тексти дослівно з `docs/homepage.md`. Рядок із посиланням на `/contact` під формою є лише на головній: він у `app/(site)/ContactSection.tsx`, не в `ContactForm`.
+- Серверна функція: `app/(site)/contactAction.ts` (`submitContactForm`): перевіряє поля й поле-пастку, потім надсилає лист через Resend (`resend.emails.send()`, клієнт створюється всередині функції).
 - Ключ: змінна `RESEND_API_KEY` у `.env.local` і в налаштуваннях проєкту на Vercel. Адреса отримувача: змінна `CONTACT_EMAIL`, там само. Її ж бачить відвідувач у повідомленні про збій.
 - Відправник `onboarding@resend.dev` тестовий: без підтвердженого домену Resend доставляє лише на пошту власника акаунта.
 - Будь-який збій (немає змінної, виняток, `error` від Resend): успіху немає, введене лишається, помилка йде в `console.error` без ключа.
@@ -112,26 +116,37 @@
 
 ## Email на сторінці Contact
 
-- Адреса береться зі змінної `CONTACT_EMAIL` під час збірки (`app/contact/ChannelsSection.tsx`): після зміни сайт треба опублікувати знову.
-- У браузер вона йде лише частинами й складається там (`app/contact/EmailChannel.tsx`). Цілою в HTML і даних сторінки її не має бути.
+- Адреса береться зі змінної `CONTACT_EMAIL` під час збірки (`app/(site)/contact/ChannelsSection.tsx`): після зміни сайт треба опублікувати знову.
+- У браузер вона йде лише частинами й складається там (`app/(site)/contact/EmailChannel.tsx`). Цілою в HTML і даних сторінки її не має бути.
 - Поруч кнопка «Copy email» (вимога домашнього завдання). Без `CONTACT_EMAIL` немає ні адреси, ні кнопки.
 - У футері email не показується; `components/FooterEmail.tsx` лишається із заглушкою.
 - Перевіряти сторінку можна звичайним превʼю зі справжньою адресою (вона й так публічна на сайті): вигадану в терміналі задавати не треба. Заборона відкривати `.env*` і записувати адресу у файли діє далі.
 
+## CMS Keystatic
+
+- Адмінка: `/keystatic` (локально http://localhost:3000/keystatic під час `npm run dev`). Режим локальний (`storage: { kind: "local" }`): зміни пишуться прямо у файли проєкту, їх треба комітити. GitHub-режим підключимо пізніше.
+- Конфіг: `keystatic.config.ts` у корені. Колекція «Work» (`work`): кейси.
+- Кейси: `content/work/<slug>/index.mdoc`, кожен у своїй теці (поля зверху, текст кейсу під ними, Markdoc). Назву теки дає поле «Page address (slug)»: лише `a-z`, цифри й дефіс, перевіряє регулярний вираз.
+- Картинки кейсів (обкладинка, OG і картинки в тексті): `public/images/work/<slug>/`, адреса на сайті `/images/work/<slug>/…`. Теку з slug Keystatic додає сам.
+- Адмінка англійською. Поле «Project color» зберігає ключ токена (`miri`, `rentflow`, `studio`, `sema`), з якого береться `bg-project-*`.
+- Keystatic сам не перевіряє формат і розмір картинок (WebP для обкладинки, JPG/PNG 1200×630 для OG) і неповторність «Order on the site»: про це лише підказки в полях.
+- Файли: `app/(admin)/layout.tsx` (кореневий layout адмінки; компонент з `await connection()` загорнутий у `<Suspense>`), `app/(admin)/KeystaticApp.tsx`, `app/(admin)/keystatic/[[...params]]/page.tsx`, `app/api/keystatic/[...params]/route.ts`. Стилі й компоненти сайту в адмінку не підключай.
+
 ## Правила
 
-- Шапку (`SiteHeader`) і футер (`SiteFooter`) підключає лише `app/layout.tsx`; сторінки їх не повторюють. `'use client'` в `app/layout.tsx` не додавай.
+- Шапку (`SiteHeader`) і футер (`SiteFooter`) підключає лише `app/(site)/layout.tsx`; сторінки їх не повторюють. `'use client'` в `app/(site)/layout.tsx` не додавай.
+- Картинки кейсів з Keystatic лежать у `public/images/work/`, решта картинок — за попереднім правилом (`assets/`, імпорт і `next/image`).
 - Виняток лише для головної: щоб шапка й перший блок вміщалися в один екран, в `app/globals.css` є окреме правило (`data-home-hero`). Для інших сторінок і блоків його не використовуй.
 - Мій дизайн і узгодженість сайту важливіші за зручність коду. Спочатку відтвори дизайн наявними токенами, компонентами й правилами. Лише якщо так не виходить, поясни простими словами, що саме відрізнятиметься, покажи варіанти й спитай мене. Не змінюй дизайн і не погіршуй його мовчки. Мій дозвіл на виняток діє тільки для названого місця й не поширюється на інші; нове загальне правило додавай лише з моєю окремою згодою.
 - Кольори, розміри тексту й радіуси лише з `@theme`. `text-white`, `bg-black`, `text-sm`, `rounded-lg` мовчки нічого не дають. `rounded-full`, стандартні тіні (`shadow-lg`) й пропорції (`aspect-video`) спрацюють, але їх не використовуємо.
-- Виняток: `max-w-xs` лише для другого абзацу hero (`app/page.tsx`), для інших елементів не використовуй.
-- Виняток лише для сторінки About (`app/about/`): `text-display-m` для її заголовка `h1` («I like to understand before I design») і для заголовка «Looking for a designer?». Для інших заголовків це не дозвіл.
+- Виняток: `max-w-xs` лише для другого абзацу hero (`app/(site)/page.tsx`), для інших елементів не використовуй.
+- Виняток лише для сторінки About (`app/(site)/about/`): `text-display-m` для її заголовка `h1` («I like to understand before I design») і для заголовка «Looking for a designer?». Для інших заголовків це не дозвіл.
 - Виняток лише для портрета на сторінці About: `rounded-image` і без тіні (`shadow-screen` не додавай). Для інших картинок не використовуй.
-- Винятки лише для сторінки Contact (`app/contact/`): `text-display-l` для `h1`, `text-step` для вступу, `text-body-l` для посилань email і LinkedIn.
+- Винятки лише для сторінки Contact (`app/(site)/contact/`): `text-display-l` для `h1`, `text-step` для вступу, `text-body-l` для посилань email і LinkedIn.
 - Виняток лише для слова «talk» у заголовку `/contact` і в заголовку контактної секції головної: курсив, колір `accent`.
-- Виняток лише для назв чотирьох кроків у «How I work» (`app/HowIWorkSection.tsx`): `text-body-l`.
-- Винятки лише для блока «About me» головної (`app/AboutSection.tsx`): велика фраза від `lg` має `lg:text-display-l`; лише слово «Design» у ній кольору `accent` на `canvas` (контраст близько 2,3 : 1, нижче норми; погоджено тільки для цього слова); посилання «More about me» підкреслене, на ховер лінія товща й кольору `accent`.
-- Винятки лише для меню (`docs/layout.md`): маленька іконка кнопки меню намальована прямо в `app/SiteHeader.tsx` (не компонент, без історії); друга кнопка «Discuss your project» на першому екрані головної до `md`.
+- Виняток лише для назв чотирьох кроків у «How I work» (`app/(site)/HowIWorkSection.tsx`): `text-body-l`.
+- Винятки лише для блока «About me» головної (`app/(site)/AboutSection.tsx`): велика фраза від `lg` має `lg:text-display-l`; лише слово «Design» у ній кольору `accent` на `canvas` (контраст близько 2,3 : 1, нижче норми; погоджено тільки для цього слова); посилання «More about me» підкреслене, на ховер лінія товща й кольору `accent`.
+- Винятки лише для меню (`docs/layout.md`): маленька іконка кнопки меню намальована прямо в `app/(site)/SiteHeader.tsx` (не компонент, без історії); друга кнопка «Discuss your project» на першому екрані головної до `md`.
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#fff]`) заборонені.
 - Якщо токена бракує, спитай мене. Нових кольорів і токенів без моєї згоди не додавай.
 - Нових елементів, яких немає в моєму дизайні, не вигадуй. Тимчасові заглушки й пробні стани в коді (позначені `ТИМЧАСОВО`, «Screens in progress», текст замість email) не є частиною дизайн-системи: не копіюй їх.

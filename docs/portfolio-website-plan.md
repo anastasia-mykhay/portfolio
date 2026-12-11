@@ -21,6 +21,8 @@ Audience: mainly a client, meaning a business that needs a UI/UX designer for a 
 
 The menu and the footer are shared by all pages: [layout.md](layout.md).
 
+**Where things live.** Site pages are in `app/(site)/` (the folder name in brackets is not part of the address). Case content is edited in the Keystatic admin at `/keystatic` (local mode for now, GitHub later): config in `keystatic.config.ts`, each case in its own folder, `content/work/<slug>/index.mdoc`, the case images in `public/images/work/<slug>/`. Other site images stay in `assets/`.
+
 - **Menu:** my name (leads to `/`), Projects (`/#projects`), About me (`/about`), Contact (`/contact`) and the button "Discuss your project" (leads to the form on the home page). Below 1024 px the links are behind a menu button. Below 768 px the "Discuss your project" button is only on the first screen of the home page.
 - **Footer:** my name, links to About me and Contact, and "Back to top". No email address for now.
 

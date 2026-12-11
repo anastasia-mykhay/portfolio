@@ -1,6 +1,6 @@
 # Shared by all pages
 
-The navigation and the footer are on every page. Only `app/layout.tsx` includes them.
+The navigation and the footer are on every page. Only `app/(site)/layout.tsx` includes them.
 
 Design approved 2026-12-05. 375 has no prefix, 768 is `md:`, 1024 is `lg:`, 1440 is `xl:` (the content stays within `max-w-page`). Side padding is 24 px. Both blocks are dark: background `canvas-dark`.
 
@@ -106,6 +106,6 @@ Only for the places named here. No new tokens, colours, text sizes or design sys
 | Place | Allowed |
 | --- | --- |
 | Current page link in the navigation | 2 px `accent` underline |
-| Menu button | A small icon drawn inside the navigation file in `app/`; no component, no Storybook story |
+| Menu button | A small icon drawn inside the navigation file in `app/(site)/`; no component, no Storybook story |
 | Navigation and footer | `NavLink` may be used in the footer, in the drop-down and for the name, and may get the props this needs; its story and docs are updated |
 | Home page first screen at 375 | A second "Discuss your project" `Button` in the page, hidden from 768 |
