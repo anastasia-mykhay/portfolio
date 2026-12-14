@@ -4,6 +4,20 @@ The footer is on every page. The navigation is on every page except the pages of
 
 Design approved 2026-12-05. 375 has no prefix, 768 is `md:`, 1024 is `lg:`, 1440 is `xl:` (the content stays within `max-w-page`). Side padding is 24 px. Both blocks are dark: background `canvas-dark`.
 
+## Titles and link previews
+
+The title (`title`) and `og:title` are always the same.
+
+| Page | Title |
+| --- | --- |
+| `/` | Anastasiya Mykhaylovska |
+| `/about` | About Anastasiya Mykhaylovska |
+| `/contact` | Contact Anastasiya Mykhaylovska |
+| `/work`, `/work/[slug]` | see [work.md](work.md) |
+
+- **Description** of all pages except the cases: "I design AI-assisted interfaces. Portfolio of Anastasiya Mykhaylovska."
+- **Shared share image:** `public/og-default.jpg`, 1200 × 630, approved 2026-12-14. `canvas-dark` background, "I design AI-assisted interfaces" in steps as in the hero, with the same thin italic, then four dots in the project colours (Miri, Studio, RentFlow, SeMA) and the name in normal case. It is a ready file: if the hero text, the project colours or their order change, it has to be made again.
+
 ## Navigation (id: nav)
 
 **Visitor question:** Where can I go on this page?

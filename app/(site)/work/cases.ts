@@ -52,6 +52,8 @@ export type Case = {
   /** Повний клас заливки, щоб Tailwind його побачив. */
   fill: string;
   cover: CaseImageData | null;
+  /** Поле «Share image (OG)»: картинка посилання на кейс. */
+  shareImage: CaseImageData | null;
   /** Текст і картинки кейсу в порядку з адмінки. Порожній текст: порожній масив. */
   content: CaseNode[];
 };
@@ -171,6 +173,7 @@ async function readPublishedCases(version: string): Promise<Case[]> {
       color: entry.color,
       fill: fills[entry.color],
       cover: await readImage(entry.cover, entry.coverAlt),
+      shareImage: await readImage(entry.ogImage, ""),
       content: await readContent(
         // У Keystatic своя версія Markdoc: типи різні, а дерево тексту однакове.
         (await entry.content()).node as unknown as Node,

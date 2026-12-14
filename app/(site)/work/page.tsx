@@ -1,5 +1,10 @@
+import { pageMetadata } from "../pageMetadata";
 import { CaseCard } from "./CaseCard";
 import { getPublishedCases } from "./cases";
+
+export const metadata = pageMetadata({
+  title: "Projects by Anastasiya Mykhaylovska",
+});
 
 /** Список кейсів із Keystatic. Бічні поля, ширина й заголовок такі самі, як у блоці Projects головної. */
 export default async function Work() {

@@ -1,4 +1,6 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { pageMetadata } from "../../pageMetadata";
 import { getPublishedCases } from "../cases";
 import { CaseHero } from "./CaseHero";
 import { CaseText } from "./CaseText";
@@ -20,6 +22,27 @@ export async function generateStaticParams() {
   return cases.length > 0
     ? cases.map(({ slug }) => ({ slug }))
     : [{ slug: "_none" }];
+}
+
+/** «Name: Subtitle», опис і картинка з адмінки. Для чернеток і невідомих адрес лишаються дані з layout. */
+export async function generateMetadata({
+  params,
+}: PageProps<"/work/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const cases = await getPublishedCases();
+  const project = cases.find((item) => item.slug === slug);
+  if (!project) return {};
+
+  const { name, subtitle, description, shareImage } = project;
+  return pageMetadata({
+    title: subtitle ? `${name}: ${subtitle}` : name,
+    description,
+    image: shareImage && {
+      url: shareImage.src,
+      width: shareImage.width,
+      height: shareImage.height,
+    },
+  });
 }
 
 /** Сторінка одного кейсу. Чернетки й невідомі адреси показують «не знайдено». */

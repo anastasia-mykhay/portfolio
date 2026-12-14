@@ -1,6 +1,11 @@
+import { pageMetadata } from "../pageMetadata";
 import { ChannelsSection } from "./ChannelsSection";
 import { FormSection } from "./FormSection";
 import { IntroSection } from "./IntroSection";
+
+export const metadata = pageMetadata({
+  title: "Contact Anastasiya Mykhaylovska",
+});
 
 /** Сторінка «Contact». Тексти й порядок такі самі, як у docs/contact.md. */
 export default function Contact() {

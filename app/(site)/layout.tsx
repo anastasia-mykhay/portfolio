@@ -1,13 +1,15 @@
 ﻿import type { Metadata } from "next";
 import "@/app/globals.css";
 import { archivo } from "@/app/fonts";
+import { pageMetadata } from "./pageMetadata";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 import { getPublishedCases } from "./work/cases";
 
+/* Ці назва, опис і картинка діють для головної й сторінки «не знайдено». Решта сторінок мають свої. */
 export const metadata: Metadata = {
-  title: "Anastasiya Mykhaylovska",
-  description: "I design AI-assisted interfaces. Portfolio of Anastasiya Mykhaylovska.",
+  metadataBase: new URL("https://portfolio-green-ten-17.vercel.app"),
+  ...pageMetadata({ title: "Anastasiya Mykhaylovska" }),
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

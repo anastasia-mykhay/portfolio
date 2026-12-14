@@ -15,6 +15,17 @@ Both pages take everything from Keystatic (`content/work/<slug>/index.mdoc`). Th
 - Pictures keep their own proportions: width and height are read from the file. A picture whose file is missing is not shown.
 - The text and the pictures of the case go in the same order as in the admin.
 
+## Titles and link previews
+
+`og:title` is the same as the page title, `og:description` the same as the description.
+
+| Page | Title | Description | Share image |
+| --- | --- | --- | --- |
+| `/work` | Projects by Anastasiya Mykhaylovska | The site description | The shared one, `public/og-default.jpg` |
+| `/work/[slug]` | "Name: Subtitle", or only the name if there is no subtitle | The field "Short description"; if empty, the site description | The field "Share image (OG)"; if empty, the shared one |
+
+A draft and an unknown address have the title, description and image of the home page. The other pages: [layout.md](layout.md).
+
 ## `/work`
 
 No link on the site leads to this page for now: "Projects" in the menu, "All projects" in the footer and "Back to projects" all lead to the section on the home page (`/#projects`). The page opens by its address.
@@ -63,5 +74,4 @@ Only for the places named here.
 
 ## Later
 
-- Search description, share image (OG) and browser tab titles of the case pages.
 - The "not found" page is the standard Next.js one, without its own design.
