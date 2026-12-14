@@ -23,7 +23,7 @@ The navigation is not sticky.
 | --- | --- | --- |
 | 375 | Name on the left, menu button on the right, centred on one middle line. | Not in the navigation and not in the menu. On the home page only, it is lower on the first screen (see below). |
 | 768 | Name on the left; button and menu button on the right. All on one line, centred on one middle line. 24 px between the button and the menu button. | In the top line, size `md`. |
-| 1024 | One row, as built before: name on the left; the three links and the button on the right. No menu button. Each link's tap area is at least 24 px high (4 px around the text, taking no extra room). | At the right end of the row, size `md`. |
+| 1024 | One row: name on the left; the three links and the button on the right, level with the first line of the name ("Anastasiya"). No menu button. Each link's tap area is at least 24 px high (4 px around the text, taking no extra room). | At the right end of the row, size `md`. |
 | 1440 | As at 1024, within `max-w-page`. | As at 1024. |
 
 **Home page at 375:** the button stands on the first screen under the two hero paragraphs, above the bottom strip: full width, size `lg`, 32 px under the second paragraph. Hidden from 768. Other pages have no such button at 375 (the About page ends with "Get in touch", the Contact page has the form).

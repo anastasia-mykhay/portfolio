@@ -93,7 +93,7 @@ export function SiteHeader({ caseSlugs }: SiteHeaderProps) {
       <header
         id="nav"
         onClick={handleClick}
-        className="mx-auto flex w-full max-w-page items-center justify-between gap-6 lg:items-end"
+        className="mx-auto flex w-full max-w-page items-center justify-between gap-6 lg:items-start"
       >
         {/* Імʼя ніколи не підкреслюється, тому на головній поточний пункт не позначений. */}
         <NavLink href="/">
