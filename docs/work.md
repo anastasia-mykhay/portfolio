@@ -10,7 +10,7 @@ Both pages take everything from Keystatic (`content/work/<slug>/index.mdoc`). Th
 - Order: the field "Order on the site".
 - The home page cards find their case by the field "Project color", so each colour should belong to one published case. If two have the same colour, the first in order is used.
 - The word "Concept" is the same for every case. It is in the code, not in the admin.
-- The line above the name is format · Concept · year. Empty parts are left out.
+- The line above the name is Concept, format, year, as on the home page cards: only a 24 px gap (`gap-6`) between them, no dots. Empty parts are left out.
 - An empty field disappears together with its line, dot or block.
 - Pictures keep their own proportions: width and height are read from the file. A picture whose file is missing is not shown.
 - The text and the pictures of the case go in the same order as in the admin.
@@ -25,7 +25,7 @@ Each case is a card filled with its project colour.
 
 | Width | Card |
 | --- | --- |
-| 375, 768 | One column: format · Concept · year, name, subtitle, role, short description, Question, Decision, cover, tags, "View case". |
+| 375, 768 | One column: Concept, format, year, name, subtitle, role, short description, Question, Decision, cover, tags, "View case". |
 | 1024, 1440 | Two columns: text and cover. The side of the cover alternates. Without a cover, one column. |
 
 The whole card is one link, "View case". Hover: its line gets thicker. Focus: a 2 px `text` outline around the card, 4 px offset.
@@ -44,7 +44,7 @@ These pages have no site navigation; the footer stays. The "not found" page (dra
    **"Back to projects"** (component `BackToProjects`, a link to `/#projects`) stands 24 px from the top and left edges of the window at all widths, so on wide screens it is further left than the text. The name starts about 40 px under it or lower. A pill with a thin `text-on-dark` border at 35% and no fill; four dots in the project colours (Miri, Studio, RentFlow, SeMA), then the words. On hover and keyboard focus the fill and border become `canvas` and the text `text` (450 ms), and the dots move apart from 8 to 12 px (500 ms), so the words shift a little to the right. Focus adds a light outline. With reduced motion there are no transitions.
 2. **Question and Decision**, a little larger than the main text (`text-body-l`, 18–20 px): one under the other at all widths, 40 px apart, as wide as the paragraphs of the case text. From 1024 they stand in the same column as the case text.
 3. **Case text**, one column. From 1024 it is 8 of 12 grid columns, in the middle. Pictures may take the whole column, paragraphs are narrower. Heading 2 is `text-step`, Heading 3 is `text-body-l`.
-4. **Other projects**: all other published cases as cards with the colour, format · Concept · year, name, subtitle, cover and "View case". One column, from 768 two in a row. Without other cases there is no such block.
+4. **Other projects**: all other published cases as cards with the colour, Concept, format, year, name, subtitle, cover and "View case". One column, from 768 two in a row. Without other cases there is no such block.
 
 No other animations.
 

@@ -40,8 +40,8 @@ export type Case = {
   slug: string;
   name: string;
   subtitle: string;
-  /** Формат · Concept · рік, без порожніх частин. */
-  meta: string;
+  /** Частини верхнього рядка картки: Concept, формат, рік. Порожніх немає, між ними лише проміжок. */
+  labels: string[];
   role: string;
   description: string;
   question: string;
@@ -160,10 +160,9 @@ async function readPublishedCases(version: string): Promise<Case[]> {
       slug,
       name: entry.name,
       subtitle: entry.subtitle,
-      // Нерозривні пробіли перед роком: він не лишається сам у рядку.
-      meta:
-        [entry.format, "Concept"].filter(Boolean).join(" · ") +
-        (entry.year ? ` · ${entry.year}` : ""),
+      labels: ["Concept", entry.format, String(entry.year ?? "")].filter(
+        Boolean,
+      ),
       role: entry.role,
       description: entry.description,
       question: entry.question,

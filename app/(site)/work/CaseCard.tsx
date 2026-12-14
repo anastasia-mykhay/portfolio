@@ -24,7 +24,11 @@ export function CaseCard({ project, isReversed, isFirst }: CaseCardProps) {
       } ${project.fill}`}
     >
       <div className="contents lg:flex lg:flex-col lg:justify-between lg:gap-8">
-        <p className="text-label uppercase">{project.meta}</p>
+        <p className="flex flex-wrap gap-6 text-label uppercase">
+          {project.labels.map((label) => (
+            <span key={label}>{label}</span>
+          ))}
+        </p>
         <h2 className="text-display-m">
           {project.name}
           {project.subtitle && (

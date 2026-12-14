@@ -22,7 +22,11 @@ export function OtherWorks({ cases }: { cases: Case[] }) {
             key={project.slug}
             className={`group relative flex flex-col gap-8 rounded-card p-6 text-text ${project.fill}`}
           >
-            <p className="text-label uppercase">{project.meta}</p>
+            <p className="flex flex-wrap gap-6 text-label uppercase">
+              {project.labels.map((label) => (
+                <span key={label}>{label}</span>
+              ))}
+            </p>
             <h3 className="text-display-m">
               {project.name}
               {project.subtitle && (
