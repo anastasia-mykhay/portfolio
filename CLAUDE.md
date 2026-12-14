@@ -11,7 +11,7 @@
   - `app/(site)/`: сайт. Сторінки (`page.tsx`; `about/`, `contact/` і `work/` зі своїми секціями) і секції головної (`ProjectsSection.tsx`, `ContactSection.tsx` та інші), шапка й футер (`SiteHeader.tsx`, `SiteFooter.tsx`), контактна форма (`ContactForm.tsx`, серверна функція `contactAction.ts`; див. «Форма заявки»), `layout.tsx` (кореневий layout сайту). Нові сторінки сайту кладуться сюди.
   - `app/(admin)/`: адмінка Keystatic (`/keystatic`), свій кореневий `layout.tsx` без шапки, футера й стилів сайту. Див. «CMS Keystatic».
   - Прямо в `app/` лишаються спільні файли: `globals.css` (токени), `fonts.ts`, `favicon.ico`, а також `api/keystatic/` (API адмінки).
-- Меню (`app/(site)/SiteHeader.tsx`, клієнтський файл): імʼя веде на `/`, пункти Projects (`/#projects`), About me (`/about`), Contact (`/contact`), кнопка «Discuss your project» веде на `/#contact`. До `lg` пункти у випадному меню за кнопкою «Menu»; кнопка «Discuss your project» від `md` у верхньому рядку, а до `md` лише на першому екрані головної (`app/(site)/page.tsx`). На сторінках опублікованих кейсів шапки немає, замість неї кнопка `BackToProjects` (`/#projects`). Футер: імʼя, посилання About me і Contact, «Back to top». Подробиці: `docs/layout.md`.
+- Меню (`app/(site)/SiteHeader.tsx`, клієнтський файл): імʼя веде на `/`, пункти Projects (`/#projects`), About me (`/about`), Contact (`/contact`), кнопка «Discuss your project» веде на `/#contact`. До `lg` пункти у випадному меню за кнопкою «Menu»; кнопка «Discuss your project» від `md` у верхньому рядку, а до `md` лише на першому екрані головної (`app/(site)/page.tsx`). На сторінках опублікованих кейсів шапки немає, замість неї кнопка `BackToProjects` (`/#projects`). Футер: імʼя, посилання All projects (`/#projects`), About me і Contact, «Back to top»; один ряд лише від `lg`. Подробиці: `docs/layout.md`.
 - `components/`: компоненти, поруч історії `*.stories.tsx`. `stories/Tokens.mdx`: сторінка токенів.
 - `assets/`: картинки. Їх імпортують (`import miriHome from "@/assets/miri-home.png"`) і показують через `next/image`. Виняток: `app/favicon.ico` і картинки кейсів (див. «Правила»).
 - `keystatic.config.ts` (корінь проєкту): конфіг CMS. Кейси: `content/work/<slug>/index.mdoc`. Див. «CMS Keystatic».
@@ -126,8 +126,9 @@
 ## Сторінки кейсів
 
 - `/work` (`app/(site)/work/page.tsx`) і `/work/[slug]` (`app/(site)/work/[slug]/page.tsx`). Вигляд: `docs/work.md`. На `/work` зараз не веде жодне посилання сайту.
-- Дані ці сторінки й шапка беруть лише через `getPublishedCases()` з `app/(site)/work/cases.ts`: там відсіюються чернетки, задається порядок і читаються справжні розміри картинок (пакет `sharp`). Не читай кейси з Keystatic в інших місцях, інакше чернетка може потрапити на сайт.
+- Дані ці сторінки, картки головної й шапка беруть лише через `getPublishedCases()` з `app/(site)/work/cases.ts`: там відсіюються чернетки, задається порядок і читаються справжні розміри картинок (пакет `sharp`). Не читай кейси з Keystatic в інших місцях, інакше чернетка може потрапити на сайт.
 - Слово «Concept» однакове для всіх кейсів і стоїть у коді, це не поле адмінки.
+- Картки головної (`ProjectsSection.tsx`) мають власні тексти й картинки в коді. Картка веде на кейс («View case»), лише якщо є опублікований кейс із тим самим «Project color» (картка Studio: проєкт Daylit, ключ `studio`).
 - Опису для пошуку, картинки OG і назв вкладок для кейсів ще немає: окремий наступний крок.
 
 ## CMS Keystatic
@@ -156,7 +157,7 @@
 - Винятки лише для блока «About me» головної (`app/(site)/AboutSection.tsx`): велика фраза від `lg` має `lg:text-display-l`; лише слово «Design» у ній кольору `accent` на `canvas` (контраст близько 2,3 : 1, нижче норми; погоджено тільки для цього слова); посилання «More about me» підкреслене, на ховер лінія товща й кольору `accent`.
 - Винятки лише для сторінки кейсу (`app/(site)/work/[slug]/`): лише вгорі (`CaseHero.tsx`) `text-display-l` для `h1` (назва кейсу) і `text-step` для підзаголовка; `text-step` для заголовків другого рівня в тексті кейсу й заголовка «Other works»; `text-body-l` для текстів Question і Decision і заголовків третього рівня в тексті кейсу; посилання в тексті кейсу підкреслені.
 - Виняток лише для крапок у `components/BackToProjects.tsx`: рух із кривою `ease-ring`. Для інших елементів, крім кільця, не використовуй.
-- Виняток лише для карток кейсів на `/work` і в «Other works»: підкреслений напис «View case» (`app/(site)/work/ViewCaseLink.tsx`), на ховер лінія товща. Посиланням є вся картка.
+- Виняток лише для карток кейсів на `/work`, у «Other works» і на головній: підкреслений напис «View case» (`app/(site)/work/ViewCaseLink.tsx`), на ховер лінія товща. Посиланням є вся картка.
 - Винятки лише для меню (`docs/layout.md`): маленька іконка кнопки меню намальована прямо в `app/(site)/SiteHeader.tsx` (не компонент, без історії); друга кнопка «Discuss your project» на першому екрані головної до `md`.
 - Довільні значення в квадратних дужках (`p-[13px]`, `h-[150px]`, `text-[#fff]`) заборонені.
 - Якщо токена бракує, спитай мене. Нових кольорів і токенів без моєї згоди не додавай.

@@ -81,7 +81,7 @@ Tab order follows what is seen at each width.
 ### Content
 
 - Name: Anastasiya Mykhaylovska, on one line, `text-label`, uppercase, `text-muted-on-dark`. Not a link.
-- Links: About me (`/about`) · Contact (`/contact`), looking like the menu links. They have no current-page line.
+- Links: All projects (`/#projects`) · About me (`/about`) · Contact (`/contact`), looking like the menu links. They have no current-page line.
 - The "Back to top" button, unchanged.
 
 No email address for now; it may come back later. The links are in a `nav` named "Footer" for screen readers.
@@ -92,8 +92,8 @@ A 1 px `line-dark` divider, as wide as the content, is at the top of the footer,
 
 | Width | Layout |
 | --- | --- |
-| 375 | First row: the two links one under the other on the left (8 px above and below each text, 8 px between them), "Back to top" on the right, centred on one middle line, so the two links are about as tall as the four dots. Then 16 px, a second 1 px `line-dark` divider, 16 px, and the name on one line, left-aligned. |
-| 768, 1024 | One row, centred on one middle line: name on the left; on the right the two links (32 px between them), 48 px, "Back to top". No second divider. |
+| 375, 768 | First row: the three links one under the other on the left (8 px above and below each text, 8 px between them), "Back to top" on the right, centred on one middle line. Then 16 px, a second 1 px `line-dark` divider, 16 px, and the name on one line, left-aligned. |
+| 1024 | One row, centred on one middle line: name on the left; on the right the three links (32 px between them), 48 px, "Back to top". No second divider. |
 | 1440 | As at 1024, within `max-w-page`. |
 
 ### Hover and focus

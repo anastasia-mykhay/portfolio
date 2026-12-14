@@ -25,7 +25,7 @@ The menu and the footer are shared by all pages: [layout.md](layout.md).
 **Where things live.** Site pages are in `app/(site)/` (the folder name in brackets is not part of the address). Case content is edited in the Keystatic admin at `/keystatic` (local mode for now, GitHub later): config in `keystatic.config.ts`, each case in its own folder, `content/work/<slug>/index.mdoc`, the case images in `public/images/work/<slug>/`. Other site images stay in `assets/`.
 
 - **Menu:** my name (leads to `/`), Projects (`/#projects`), About me (`/about`), Contact (`/contact`) and the button "Discuss your project" (leads to the form on the home page). Below 1024 px the links are behind a menu button. Below 768 px the "Discuss your project" button is only on the first screen of the home page. Case pages have no menu, only "Back to projects".
-- **Footer:** my name, links to About me and Contact, and "Back to top". No email address for now.
+- **Footer:** my name, links to All projects (`/#projects`), About me and Contact, and "Back to top". No email address for now.
 
 ## 3.Home page blocks
 
@@ -36,7 +36,7 @@ The menu is above these blocks and the footer is below them. Full texts: [homepa
    The headline "I design AI-assisted interfaces", two short lines below it, the button "Discuss your project" (in the menu from 768 px, on the first screen below that), and "UI/UX designer · Human–AI interaction" with four dots in the project colors. **What it says:** what I design and that AI is the focus.
 2. ### Projects
 
-   Four case blocks in a fixed order, with a rail to jump between them (on the left from 1024 px, in a row at the top below that). Each block has a number, format, status and year, the name, a Question and a Decision, topic tags and a screenshot. The screenshot size follows the project's format: a tall mobile screen, a wide dashboard, a full web page. **What it says:** the first three cases build the AI anchor, and the fourth shows UX audit and redesign skills.
+   Four case blocks in a fixed order, with a rail to jump between them (on the left from 1024 px, in a row at the top below that). Each block has a number, format, status and year, the name, a Question and a Decision, topic tags and a screenshot. A block with a published case is a link to its case page ("View case"). The screenshot size follows the project's format: a tall mobile screen, a wide dashboard, a full web page. **What it says:** the first three cases build the AI anchor, and the fourth shows UX audit and redesign skills.
    - **01 Miri, AI concierge.** Mobile app · Concept · 2026. Solo, self-initiated. How should the concierge get to know a guest who doesn't want to be asked questions?
    - **02 RentFlow, property management platform.** Web app · Concept · 2026. Team project, so the case page (later) will say who did what. How should AI speak to an owner, a tenant and a manager about the same property?
    - **03 Studio, AI concept boards.** Web app · In progress · 2026. Solo, self-initiated. It has a placeholder for now and will be finished by the time the site is final. How can a designer use AI to assemble a concept board and still feel that every choice is theirs?

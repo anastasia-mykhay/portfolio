@@ -9,14 +9,19 @@ import { NavLink } from "@/components/NavLink";
 export function SiteFooter() {
   return (
     <footer id="footer" className="bg-canvas-dark px-6 pb-6 text-text-on-dark">
-      {/* До md два ряди (імʼя знизу під другою лінією), від md один ряд з імʼям ліворуч. */}
-      <div className="mx-auto flex w-full max-w-page flex-col-reverse gap-4 border-t border-line-dark pt-4 md:flex-row md:items-center md:justify-between md:gap-6">
-        <p className="border-t border-line-dark pt-4 text-label uppercase text-text-muted-on-dark md:border-t-0 md:pt-0">
+      {/* До lg два ряди (імʼя знизу під другою лінією), від lg один ряд з імʼям ліворуч. */}
+      <div className="mx-auto flex w-full max-w-page flex-col-reverse gap-4 border-t border-line-dark pt-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6">
+        <p className="border-t border-line-dark pt-4 text-label uppercase text-text-muted-on-dark lg:border-t-0 lg:pt-0">
           Anastasiya Mykhaylovska
         </p>
         <div className="flex items-center justify-between gap-12">
           <nav aria-label="Footer">
-            <ul className="flex flex-col items-start gap-2 md:flex-row md:gap-8">
+            <ul className="flex flex-col items-start gap-2 lg:flex-row lg:gap-8">
+              <li>
+                <NavLink href="/#projects" placement="footer">
+                  All projects
+                </NavLink>
+              </li>
               <li>
                 <NavLink href="/about" placement="footer">
                   About me

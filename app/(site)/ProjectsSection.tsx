@@ -2,12 +2,14 @@ import Image, { type StaticImageData } from "next/image";
 import { Pill } from "@/components/Pill";
 import { ProjectRail, type ProjectRailEntry } from "@/components/ProjectRail";
 import { RoleItem } from "@/components/RoleItem";
+import { getPublishedCases } from "./work/cases";
+import { ViewCaseLink } from "./work/ViewCaseLink";
 import miriHome from "@/assets/miri-home.png";
 import rentflowDashboard from "@/assets/rentflow-dashboard.png";
 import semaHomepage from "@/assets/sema-homepage.png";
 
 type Project = {
-  /** Ключ проєкту: колір крапки в рейці та id картки. */
+  /** Ключ проєкту: колір крапки в рейці, id картки й пошук кейсу за полем «Project color». */
   key: ProjectRailEntry["project"];
   name: string;
   subtitle: string;
@@ -96,8 +98,17 @@ const railItems: ProjectRailEntry[] = entries.map((entry, index) => ({
   targetId: entry.targetId,
 }));
 
-/** Блок Projects головної сторінки. Бічні поля й ширина такі самі, як у hero. */
-export function ProjectsSection() {
+/**
+ * Блок Projects головної сторінки. Бічні поля й ширина такі самі, як у hero.
+ * Картка веде на сторінку кейсу, лише якщо такий кейс опублікований у Keystatic.
+ */
+export async function ProjectsSection() {
+  const cases = await getPublishedCases();
+  const cards = entries.map((entry) => ({
+    ...entry,
+    caseSlug: cases.find(({ color }) => color === entry.key)?.slug,
+  }));
+
   return (
     <section
       id="projects"
@@ -120,12 +131,12 @@ export function ProjectsSection() {
           />
           {/* Від lg усі картки заввишки як найвища: auto-rows-fr робить ряди рівними. */}
           <div className="flex min-w-0 flex-1 flex-col gap-8 lg:grid lg:auto-rows-fr">
-            {entries.map((project, index) => (
+            {cards.map((project, index) => (
               /* До lg одна колонка: текстова обгортка зникає (contents), і плашки стають після скріншота. */
               <article
                 key={project.targetId}
                 id={project.targetId}
-                className={`flex scroll-mt-16 flex-col gap-8 rounded-card p-6 text-text lg:grid lg:scroll-mt-6 lg:grid-cols-2 lg:p-10 ${project.fill}`}
+                className={`flex scroll-mt-16 flex-col gap-8 rounded-card p-6 text-text lg:grid lg:scroll-mt-6 lg:grid-cols-2 lg:p-10 ${project.caseSlug ? "group relative" : ""} ${project.fill}`}
               >
                 <div className="contents lg:flex lg:flex-col lg:justify-between lg:gap-8">
                   <p className="text-label uppercase">
@@ -152,13 +163,21 @@ export function ProjectsSection() {
                       text={project.decision}
                     />
                   </div>
-                  <ul className="flex flex-wrap gap-2 max-lg:order-2">
-                    {project.tags.map((tag) => (
-                      <li key={tag}>
-                        <Pill>{tag}</Pill>
-                      </li>
-                    ))}
-                  </ul>
+                  <div className="flex flex-col gap-6 max-lg:order-2">
+                    <ul className="flex flex-wrap gap-2">
+                      {project.tags.map((tag) => (
+                        <li key={tag}>
+                          <Pill>{tag}</Pill>
+                        </li>
+                      ))}
+                    </ul>
+                    {project.caseSlug && (
+                      <ViewCaseLink
+                        slug={project.caseSlug}
+                        name={project.name}
+                      />
+                    )}
+                  </div>
                 </div>
 
                 {/* На компʼютері сторона скріншота чергується. */}
