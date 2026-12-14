@@ -14,7 +14,7 @@ export function OtherWorks({ cases }: { cases: Case[] }) {
         id="other-works-title"
         className="border-b border-line pb-6 text-step"
       >
-        Other works
+        Other projects
       </h2>
       <ul className="grid gap-8 md:grid-cols-2">
         {cases.map((project) => (
