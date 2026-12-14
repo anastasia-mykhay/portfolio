@@ -82,8 +82,8 @@ type ItemProps = ComponentProps<typeof ProjectRailItem>;
 /** Проєкти для прикладів. Лише для документації. */
 const examples = [
   { number: 1, project: "miri", name: "Miri" },
-  { number: 2, project: "rentflow", name: "RentFlow" },
-  { number: 3, project: "studio", name: "Studio" },
+  { number: 2, project: "studio", name: "Studio" },
+  { number: 3, project: "rentflow", name: "RentFlow" },
   { number: 4, project: "sema", name: "SeMA" },
 ] as const;
 
@@ -146,7 +146,7 @@ const meta = {
     },
     project: {
       control: "select",
-      options: ["miri", "rentflow", "studio", "sema"],
+      options: ["miri", "studio", "rentflow", "sema"],
       description: "Колір проєкту.",
     },
     isCurrent: { control: "boolean", description: "Чи пункт поточний." },

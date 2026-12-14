@@ -79,8 +79,8 @@ import { ProjectRail } from "@/components/ProjectRail";
 /** Проєкти для заглушок. Після четвертого кольори повторюються, а назви вигадані. */
 const stubs = [
   { project: "miri", name: "Miri", fill: "bg-project-miri" },
-  { project: "rentflow", name: "RentFlow", fill: "bg-project-rentflow" },
   { project: "studio", name: "Studio", fill: "bg-project-studio" },
+  { project: "rentflow", name: "RentFlow", fill: "bg-project-rentflow" },
   { project: "sema", name: "SeMA", fill: "bg-project-sema" },
 ] as const;
 

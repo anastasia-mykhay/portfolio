@@ -43,6 +43,18 @@ const projects: Project[] = [
     },
   },
   {
+    key: "studio",
+    name: "Studio",
+    subtitle: "AI concept boards",
+    labels: ["Web app", "in progress", "2026"],
+    question:
+      "How can a designer use AI to assemble a concept board and still feel that every choice is theirs?",
+    decision:
+      "The AI only searches and combines real catalog items. The designer swaps any piece, the budget rebalances, and the client approves.",
+    tags: ["Human–AI interaction", "Design tools", "Real product data"],
+    fill: "bg-project-studio",
+  },
+  {
     key: "rentflow",
     name: "RentFlow",
     subtitle: "Property management platform",
@@ -57,18 +69,6 @@ const projects: Project[] = [
       src: rentflowDashboard,
       alt: "RentFlow owner dashboard with an AI insight about pending payments",
     },
-  },
-  {
-    key: "studio",
-    name: "Studio",
-    subtitle: "AI concept boards",
-    labels: ["Web app", "in progress", "2026"],
-    question:
-      "How can a designer use AI to assemble a concept board and still feel that every choice is theirs?",
-    decision:
-      "The AI only searches and combines real catalog items. The designer swaps any piece, the budget rebalances, and the client approves.",
-    tags: ["Human–AI interaction", "Design tools", "Real product data"],
-    fill: "bg-project-studio",
   },
   {
     key: "sema",

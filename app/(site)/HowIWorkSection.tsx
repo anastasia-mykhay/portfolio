@@ -20,7 +20,7 @@ const steps = [
       "and visual references to shape",
       "a solution for your business.",
     ],
-    color: "text-project-rentflow",
+    color: "text-project-studio",
   },
   {
     title: "Test the idea",
@@ -29,7 +29,7 @@ const steps = [
       "does it solve the problem,",
       "or does it only look good?",
     ],
-    color: "text-project-studio",
+    color: "text-project-rentflow",
   },
   {
     title: "Design and refine",

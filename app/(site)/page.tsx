@@ -53,8 +53,8 @@ export default function Home() {
           <div className="flex items-center gap-4 border-t border-line-dark pt-4">
             <span aria-hidden="true" className="flex gap-2">
               <Marker variant="filled" className="text-project-miri" />
-              <Marker variant="filled" className="text-project-rentflow" />
               <Marker variant="filled" className="text-project-studio" />
+              <Marker variant="filled" className="text-project-rentflow" />
               <Marker variant="filled" className="text-project-sema" />
             </span>
             <p className="text-label uppercase">

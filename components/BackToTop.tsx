@@ -34,8 +34,8 @@ export function BackToTop() {
       <span>Back to top</span>
       <span aria-hidden="true" className="relative flex flex-col gap-3 p-1">
         <span className="size-dot rounded-control bg-project-miri" />
-        <span className="size-dot rounded-control bg-project-rentflow" />
         <span className="size-dot rounded-control bg-project-studio" />
+        <span className="size-dot rounded-control bg-project-rentflow" />
         <span className="size-dot rounded-control bg-project-sema" />
         {/* Відступ колонки p-1 центрує кільце навколо першої крапки. */}
         <span

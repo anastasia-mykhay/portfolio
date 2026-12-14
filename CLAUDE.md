@@ -32,7 +32,7 @@
 - `text-on-dark`: текст на темному фоні й на плашках.
 - `text-muted`: приглушений текст і неактивні номери на `canvas`. `text-muted-on-dark`: приглушений текст на темному.
 - `line`: розділювачі на світлому й неактивні крапки рейки. `line-dark`: розділювачі на темному.
-- `project-miri`, `project-rentflow`, `project-studio`, `project-sema` (`bg-project-miri`): лише заливки й маркери, ніколи не для тексту на `canvas`. На картках текст завжди `text`, не `text-on-dark`.
+- `project-miri`, `project-studio`, `project-rentflow`, `project-sema` (`bg-project-miri`): лише заливки й маркери, ніколи не для тексту на `canvas`. На картках текст завжди `text`, не `text-on-dark`.
 - `accent`: акцент головної дії й дрібних деталей. Заливка основної `Button` (текст на ній `text`) і ховер другорядної, крапка й кільце біля абзаців hero, слово «talk» у заголовках `/contact` і контактної секції головної (див. «Правила»). На `canvas` лише як заливка під текстом `text` з межею: не для тексту й дрібних деталей (два винятки в блоці «About me» головної: див. «Правила»). Також лінія 2 px під посиланням поточної сторінки в меню (`NavLink` з `current`).
 - `error`: лише помилки форми (текст, іконка, межа) на `canvas-dark`, не на `canvas`. Колір не єдиний сигнал помилки.
 - `link-hover` (той самий колір, що `accent`): ховер посилань на темному фоні.
@@ -137,7 +137,7 @@
 - Конфіг: `keystatic.config.ts` у корені. Колекція «Work» (`work`): кейси.
 - Кейси: `content/work/<slug>/index.mdoc`, кожен у своїй теці (поля зверху, текст кейсу під ними, Markdoc). Назву теки дає поле «Page address (slug)»: лише `a-z`, цифри й дефіс, перевіряє регулярний вираз.
 - Картинки кейсів (обкладинка, OG і картинки в тексті): `public/images/work/<slug>/`, адреса на сайті `/images/work/<slug>/…`. Теку з slug Keystatic додає сам.
-- Адмінка англійською. Поле «Project color» зберігає ключ токена (`miri`, `rentflow`, `studio`, `sema`), з якого береться `bg-project-*`.
+- Адмінка англійською. Поле «Project color» зберігає ключ токена (`miri`, `studio`, `rentflow`, `sema`), з якого береться `bg-project-*`.
 - Keystatic сам не перевіряє формат і розмір картинок (WebP для обкладинки, JPG/PNG 1200×630 для OG) і неповторність «Order on the site»: про це лише підказки в полях.
 - Файли: `app/(admin)/layout.tsx` (кореневий layout адмінки; компонент з `await connection()` загорнутий у `<Suspense>`), `app/(admin)/KeystaticApp.tsx`, `app/(admin)/keystatic/[[...params]]/page.tsx`, `app/api/keystatic/[...params]/route.ts`. Стилі й компоненти сайту в адмінку не підключай.
 

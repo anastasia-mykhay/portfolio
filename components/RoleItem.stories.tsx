@@ -51,8 +51,8 @@ const description = `
 | Пара | Контраст | Потрібно |
 | --- | --- | --- |
 | \`text\` на \`project-miri\` | 7.27 : 1 | 4.5 : 1 |
-| \`text\` на \`project-rentflow\` | 11.89 : 1 | 4.5 : 1 |
 | \`text\` на \`project-studio\` | 7.04 : 1 | 4.5 : 1 |
+| \`text\` на \`project-rentflow\` | 11.89 : 1 | 4.5 : 1 |
 | \`text\` на \`project-sema\` | 4.80 : 1 | 4.5 : 1 |
 
 Найменший запас на \`project-sema\`.
@@ -98,20 +98,20 @@ const examples = [
       "Preferences come from behavior, not questionnaires. It offers one suggestion at a time and declining works as a refinement.",
   },
   {
-    project: "RentFlow",
-    background: "bg-project-rentflow",
-    question:
-      "How should AI speak to an owner, a tenant and a manager about the same property?",
-    decision:
-      "Each role gets its own dashboard, where AI suggests next to the numbers and the person decides.",
-  },
-  {
     project: "Studio",
     background: "bg-project-studio",
     question:
       "How can a designer use AI to assemble a concept board and still feel that every choice is theirs?",
     decision:
       "The AI only searches and combines real catalog items. The designer swaps any piece, the budget rebalances, and the client approves.",
+  },
+  {
+    project: "RentFlow",
+    background: "bg-project-rentflow",
+    question:
+      "How should AI speak to an owner, a tenant and a manager about the same property?",
+    decision:
+      "Each role gets its own dashboard, where AI suggests next to the numbers and the person decides.",
   },
   {
     project: "SeMA",
@@ -163,7 +163,7 @@ function DocsPage() {
           <RoleItem
             marker="filled"
             title="A much longer title that has to wrap onto a second line when there is not enough room for it in one row of the card"
-            text={`${miri.question} ${miri.decision} ${examples[2].question} ${examples[2].decision}`}
+            text={`${miri.question} ${miri.decision} ${examples[1].question} ${examples[1].decision}`}
           />
         </div>
       </Unstyled>

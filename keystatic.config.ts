@@ -86,8 +86,8 @@ export default config({
           description: "The color used for this project's dot and card on the site.",
           options: [
             { label: "Miri", value: "miri" },
-            { label: "RentFlow", value: "rentflow" },
             { label: "Daylit", value: "studio" },
+            { label: "RentFlow", value: "rentflow" },
             { label: "SeMA", value: "sema" },
           ],
           defaultValue: "miri",

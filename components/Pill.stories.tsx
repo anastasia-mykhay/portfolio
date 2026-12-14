@@ -66,14 +66,14 @@ const examples = [
     tags: ["Human–AI interaction", "Korean service culture", "Design system"],
   },
   {
-    project: "RentFlow",
-    background: "bg-project-rentflow",
-    tags: ["Human–AI interaction", "Information architecture"],
-  },
-  {
     project: "Studio",
     background: "bg-project-studio",
     tags: ["Human–AI interaction", "Design tools", "Real product data"],
+  },
+  {
+    project: "RentFlow",
+    background: "bg-project-rentflow",
+    tags: ["Human–AI interaction", "Information architecture"],
   },
   {
     project: "SeMA",
