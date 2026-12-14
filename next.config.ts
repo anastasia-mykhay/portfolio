@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  // Keystatic у GitHub-режимі локально відкриває адмінку на 127.0.0.1, а не на localhost.
+  allowedDevOrigins: ["127.0.0.1"],
   // Storybook лежить у public/storybook. Next.js не відкриває index.html у теці
   // сам, тому /storybook/ ведемо прямо на файл. Саме переадресація, а не rewrite:
   // Storybook шукає свої файли відносно адреси, і їй потрібне /storybook/ на початку.

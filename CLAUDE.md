@@ -139,7 +139,12 @@
 
 ## CMS Keystatic
 
-- Адмінка: `/keystatic` (локально http://localhost:3000/keystatic під час `npm run dev`). Режим локальний (`storage: { kind: "local" }`): зміни пишуться прямо у файли проєкту, їх треба комітити. GitHub-режим підключимо пізніше.
+- Адмінка: `/keystatic`. Режим вибирає `keystatic.config.ts`:
+  - **GitHub-режим**: на живому сайті (будь-яка продакшн-збірка, тобто й локальний `npm start`). Вхід через GitHub, репозиторій `anastasia-mykhay/portfolio`. Збереження одразу стає комітом у `main` і публікує сайт; гілок не створюємо. Перед роботою з кейсами локально зроби `git pull`.
+  - **Локальний режим**: звичайний `npm run dev`, http://localhost:3000/keystatic. Зміни пишуться прямо у файли проєкту, їх треба комітити.
+  - GitHub-режим локально вмикає змінна `NEXT_PUBLIC_KEYSTATIC_GITHUB=1` лише для одного запуску `npm run dev` (задати в терміналі). Потрібен, щоб створити GitHub App з екрана Keystatic. Адмінка тоді відкривається на `127.0.0.1`, тому в `next.config.ts` є `allowedDevOrigins`.
+- Змінні GitHub-режиму: `KEYSTATIC_GITHUB_CLIENT_ID`, `KEYSTATIC_GITHUB_CLIENT_SECRET`, `KEYSTATIC_SECRET`, `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`. Під час створення GitHub App Keystatic сам записує їх у `.env`; їх треба додати і в налаштування проєкту на Vercel. Значення в код не записуй.
+- Без цих змінних збірка проходить: `app/api/keystatic/[...params]/route.ts` створює обробник Keystatic під час першого запиту, а не під час завантаження файлу. Не переписуй на `export const { GET, POST } = makeRouteHandler(...)`: без змінних збірка впаде. API адмінки на живому сайті без них відповідає 503.
 - Конфіг: `keystatic.config.ts` у корені. Колекція «Work» (`work`): кейси.
 - Кейси: `content/work/<slug>/index.mdoc`, кожен у своїй теці (поля зверху, текст кейсу під ними, Markdoc). Назву теки дає поле «Page address (slug)»: лише `a-z`, цифри й дефіс, перевіряє регулярний вираз.
 - Картинки кейсів (обкладинка, OG і картинки в тексті): `public/images/work/<slug>/`, адреса на сайті `/images/work/<slug>/…`. Теку з slug Keystatic додає сам.

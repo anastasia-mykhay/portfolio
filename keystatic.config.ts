@@ -1,7 +1,10 @@
 import { collection, config, fields } from "@keystatic/core";
 
-// Keystatic: адмінка кейсів на /keystatic. Поки локальний режим: зміни пишуться
-// прямо у файли проєкту. GitHub підключимо пізніше (storage: { kind: "github" }).
+// Keystatic: адмінка кейсів на /keystatic. Два режими:
+// - GitHub: на живому сайті. Збереження стає комітом у main.
+// - локальний: під час npm run dev. Зміни пишуться прямо у файли проєкту.
+// NEXT_PUBLIC_KEYSTATIC_GITHUB=1 вмикає GitHub-режим і під час npm run dev.
+// Змінна має префікс NEXT_PUBLIC_, бо режим мають однаково бачити сервер і браузер.
 //
 // Кейси: content/work/<slug>/index.mdoc (поля зверху, текст кейсу під ними).
 // Картинки кейсів: public/images/work/<slug>/. Теку з slug Keystatic додає сам.
@@ -9,8 +12,17 @@ import { collection, config, fields } from "@keystatic/core";
 const IMAGE_DIRECTORY = "public/images/work";
 const IMAGE_PUBLIC_PATH = "/images/work/";
 
+const isGitHubMode =
+  process.env.NODE_ENV === "production" ||
+  process.env.NEXT_PUBLIC_KEYSTATIC_GITHUB === "1";
+
 export default config({
-  storage: { kind: "local" },
+  storage: isGitHubMode
+    ? {
+        kind: "github",
+        repo: "anastasia-mykhay/portfolio",
+      }
+    : { kind: "local" },
   ui: {
     brand: { name: "Portfolio" },
   },
