@@ -54,7 +54,7 @@ const description = `
 | --- | --- | --- |
 | \`text\` на \`project-miri\` | картка Miri | 7.27 : 1 |
 | \`text\` на \`project-rentflow\` | картка RentFlow | 11.89 : 1 |
-| \`text\` на \`project-studio\` | картка Studio | 8.90 : 1 |
+| \`text\` на \`project-studio\` | картка Studio | 7.04 : 1 |
 | \`text\` на \`project-sema\` | картка SeMA | 4.80 : 1 |
 | \`accent\` на \`canvas-dark\` | заповнена й порожня крапки в hero | 7.93 : 1 |
 

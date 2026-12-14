@@ -24,7 +24,7 @@
   /* Кольори проєктів: це тема портфоліо. Лише заливки й маркери, не текст на canvas. */
   --color-project-miri: #d2a574;
   --color-project-rentflow: #f0dc8c;
-  --color-project-studio: #b9c4a0;
+  --color-project-studio: #9eadb2;
   --color-project-sema: #c4785a;
 
   --color-link-hover: var(--color-accent); /* ховер посилань на темному фоні */

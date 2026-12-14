@@ -52,7 +52,7 @@ const description = `
 | --- | --- | --- |
 | \`text\` на \`project-miri\` | 7.27 : 1 | 4.5 : 1 |
 | \`text\` на \`project-rentflow\` | 11.89 : 1 | 4.5 : 1 |
-| \`text\` на \`project-studio\` | 8.90 : 1 | 4.5 : 1 |
+| \`text\` на \`project-studio\` | 7.04 : 1 | 4.5 : 1 |
 | \`text\` на \`project-sema\` | 4.80 : 1 | 4.5 : 1 |
 
 Найменший запас на \`project-sema\`.
