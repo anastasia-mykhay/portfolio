@@ -1,0 +1,186 @@
+import { readdirSync, statSync } from "node:fs";
+import { join } from "node:path";
+import { createReader } from "@keystatic/core/reader";
+import Markdoc, {
+  type Config,
+  type Node,
+  type RenderableTreeNode,
+} from "@markdoc/markdoc";
+import { cacheLife } from "next/cache";
+import sharp from "sharp";
+import keystaticConfig from "@/keystatic.config";
+
+/*
+  Кейси з Keystatic для /work і /work/[slug]. Чернетки відсіюються тут, в одному
+  місці: жодна сторінка не отримує їх узагалі.
+*/
+
+const CONTENT_DIRECTORY = join(process.cwd(), "content/work");
+const IMAGES_DIRECTORY = join(process.cwd(), "public/images/work");
+const IMAGES_PATH = "/images/work/";
+
+/** Картинка зі справжніми розмірами файлу, тому next/image її не обрізає. */
+export type CaseImageData = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+/** Вузол тексту кейсу: рядок або елемент (тег чи CaseImage). */
+export type CaseNode =
+  | string
+  | {
+      name: string;
+      attributes: Record<string, unknown>;
+      children: CaseNode[];
+    };
+
+export type Case = {
+  slug: string;
+  name: string;
+  subtitle: string;
+  /** Формат · Concept · рік, без порожніх частин. */
+  meta: string;
+  role: string;
+  description: string;
+  question: string;
+  decision: string;
+  tags: string[];
+  /** Поле «Project color». За ним картка головної знаходить свій кейс. */
+  color: keyof typeof fills;
+  /** Повний клас заливки, щоб Tailwind його побачив. */
+  fill: string;
+  cover: CaseImageData | null;
+  /** Текст і картинки кейсу в порядку з адмінки. Порожній текст: порожній масив. */
+  content: CaseNode[];
+};
+
+const fills = {
+  miri: "bg-project-miri",
+  rentflow: "bg-project-rentflow",
+  studio: "bg-project-studio",
+  sema: "bg-project-sema",
+};
+
+/** Немає адреси або файлу: null, і картинка просто не показується. */
+async function readImage(
+  src: string | null | undefined,
+  alt: string,
+): Promise<CaseImageData | null> {
+  if (!src?.startsWith(IMAGES_PATH)) return null;
+  try {
+    const file = join(
+      IMAGES_DIRECTORY,
+      decodeURIComponent(src.slice(IMAGES_PATH.length)),
+    );
+    const { autoOrient } = await sharp(file).metadata();
+    return { src, alt, width: autoOrient.width, height: autoOrient.height };
+  } catch (error) {
+    console.error(`Case image is missing or broken: ${src}`, error);
+    return null;
+  }
+}
+
+/** Розмітка тексту кейсу: картинки отримують розміри, а абзац лише з картинок стає самими картинками. */
+async function readContent(node: Node): Promise<CaseNode[]> {
+  const images = new Map<string, CaseImageData | null>();
+  for (const child of node.walk()) {
+    const src = child.type === "image" ? child.attributes.src : null;
+    if (src && !images.has(src)) images.set(src, await readImage(src, ""));
+  }
+
+  const config: Config = {
+    nodes: {
+      document: { render: "article" },
+      image: {
+        transform(image) {
+          const data = images.get(image.attributes.src);
+          if (!data) return null;
+          const alt = image.attributes.alt ?? "";
+          return new Markdoc.Tag("CaseImage", { ...data, alt });
+        },
+      },
+      paragraph: {
+        transform(paragraph, transformConfig) {
+          const children = paragraph
+            .transformChildren(transformConfig)
+            .filter((child) => child !== null);
+          const isTag = (child: RenderableTreeNode, name: string) =>
+            Markdoc.Tag.isTag(child) && child.name === name;
+          const hasText = children.some(
+            (child) =>
+              !isTag(child, "CaseImage") &&
+              !isTag(child, "br") &&
+              !(typeof child === "string" && child.trim() === ""),
+          );
+          if (hasText) return new Markdoc.Tag("p", {}, children);
+          return children.filter((child) => isTag(child, "CaseImage"));
+        },
+      },
+    },
+  };
+
+  const tree = Markdoc.transform(node, config);
+  if (!Markdoc.Tag.isTag(tree)) return [];
+  // Кеш приймає лише прості обʼєкти, а не екземпляри класу Tag.
+  return JSON.parse(JSON.stringify(tree.children));
+}
+
+/*
+  Час останньої зміни файлів. Це частина ключа кешу: після збереження
+  в адмінці сторінка одразу показує нові дані.
+*/
+function contentVersion() {
+  return [CONTENT_DIRECTORY, IMAGES_DIRECTORY]
+    .flatMap((directory) =>
+      readdirSync(directory, { recursive: true, encoding: "utf8" }).map(
+        (file) => `${file}:${statSync(join(directory, file)).mtimeMs}`,
+      ),
+    )
+    .join("|");
+}
+
+async function readPublishedCases(version: string): Promise<Case[]> {
+  "use cache";
+  cacheLife("max");
+  void version;
+
+  const reader = createReader(process.cwd(), keystaticConfig);
+  const entries = await reader.collections.work.all();
+  const published = entries
+    .filter(({ entry }) => !entry.draft)
+    .sort(
+      (a, b) =>
+        a.entry.order - b.entry.order || a.slug.localeCompare(b.slug, "en"),
+    );
+
+  return Promise.all(
+    published.map(async ({ slug, entry }) => ({
+      slug,
+      name: entry.name,
+      subtitle: entry.subtitle,
+      // Нерозривні пробіли перед роком: він не лишається сам у рядку.
+      meta:
+        [entry.format, "Concept"].filter(Boolean).join(" · ") +
+        (entry.year ? ` · ${entry.year}` : ""),
+      role: entry.role,
+      description: entry.description,
+      question: entry.question,
+      decision: entry.decision,
+      tags: [...entry.tags],
+      color: entry.color,
+      fill: fills[entry.color],
+      cover: await readImage(entry.cover, entry.coverAlt),
+      content: await readContent(
+        // У Keystatic своя версія Markdoc: типи різні, а дерево тексту однакове.
+        (await entry.content()).node as unknown as Node,
+      ),
+    })),
+  );
+}
+
+/** Лише опубліковані кейси, за полем «Order on the site». */
+export async function getPublishedCases(): Promise<Case[]> {
+  return readPublishedCases(contentVersion());
+}

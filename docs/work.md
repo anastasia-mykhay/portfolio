@@ -1,0 +1,67 @@
+# Work: list of cases and case page
+
+Design approved 2026-12-14. 375 has no prefix, 768 is `md:`, 1024 is `lg:`, 1440 is `xl:` (the content stays within `max-w-page`). Side padding is 24 px. The menu and the footer: [layout.md](layout.md).
+
+Both pages take everything from Keystatic (`content/work/<slug>/index.mdoc`). The interface texts are in English: Projects, View case, Back to projects, Question, Decision, Other works, Concept.
+
+## Data
+
+- Only published cases. A draft (`draft: true`) is never shown: not in the list, not in "Other works", not among the prepared addresses, and its own address shows "not found". All of this is decided in one place, `app/(site)/work/cases.ts`.
+- Order: the field "Order on the site".
+- The home page cards find their case by the field "Project color", so each colour should belong to one published case. If two have the same colour, the first in order is used.
+- The word "Concept" is the same for every case. It is in the code, not in the admin.
+- The line above the name is format · Concept · year. Empty parts are left out.
+- An empty field disappears together with its line, dot or block.
+- Pictures keep their own proportions: width and height are read from the file. A picture whose file is missing is not shown.
+- The text and the pictures of the case go in the same order as in the admin.
+
+## `/work`
+
+No link on the site leads to this page for now: "Projects" in the menu, "All projects" in the footer and "Back to projects" all lead to the section on the home page (`/#projects`). The page opens by its address.
+
+A dark strip under the menu (32 px, so that the menu button does not hang over the light background), then the heading "Projects" (`h1`, `text-display-l`) with a `line` under it, as on the home page. No rail and no numbers.
+
+Each case is a card filled with its project colour.
+
+| Width | Card |
+| --- | --- |
+| 375, 768 | One column: format · Concept · year, name, subtitle, role, short description, Question, Decision, cover, tags, "View case". |
+| 1024, 1440 | Two columns: text and cover. The side of the cover alternates. Without a cover, one column. |
+
+The whole card is one link, "View case". Hover: its line gets thicker. Focus: a 2 px `text` outline around the card, 4 px offset.
+
+## `/work/[slug]`
+
+These pages have no site navigation; the footer stays. The "not found" page (drafts and unknown addresses) keeps the navigation.
+
+1. **Top.** It starts at the very top of the window. Two halves: the dark one with the "Back to projects" button (see below), the name (`h1`, `text-display-l`) and the subtitle (`text-step`, moved to the right); the other in the project colour with the cover. Format, "Concept", year, tags and role are not shown here, only on the cards.
+
+   | Width | Top |
+   | --- | --- |
+   | 375, 768 | The halves stand one under the other, as tall as their content. Without a cover there is no coloured half. |
+   | 1024, 1440 | The halves stand side by side and reach the window edges. The top is at least as tall as the window (`min-h-svh`) and grows if the content is taller. The name with the subtitle is in the middle of the height; its left edge is level with the text below. The cover is in the centre of the coloured half, both ways, so on wide screens it grows with the window. Without a cover the coloured half stays. |
+
+   **"Back to projects"** (component `BackToProjects`, a link to `/#projects`) stands 24 px from the top and left edges of the window at all widths, so on wide screens it is further left than the text. The name starts about 40 px under it or lower. A pill with a thin `text-on-dark` border at 35% and no fill; four dots in the project colours (Miri, Studio, RentFlow, SeMA), then the words. On hover and keyboard focus the fill and border become `canvas` and the text `text` (450 ms), and the dots move apart from 8 to 12 px (500 ms), so the words shift a little to the right. Focus adds a light outline. With reduced motion there are no transitions.
+2. **Question and Decision**, a little larger than the main text (`text-body-l`, 18–20 px): one under the other at all widths, 40 px apart, as wide as the paragraphs of the case text. From 1024 they stand in the same column as the case text.
+3. **Case text**, one column. From 1024 it is 8 of 12 grid columns, in the middle. Pictures may take the whole column, paragraphs are narrower. Heading 2 is `text-step`, Heading 3 is `text-body-l`.
+4. **Other works**: all other published cases as cards with the colour, format · Concept · year, name, subtitle, cover and "View case". One column, from 768 two in a row. Without other cases there is no such block.
+
+No other animations.
+
+## Approved exceptions to the design rules
+
+Only for the places named here.
+
+| Place | Exception |
+| --- | --- |
+| Case name, `h1` at the top of `/work/[slug]` | `text-display-l` |
+| Subtitle at the top of `/work/[slug]` | `text-step` |
+| `/work/[slug]`: Heading 2 in the case text, the heading "Other works" | `text-step` |
+| `/work/[slug]`: Question and Decision texts, Heading 3 in the case text | `text-body-l` |
+| The dots in "Back to projects" | the `ease-ring` curve |
+| "View case" in the cards and links inside the case text | underlined, the line is thicker on hover |
+
+## Later
+
+- Search description, share image (OG) and browser tab titles of the case pages.
+- The "not found" page is the standard Next.js one, without its own design.

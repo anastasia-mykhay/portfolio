@@ -32,6 +32,11 @@ function MenuIcon({ isOpen }: { isOpen: boolean }) {
   );
 }
 
+type SiteHeaderProps = {
+  /** Адреси (slug) опублікованих кейсів: на їхніх сторінках шапка не показується. */
+  caseSlugs: string[];
+};
+
 function DiscussButton() {
   return (
     <Button href="/#contact" background="dark">
@@ -43,9 +48,10 @@ function DiscussButton() {
 /**
  * Шапка сайту: імʼя, меню й кнопка. Бічні поля й ширина такі самі, як у hero.
  * Підключає її лише app/(site)/layout.tsx. До lg посилання сховані за кнопкою меню.
+ * На сторінках опублікованих кейсів шапки немає, а на «не знайдено» за адресою /work/… вона є.
  * Опис: docs/layout.md.
  */
-export function SiteHeader() {
+export function SiteHeader({ caseSlugs }: SiteHeaderProps) {
   const pathname = usePathname();
   const [menu, setMenu] = useState({ pathname, isOpen: false });
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -78,6 +84,8 @@ export function SiteHeader() {
     if ((event.target as Element).closest("a"))
       setMenu({ pathname, isOpen: false });
   }
+
+  if (caseSlugs.some((slug) => pathname === `/work/${slug}`)) return null;
 
   return (
     /* relative: від цієї смуги на всю ширину вікна рахується випадне меню. */

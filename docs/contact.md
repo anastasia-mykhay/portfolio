@@ -114,7 +114,7 @@ Done, after `/contact` was built. Texts are in [homepage.md](homepage.md).
 
 Done with the menu (see [layout.md](layout.md)). The menu's "Contact" link leads to `/contact`; the "Discuss your project" button still leads to `/#contact`. How page changes work:
 
-- **Without reloading the whole site:** the name, "About me" and "Contact" in the navigation and footer, "More about me" on the home page, and the "Contact page" link under the home form.
-- **With a full reload:** "Projects" from another page (links to a home page section are plain links), and the buttons that lead to another page: "Discuss your project" from `/about` or `/contact`, and "Get in touch" on `/about`. On the home page, "Projects" and "Discuss your project" only scroll.
+- **Without reloading the whole site:** the name, "About me" and "Contact" in the navigation, "About me" and "Contact" in the footer, "View case" in the project cards, "More about me" on the home page, and the "Contact page" link under the home form.
+- **With a full reload:** "Projects" from another page and "Back to projects" on a case page (links to a home page section are plain links), and the buttons that lead to another page: "Discuss your project" from any page except home, and "Get in touch" on `/about`. On the home page, "Projects" and "Discuss your project" only scroll.
 
 After a change without a reload, the previous page stays hidden in the code. So the form on `/` and `/contact` has to be checked one after the other: both use the same field ids.

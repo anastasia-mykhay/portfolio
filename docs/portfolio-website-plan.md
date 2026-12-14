@@ -17,13 +17,14 @@ Audience: mainly a client, meaning a business that needs a UI/UX designer for a 
 | Home | `/` | Shows what I design and my four projects, and invites a client to send a message. | [homepage.md](homepage.md) |
 | About | `/about` | Shows who I am and how I think, and invites the visitor to get in touch. | [about.md](about.md) |
 | Contact | `/contact` | Lets the visitor write through the form, by email or on LinkedIn. | [contact.md](contact.md) |
-| Case pages, one per project (Miri, RentFlow, Studio, SeMA): **later** | not decided | Show each case from the first question to the final screens, with the reasoning in between. | later |
+| Projects | `/work` | Lists the published cases from Keystatic. | [work.md](work.md) |
+| Case pages, one per project (SeMA is published; Miri, RentFlow and Studio: **later**) | `/work/[slug]` | Show each case from the first question to the final screens, with the reasoning in between. | [work.md](work.md) |
 
 The menu and the footer are shared by all pages: [layout.md](layout.md).
 
 **Where things live.** Site pages are in `app/(site)/` (the folder name in brackets is not part of the address). Case content is edited in the Keystatic admin at `/keystatic` (local mode for now, GitHub later): config in `keystatic.config.ts`, each case in its own folder, `content/work/<slug>/index.mdoc`, the case images in `public/images/work/<slug>/`. Other site images stay in `assets/`.
 
-- **Menu:** my name (leads to `/`), Projects (`/#projects`), About me (`/about`), Contact (`/contact`) and the button "Discuss your project" (leads to the form on the home page). Below 1024 px the links are behind a menu button. Below 768 px the "Discuss your project" button is only on the first screen of the home page.
+- **Menu:** my name (leads to `/`), Projects (`/#projects`), About me (`/about`), Contact (`/contact`) and the button "Discuss your project" (leads to the form on the home page). Below 1024 px the links are behind a menu button. Below 768 px the "Discuss your project" button is only on the first screen of the home page. Case pages have no menu, only "Back to projects".
 - **Footer:** my name, links to About me and Contact, and "Back to top". No email address for now.
 
 ## 3.Home page blocks

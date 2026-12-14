@@ -1,6 +1,6 @@
 # Shared by all pages
 
-The navigation and the footer are on every page. Only `app/(site)/layout.tsx` includes them.
+The footer is on every page. The navigation is on every page except the pages of published cases (`/work/[slug]`), which have their own "Back to projects" button (the component `BackToProjects`), see [work.md](work.md). The "not found" page at an address like `/work/…` has the navigation and the footer. At any other unknown address the standard Next.js page is shown without them, as before. Only `app/(site)/layout.tsx` includes them.
 
 Design approved 2026-12-05. 375 has no prefix, 768 is `md:`, 1024 is `lg:`, 1440 is `xl:` (the content stays within `max-w-page`). Side padding is 24 px. Both blocks are dark: background `canvas-dark`.
 
@@ -58,6 +58,7 @@ The link of the current page has a 2 px `accent` line under the word, 8 px offse
 | Page | Marked |
 | --- | --- |
 | `/` | Nothing. The name is never underlined |
+| `/work` | Nothing |
 | `/about` | About me |
 | `/contact` | Contact |
 
