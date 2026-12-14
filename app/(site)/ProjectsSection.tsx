@@ -13,7 +13,8 @@ type Project = {
   key: ProjectRailEntry["project"];
   name: string;
   subtitle: string;
-  meta: string;
+  /** Частини верхнього рядка картки: між ними лише проміжок. */
+  labels: string[];
   question: string;
   decision: string;
   tags: string[];
@@ -29,7 +30,7 @@ const projects: Project[] = [
     key: "miri",
     name: "Miri",
     subtitle: "AI concierge",
-    meta: "Mobile app · Concept · 2026",
+    labels: ["Concept", "mobile app", "2026"],
     question:
       "How should the concierge get to know a guest who doesn’t want to be asked questions?",
     decision:
@@ -45,7 +46,7 @@ const projects: Project[] = [
     key: "rentflow",
     name: "RentFlow",
     subtitle: "Property management platform",
-    meta: "Web app · Concept · 2026",
+    labels: ["Concept", "web app", "2026"],
     question:
       "How should AI speak to an owner, a tenant and a manager about the same property?",
     decision:
@@ -61,7 +62,7 @@ const projects: Project[] = [
     key: "studio",
     name: "Studio",
     subtitle: "AI concept boards",
-    meta: "Web app · In progress · 2026",
+    labels: ["Web app", "in progress", "2026"],
     question:
       "How can a designer use AI to assemble a concept board and still feel that every choice is theirs?",
     decision:
@@ -73,7 +74,7 @@ const projects: Project[] = [
     key: "sema",
     name: "SeMA",
     subtitle: "Museum website redesign",
-    meta: "Web redesign · Concept · 2026",
+    labels: ["Concept", "web redesign", "2026"],
     question:
       "What happens when the findings of a UX audit are applied to an existing museum website?",
     decision:
@@ -84,7 +85,7 @@ const projects: Project[] = [
   },
 ];
 
-/* Номер і id рахуємо тут, щоб у рейки й карток вони завжди збігалися. */
+/* Номер (для рейки) і id рахуємо тут, щоб рейка й картки завжди збігалися. */
 const entries = projects.map((project, index) => ({
   ...project,
   number: `0${index + 1}`,
@@ -139,9 +140,10 @@ export async function ProjectsSection() {
                 className={`flex scroll-mt-16 flex-col gap-8 rounded-card p-6 text-text lg:grid lg:scroll-mt-6 lg:grid-cols-2 lg:p-10 ${project.caseSlug ? "group relative" : ""} ${project.fill}`}
               >
                 <div className="contents lg:flex lg:flex-col lg:justify-between lg:gap-8">
-                  <p className="text-label uppercase">
-                    {/* Нерозривні пробіли ( ) перед роком: він не лишається сам у рядку. */}
-                    {`${project.number} · ${project.meta.replace(/ · (\d{4})$/, " · $1")}`}
+                  <p className="flex flex-wrap gap-6 text-label uppercase">
+                    {project.labels.map((label) => (
+                      <span key={label}>{label}</span>
+                    ))}
                   </p>
                   <h3 className="text-display-m">
                     {project.name}

@@ -36,11 +36,11 @@ The menu is above these blocks and the footer is below them. Full texts: [homepa
    The headline "I design AI-assisted interfaces", two short lines below it, the button "Discuss your project" (in the menu from 768 px, on the first screen below that), and "UI/UX designer · Human–AI interaction" with four dots in the project colors. **What it says:** what I design and that AI is the focus.
 2. ### Projects
 
-   Four case blocks in a fixed order, with a rail to jump between them (on the left from 1024 px, in a row at the top below that). Each block has a number, format, status and year, the name, a Question and a Decision, topic tags and a screenshot. A block with a published case is a link to its case page ("View case"). The screenshot size follows the project's format: a tall mobile screen, a wide dashboard, a full web page. **What it says:** the first three cases build the AI anchor, and the fourth shows UX audit and redesign skills.
-   - **01 Miri, AI concierge.** Mobile app · Concept · 2026. Solo, self-initiated. How should the concierge get to know a guest who doesn't want to be asked questions?
-   - **02 RentFlow, property management platform.** Web app · Concept · 2026. Team project, so the case page (later) will say who did what. How should AI speak to an owner, a tenant and a manager about the same property?
-   - **03 Studio, AI concept boards.** Web app · In progress · 2026. Solo, self-initiated. It has a placeholder for now and will be finished by the time the site is final. How can a designer use AI to assemble a concept board and still feel that every choice is theirs?
-   - **04 SeMA, museum website redesign** (Seoul Museum of Art). Web redesign · Concept · 2026. Solo, self-initiated. What happens when the findings of a UX audit are applied to an existing museum website?
+   Four case blocks in a fixed order, with a rail to jump between them (on the left from 1024 px, in a row at the top below that). Each block has its format, status and year side by side, the name, a Question and a Decision, topic tags and a screenshot. A block with a published case is a link to its case page ("View case"). The screenshot size follows the project's format: a tall mobile screen, a wide dashboard, a full web page. **What it says:** the first three cases build the AI anchor, and the fourth shows UX audit and redesign skills.
+   - **01 Miri, AI concierge.** Concept mobile app, 2026. Solo, self-initiated. How should the concierge get to know a guest who doesn't want to be asked questions?
+   - **02 RentFlow, property management platform.** Concept web app, 2026. Team project, so the case page (later) will say who did what. How should AI speak to an owner, a tenant and a manager about the same property?
+   - **03 Studio, AI concept boards.** Web app in progress, 2026. Solo, self-initiated. It has a placeholder for now and will be finished by the time the site is final. How can a designer use AI to assemble a concept board and still feel that every choice is theirs?
+   - **04 SeMA, museum website redesign** (Seoul Museum of Art). Concept web redesign, 2026. Solo, self-initiated. What happens when the findings of a UX audit are applied to an existing museum website?
 3. ### How I work
 
    Four steps: Understand, Research, Test the idea, Design and refine. **What it says:** how I would approach a client's product.
