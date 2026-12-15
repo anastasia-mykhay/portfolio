@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Pill } from "@/components/Pill";
 import { RoleItem } from "@/components/RoleItem";
 import type { Case } from "./cases";
+import { screenClass } from "./screenClass";
 import { ViewCaseLink } from "./ViewCaseLink";
 
 type CaseCardProps = {
@@ -84,11 +85,13 @@ export function CaseCard({ project, isReversed, isFirst }: CaseCardProps) {
           }`}
         >
           <Image
-            {...cover}
+            src={cover.src}
             alt={cover.alt}
+            width={cover.width}
+            height={cover.height}
             sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 100vw"
             loading={isFirst ? "eager" : "lazy"}
-            className="h-auto max-w-full rounded-image shadow-screen"
+            className={`h-auto max-w-full ${screenClass(cover.opaque)}`}
           />
         </div>
       )}

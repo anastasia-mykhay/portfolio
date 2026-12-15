@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { createElement, type ReactNode } from "react";
 import type { CaseImageData, CaseNode } from "../cases";
+import { screenClass } from "../screenClass";
 
 /* Абзаци й списки вужчі за колонку, щоб рядки легко читалися. Картинки можуть зайняти всю її ширину. */
 const textWidth = "md:max-w-5/6 xl:max-w-3/4";
@@ -18,7 +19,8 @@ function renderNode(node: CaseNode, key: number): ReactNode {
 
   switch (node.name) {
     case "CaseImage": {
-      const { src, alt, width, height } = node.attributes as CaseImageData;
+      const { src, alt, width, height, opaque } =
+        node.attributes as CaseImageData;
       return (
         <Image
           key={key}
@@ -27,7 +29,7 @@ function renderNode(node: CaseNode, key: number): ReactNode {
           width={width}
           height={height}
           sizes="(min-width: 1280px) 814px, (min-width: 1024px) 66vw, 100vw"
-          className="my-4 h-auto max-w-full rounded-image shadow-screen"
+          className={`my-4 h-auto max-w-full ${screenClass(opaque)}`}
         />
       );
     }

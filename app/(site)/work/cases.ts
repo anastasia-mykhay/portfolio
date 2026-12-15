@@ -25,6 +25,11 @@ export type CaseImageData = {
   alt: string;
   width: number;
   height: number;
+  /**
+   * false, якщо у файлі є прозорі пікселі: заокруглення й тінь уже намальовані
+   * в самій картинці, тому сайт своїх не додає (див. screenClass).
+   */
+  opaque: boolean;
 };
 
 /** Вузол тексту кейсу: рядок або елемент (тег чи CaseImage). */
@@ -76,8 +81,16 @@ async function readImage(
       IMAGES_DIRECTORY,
       decodeURIComponent(src.slice(IMAGES_PATH.length)),
     );
-    const { autoOrient } = await sharp(file).metadata();
-    return { src, alt, width: autoOrient.width, height: autoOrient.height };
+    const image = sharp(file);
+    const { autoOrient } = await image.metadata();
+    const { isOpaque } = await image.stats();
+    return {
+      src,
+      alt,
+      width: autoOrient.width,
+      height: autoOrient.height,
+      opaque: isOpaque,
+    };
   } catch (error) {
     console.error(`Case image is missing or broken: ${src}`, error);
     return null;

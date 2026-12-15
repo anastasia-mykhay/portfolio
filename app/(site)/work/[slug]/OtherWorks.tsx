@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Case } from "../cases";
+import { screenClass } from "../screenClass";
 import { ViewCaseLink } from "../ViewCaseLink";
 
 /** Інші опубліковані кейси внизу сторінки. Якщо їх немає, сторінка цей блок не показує. */
@@ -38,10 +39,12 @@ export function OtherWorks({ cases }: { cases: Case[] }) {
             {project.cover && (
               <div className="flex flex-1 items-center justify-center">
                 <Image
-                  {...project.cover}
+                  src={project.cover.src}
                   alt={project.cover.alt}
+                  width={project.cover.width}
+                  height={project.cover.height}
                   sizes="(min-width: 1280px) 552px, (min-width: 768px) 45vw, 100vw"
-                  className="h-auto max-w-full rounded-image shadow-screen"
+                  className={`h-auto max-w-full ${screenClass(project.cover.opaque)}`}
                 />
               </div>
             )}

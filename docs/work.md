@@ -13,6 +13,7 @@ Both pages take everything from Keystatic (`content/work/<slug>/index.mdoc`). Th
 - The line above the name is Concept, format, year, as on the home page cards: only a 24 px gap (`gap-6`) between them, no dots. Empty parts are left out.
 - An empty field disappears together with its line, dot or block.
 - Pictures keep their own proportions: width and height are read from the file. A picture whose file is missing is not shown.
+- Pictures get rounded corners (`rounded-image`) and a shadow (`shadow-screen`) only if the file has no transparency. A picture with transparent pixels (for example the Miri phones, whose corners and shadow are drawn in the file) is shown without them, so no rectangle appears around it. This applies to the cards on `/work`, the cover at the top of the case, the pictures in the case text and "Other projects". It is read from the file together with the size, nothing to set in the admin.
 - The text and the pictures of the case go in the same order as in the admin.
 
 ## Titles and link previews

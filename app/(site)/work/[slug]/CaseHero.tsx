@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BackToProjects } from "@/components/BackToProjects";
 import type { Case } from "../cases";
+import { screenClass } from "../screenClass";
 
 /**
  * Верх сторінки кейсу: темна половина з назвою і половина кольору проєкту з обкладинкою.
@@ -47,11 +48,13 @@ export function CaseHero({ project }: { project: Case }) {
       >
         {cover && (
           <Image
-            {...cover}
+            src={cover.src}
             alt={cover.alt}
+            width={cover.width}
+            height={cover.height}
             sizes="(min-width: 1024px) 50vw, 100vw"
             loading="eager"
-            className="h-auto max-w-full rounded-image shadow-screen"
+            className={`h-auto max-w-full ${screenClass(cover.opaque)}`}
           />
         )}
       </div>
