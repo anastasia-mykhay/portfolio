@@ -97,6 +97,35 @@ async function readImage(
   }
 }
 
+/** Обгортки, які можуть стояти навколо картинки: жирний, курсив, закреслений. */
+const IMAGE_WRAPPERS = new Set(["strong", "em", "s"]);
+
+/**
+ * Лише картинки (навіть загорнуті в жирний чи курсив), переноси й пробіли:
+ * самі картинки без обгорток. Є хоч якийсь текст: null.
+ */
+function onlyImages(
+  children: RenderableTreeNode[],
+): RenderableTreeNode[] | null {
+  const images: RenderableTreeNode[] = [];
+  for (const child of children) {
+    if (child === null) continue;
+    if (typeof child === "string") {
+      if (child.trim() !== "") return null;
+      continue;
+    }
+    if (!Markdoc.Tag.isTag(child)) return null;
+    if (child.name === "CaseImage") images.push(child);
+    else if (child.name === "br") continue;
+    else if (IMAGE_WRAPPERS.has(child.name)) {
+      const inner = onlyImages(child.children);
+      if (!inner) return null;
+      images.push(...inner);
+    } else return null;
+  }
+  return images;
+}
+
 /** Розмітка тексту кейсу: картинки отримують розміри, а абзац лише з картинок стає самими картинками. */
 async function readContent(node: Node): Promise<CaseNode[]> {
   const images = new Map<string, CaseImageData | null>();
@@ -121,16 +150,9 @@ async function readContent(node: Node): Promise<CaseNode[]> {
           const children = paragraph
             .transformChildren(transformConfig)
             .filter((child) => child !== null);
-          const isTag = (child: RenderableTreeNode, name: string) =>
-            Markdoc.Tag.isTag(child) && child.name === name;
-          const hasText = children.some(
-            (child) =>
-              !isTag(child, "CaseImage") &&
-              !isTag(child, "br") &&
-              !(typeof child === "string" && child.trim() === ""),
-          );
-          if (hasText) return new Markdoc.Tag("p", {}, children);
-          return children.filter((child) => isTag(child, "CaseImage"));
+          const images = onlyImages(children);
+          if (images) return images;
+          return new Markdoc.Tag("p", {}, children);
         },
       },
     },
