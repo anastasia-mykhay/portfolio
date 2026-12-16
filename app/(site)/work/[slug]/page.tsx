@@ -18,7 +18,7 @@ export const instant = false;
   таку, якої в адмінці бути не може: вона показує «не знайдено».
 */
 export async function generateStaticParams() {
-  const cases = await getPublishedCases();
+  const cases = await getPublishedCases({ atBuild: true });
   return cases.length > 0
     ? cases.map(({ slug }) => ({ slug }))
     : [{ slug: "_none" }];

@@ -1,18 +1,30 @@
 import { readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { createReader } from "@keystatic/core/reader";
+import { createGitHubReader } from "@keystatic/core/reader/github";
 import Markdoc, {
   type Config,
   type Node,
   type RenderableTreeNode,
 } from "@markdoc/markdoc";
 import { cacheLife } from "next/cache";
+import { cache } from "react";
 import sharp from "sharp";
 import keystaticConfig from "@/keystatic.config";
+import {
+  fetchRepoFile,
+  getPreview,
+  PREVIEW_BRANCH,
+  PREVIEW_IMAGE_PATH,
+  type PreviewSource,
+} from "./preview";
 
 /*
   Кейси з Keystatic для /work і /work/[slug]. Чернетки відсіюються тут, в одному
   місці: жодна сторінка не отримує їх узагалі.
+  Виняток: режим превʼю з перевіреним входом у Keystatic (див. preview.ts).
+  Тоді кейси, чернетки теж, читаються без кешу прямо з GitHub (гілка main),
+  а під час npm run dev з локальних файлів.
 */
 
 const CONTENT_DIRECTORY = join(process.cwd(), "content/work");
@@ -70,22 +82,50 @@ const fills = {
   sema: "bg-project-sema",
 };
 
+/**
+ * Звідки беруться файли картинок кейсів.
+ * read: файл за шляхом від теки public/images/work (шлях на диску або байти; немає: null).
+ * src: адреса картинки для сторінки.
+ */
+type ImageFiles = {
+  read(path: string): Promise<string | Buffer | null>;
+  src(src: string): string;
+};
+
+/** Файли сайту з public/images/work. */
+const localImages: ImageFiles = {
+  read: async (path) => join(IMAGES_DIRECTORY, path),
+  src: (src) => src,
+};
+
+/**
+ * Превʼю з GitHub: файли з репозиторію, бо нових картинок ще немає в деплої.
+ * На сторінку вони йдуть через /api/preview/image/, який теж перевіряє вхід.
+ */
+function gitHubImages(repo: string, token: string): ImageFiles {
+  return {
+    read: (path) => fetchRepoFile(repo, token, `public/images/work/${path}`),
+    src: (src) => PREVIEW_IMAGE_PATH + src.slice(IMAGES_PATH.length),
+  };
+}
+
 /** Немає адреси або файлу: null, і картинка просто не показується. */
 async function readImage(
   src: string | null | undefined,
   alt: string,
+  files: ImageFiles,
 ): Promise<CaseImageData | null> {
   if (!src?.startsWith(IMAGES_PATH)) return null;
   try {
-    const file = join(
-      IMAGES_DIRECTORY,
+    const file = await files.read(
       decodeURIComponent(src.slice(IMAGES_PATH.length)),
     );
+    if (file === null) throw new Error("The file is not in the repository.");
     const image = sharp(file);
     const { autoOrient } = await image.metadata();
     const { isOpaque } = await image.stats();
     return {
-      src,
+      src: files.src(src),
       alt,
       width: autoOrient.width,
       height: autoOrient.height,
@@ -127,11 +167,15 @@ function onlyImages(
 }
 
 /** Розмітка тексту кейсу: картинки отримують розміри, а абзац лише з картинок стає самими картинками. */
-async function readContent(node: Node): Promise<CaseNode[]> {
+async function readContent(
+  node: Node,
+  files: ImageFiles,
+): Promise<CaseNode[]> {
   const images = new Map<string, CaseImageData | null>();
   for (const child of node.walk()) {
     const src = child.type === "image" ? child.attributes.src : null;
-    if (src && !images.has(src)) images.set(src, await readImage(src, ""));
+    if (src && !images.has(src))
+      images.set(src, await readImage(src, "", files));
   }
 
   const config: Config = {
@@ -178,15 +222,24 @@ function contentVersion() {
     .join("|");
 }
 
-async function readPublishedCases(version: string): Promise<Case[]> {
-  "use cache";
-  cacheLife("max");
-  void version;
+/** Кейси з файлів проєкту. */
+const localReader = () => createReader(process.cwd(), keystaticConfig);
 
-  const reader = createReader(process.cwd(), keystaticConfig);
+/** Читач Keystatic: з файлів проєкту або з GitHub, вигляд даних однаковий. */
+type Reader = Pick<ReturnType<typeof localReader>, "collections">;
+
+/**
+ * Кейси з адмінки за полем «Order on the site», з розмірами й прозорістю
+ * картинок. withDrafts: чернетки теж (лише в превʼю).
+ */
+async function readCases(
+  reader: Reader,
+  files: ImageFiles,
+  withDrafts: boolean,
+): Promise<Case[]> {
   const entries = await reader.collections.work.all();
   const published = entries
-    .filter(({ entry }) => !entry.draft)
+    .filter(({ entry }) => withDrafts || !entry.draft)
     .sort(
       (a, b) =>
         a.entry.order - b.entry.order || a.slug.localeCompare(b.slug, "en"),
@@ -207,17 +260,65 @@ async function readPublishedCases(version: string): Promise<Case[]> {
       tags: [...entry.tags],
       color: entry.color,
       fill: fills[entry.color],
-      cover: await readImage(entry.cover, entry.coverAlt),
-      shareImage: await readImage(entry.ogImage, ""),
+      cover: await readImage(entry.cover, entry.coverAlt, files),
+      shareImage: await readImage(entry.ogImage, "", files),
       content: await readContent(
         // У Keystatic своя версія Markdoc: типи різні, а дерево тексту однакове.
         (await entry.content()).node as unknown as Node,
+        files,
       ),
     })),
   );
 }
 
-/** Лише опубліковані кейси, за полем «Order on the site». */
-export async function getPublishedCases(): Promise<Case[]> {
+async function readPublishedCases(version: string): Promise<Case[]> {
+  "use cache";
+  cacheLife("max");
+  void version;
+
+  return readCases(
+    localReader(),
+    localImages,
+    false,
+  );
+}
+
+/** Превʼю: чернетки теж, на кожному запиті свіжі дані без кешу. */
+function readPreviewCases(preview: PreviewSource): Promise<Case[]> {
+  if (preview.kind === "local") {
+    return readCases(
+      localReader(),
+      localImages,
+      true,
+    );
+  }
+  const { repo, token } = preview;
+  return readCases(
+    createGitHubReader(keystaticConfig, { repo, ref: PREVIEW_BRANCH, token }),
+    gitHubImages(repo, token),
+    true,
+  );
+}
+
+/*
+  Один запит сторінки звертається до кейсів кілька разів (layout, назва сторінки,
+  сама сторінка). У превʼю кешу немає, тому без cache() кейси й картинки
+  читалися б з GitHub щоразу заново. cache() читає їх один раз на запит.
+*/
+const readCasesForRequest = cache(async (atBuild: boolean) => {
+  const preview = atBuild ? null : await getPreview();
+  if (preview) return readPreviewCases(preview);
   return readPublishedCases(contentVersion());
+});
+
+/**
+ * Лише опубліковані кейси, за полем «Order on the site».
+ * У режимі превʼю з перевіреним входом ще й чернетки, свіжі з GitHub.
+ * atBuild: для generateStaticParams. Він працює під час збірки без відвідувача,
+ * тож превʼю там немає й перевіряти його не можна (Next.js забороняє draftMode()).
+ */
+export async function getPublishedCases({
+  atBuild = false,
+}: { atBuild?: boolean } = {}): Promise<Case[]> {
+  return readCasesForRequest(atBuild);
 }

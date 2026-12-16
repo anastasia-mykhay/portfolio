@@ -1,6 +1,7 @@
 import Image from "next/image";
 import type { Case } from "../cases";
 import { screenClass } from "../screenClass";
+import { isPreviewImage } from "../preview";
 import { ViewCaseLink } from "../ViewCaseLink";
 
 /** Інші опубліковані кейси внизу сторінки. Якщо їх немає, сторінка цей блок не показує. */
@@ -40,6 +41,7 @@ export function OtherWorks({ cases }: { cases: Case[] }) {
               <div className="flex flex-1 items-center justify-center">
                 <Image
                   src={project.cover.src}
+                  unoptimized={isPreviewImage(project.cover.src)}
                   alt={project.cover.alt}
                   width={project.cover.width}
                   height={project.cover.height}

@@ -3,6 +3,7 @@ import { Pill } from "@/components/Pill";
 import { RoleItem } from "@/components/RoleItem";
 import type { Case } from "./cases";
 import { screenClass } from "./screenClass";
+import { isPreviewImage } from "./preview";
 import { ViewCaseLink } from "./ViewCaseLink";
 
 type CaseCardProps = {
@@ -86,6 +87,7 @@ export function CaseCard({ project, isReversed, isFirst }: CaseCardProps) {
         >
           <Image
             src={cover.src}
+            unoptimized={isPreviewImage(cover.src)}
             alt={cover.alt}
             width={cover.width}
             height={cover.height}

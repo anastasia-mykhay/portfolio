@@ -2,6 +2,7 @@ import Image from "next/image";
 import { createElement, type ReactNode } from "react";
 import type { CaseImageData, CaseNode } from "../cases";
 import { screenClass } from "../screenClass";
+import { isPreviewImage } from "../preview";
 
 /* Абзаци й списки вужчі за колонку, щоб рядки легко читалися. Картинки можуть зайняти всю її ширину. */
 const textWidth = "md:max-w-5/6 xl:max-w-3/4";
@@ -25,6 +26,7 @@ function renderNode(node: CaseNode, key: number): ReactNode {
         <Image
           key={key}
           src={src}
+          unoptimized={isPreviewImage(src)}
           alt={alt}
           width={width}
           height={height}

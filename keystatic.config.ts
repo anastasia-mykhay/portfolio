@@ -33,6 +33,9 @@ export default config({
       slugField: "slug",
       format: { contentField: "content" },
       entryLayout: "content",
+      // Кнопка превʼю в адмінці: вмикає режим превʼю й відкриває кейс на сайті,
+      // чернетку теж (app/api/preview/start/route.ts).
+      previewUrl: "/api/preview/start?slug={slug}",
       columns: ["order", "draft"],
       schema: {
         name: fields.text({

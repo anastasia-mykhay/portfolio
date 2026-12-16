@@ -6,7 +6,7 @@ Both pages take everything from Keystatic (`content/work/<slug>/index.mdoc`). Th
 
 ## Data
 
-- Only published cases. A draft (`draft: true`) is never shown: not in the list, not in "Other projects", not among the prepared addresses, and its own address shows "not found". All of this is decided in one place, `app/(site)/work/cases.ts`.
+- Only published cases. A draft (`draft: true`) is never shown: not in the list, not in "Other projects", not among the prepared addresses, and its own address shows "not found". All of this is decided in one place, `app/(site)/work/cases.ts`. The only exception is the preview (see below), which only the signed-in editor can open.
 - Order: the field "Order on the site".
 - The home page cards find their case by the field "Project color", so each colour should belong to one published case. If two have the same colour, the first in order is used.
 - The word "Concept" is the same for every case. It is in the code, not in the admin.
@@ -61,6 +61,25 @@ These pages have no site navigation; the footer stays. The "not found" page (dra
 
 No other animations.
 
+## Preview of drafts
+
+Approved 2026-12-16. In the Keystatic admin each case has a "Preview" button (the icon next to "Save"). It opens the case on the site in preview mode, drafts included.
+
+- **Who sees it.** Only the person signed in to the admin. On the live site the preview checks, on every request, the cookie `keystatic-gh-access-token` that Keystatic sets after signing in through GitHub, and asks GitHub whether that sign-in may write to the repository. No separate GitHub token. Without a verified sign-in the site shows only published cases, as to any visitor. In local mode (`npm run dev`) there is no sign-in, so the preview opens without it.
+- **What it shows.** All cases, drafts too, everywhere on the site: home cards, `/work`, case pages, "Other projects", the header's list of case addresses. The order, picture sizes and transparency work as usual.
+- **Fresh data.** On the live site the preview reads the cases straight from GitHub (`main`), so a change saved in the admin is visible before the new deploy finishes. Pictures that are not in the deploy yet come from GitHub through `/api/preview/image/…`. That path answers only in preview with a verified sign-in; for anyone else it answers "Not found" (404). If GitHub does not answer within 10 seconds, the case or picture is skipped.
+- **Speed.** In preview nothing is cached, so pages open more slowly (a few seconds), especially with large pictures.
+- **Sign-in expiry.** Keystatic's sign-in lasts about 8 hours. After that the preview shows only published cases and the banner disappears; open the admin again to sign in.
+
+### Preview banner
+
+Not part of the main design; made only from existing tokens and the `Button` component. It is shown on every page of the site, only in preview.
+
+- A dark strip (`canvas-dark`) with a `line-dark` line on top, pinned to the bottom of the window while scrolling. At the end of the page it stands under the footer and covers nothing.
+- Inside, within `max-w-page` with 24 px side padding: "PREVIEW" (`text-label`, uppercase, `text-muted-on-dark`) and under it "Drafts and unpublished changes are visible only to you." (`text-body`, `text-on-dark`); on the right the button "Exit preview" (`Button`, `secondary`, `md`, dark background).
+- 375: the text, then the button under it, on the left. From 768: the text on the left, the button on the right, in one row.
+- "Exit preview" turns the preview off and keeps the same address, now as an ordinary visitor: a draft shows "not found" at once.
+
 ## Approved exceptions to the design rules
 
 Only for the places named here.
@@ -73,6 +92,7 @@ Only for the places named here.
 | `/work/[slug]`: Question and Decision texts, Heading 3 in the case text | `text-body-l` |
 | The dots in "Back to projects" | the `ease-ring` curve |
 | "View case" in the cards and links inside the case text | underlined, the line is thicker on hover |
+| The preview banner (`app/(site)/PreviewBanner.tsx`) | an element outside the main design, only in preview mode |
 
 ## Later
 
