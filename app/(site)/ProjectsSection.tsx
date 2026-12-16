@@ -2,7 +2,9 @@ import Image, { type StaticImageData } from "next/image";
 import { Pill } from "@/components/Pill";
 import { ProjectRail, type ProjectRailEntry } from "@/components/ProjectRail";
 import { RoleItem } from "@/components/RoleItem";
-import { getPublishedCases } from "./work/cases";
+import { getPublishedCases, type CaseImageData } from "./work/cases";
+import { isPreviewImage } from "./work/preview";
+import { screenClass } from "./work/screenClass";
 import { ViewCaseLink } from "./work/ViewCaseLink";
 import miriHome from "@/assets/miri-home.png";
 import rentflowDashboard from "@/assets/rentflow-dashboard.png";
@@ -24,7 +26,10 @@ type Project = {
   screenshot?: { src: StaticImageData; alt: string };
 };
 
-/* Порядок фіксований. Тексти карток такі самі, як у макеті. */
+/*
+  Порядок фіксований. Тексти й картинки тут лише для картки без опублікованого
+  кейсу. Якщо кейс є, картка бере дані з нього (див. ProjectsSection).
+*/
 const projects: Project[] = [
   {
     key: "miri",
@@ -85,29 +90,45 @@ const projects: Project[] = [
   },
 ];
 
-/* Номер (для рейки) і id рахуємо тут, щоб рейка й картки завжди збігалися. */
-const entries = projects.map((project, index) => ({
-  ...project,
-  number: `0${index + 1}`,
-  targetId: `project-${project.key}`,
-}));
-
-const railItems: ProjectRailEntry[] = entries.map((entry, index) => ({
-  number: index + 1,
-  project: entry.key,
-  label: `Go to project ${entry.number}, ${entry.name}`,
-  targetId: entry.targetId,
-}));
-
 /**
  * Блок Projects головної сторінки. Бічні поля й ширина такі самі, як у hero.
- * Картка веде на сторінку кейсу, лише якщо такий кейс опублікований у Keystatic.
+ * Якщо в проєкту є опублікований кейс (той самий «Project color»), картка бере
+ * з нього назву, підзаголовок, верхній рядок, Question, Decision, теги й
+ * обкладинку і веде на сторінку кейсу. Інакше лишаються тексти з коду.
  */
 export async function ProjectsSection() {
   const cases = await getPublishedCases();
-  const cards = entries.map((entry) => ({
-    ...entry,
-    caseSlug: cases.find(({ color }) => color === entry.key)?.slug,
+  /* Номер (для рейки) і id рахуємо тут, щоб рейка й картки завжди збігалися. */
+  const cards = projects.map((project, index) => {
+    const card = {
+      ...project,
+      number: `0${index + 1}`,
+      targetId: `project-${project.key}`,
+      caseSlug: undefined as string | undefined,
+      cover: null as CaseImageData | null,
+    };
+    const projectCase = cases.find(({ color }) => color === project.key);
+    if (!projectCase) return card;
+    return {
+      ...card,
+      name: projectCase.name,
+      subtitle: projectCase.subtitle,
+      labels: projectCase.labels,
+      question: projectCase.question,
+      decision: projectCase.decision,
+      tags: projectCase.tags,
+      caseSlug: projectCase.slug,
+      cover: projectCase.cover,
+      /* Без обкладинки в кейсі картка показує заглушку, а не стару картинку з коду. */
+      screenshot: undefined,
+    };
+  });
+
+  const railItems: ProjectRailEntry[] = cards.map((card, index) => ({
+    number: index + 1,
+    project: card.key,
+    label: `Go to project ${card.number}, ${card.name}`,
+    targetId: card.targetId,
   }));
 
   return (
@@ -188,7 +209,18 @@ export async function ProjectsSection() {
                     index % 2 ? "lg:order-first" : ""
                   }`}
                 >
-                  {project.screenshot ? (
+                  {project.cover ? (
+                    /* Обкладинка кейсу: рамка й тінь лише для непрозорого файлу, як на /work. */
+                    <Image
+                      src={project.cover.src}
+                      unoptimized={isPreviewImage(project.cover.src)}
+                      alt={project.cover.alt}
+                      width={project.cover.width}
+                      height={project.cover.height}
+                      sizes="(min-width: 1280px) 560px, (min-width: 1024px) 45vw, 100vw"
+                      className={`h-auto max-w-full ${screenClass(project.cover.opaque)}`}
+                    />
+                  ) : project.screenshot ? (
                     /* Не більше за власний розмір файлу: тому телефон вузький, а дашборд широкий. */
                     <Image
                       src={project.screenshot.src}

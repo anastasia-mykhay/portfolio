@@ -36,9 +36,13 @@ The text stays as it is. Only the button is new.
 
 **Visitor question:** What has this designer made?
 
-Four cards in this order: Miri, Studio, RentFlow, SeMA. Texts and pictures of the cards are in the code, not in Keystatic.
+Four cards in this order: Miri, Studio, RentFlow, SeMA. The order is fixed in the code.
+
+If a project has a published case in Keystatic (found by the field "Project color"; the Studio card is the project Daylit, key `studio`), its card takes from the case: the name, the subtitle, the top line (Concept, format, year), Question, Decision, the tags and the cover with its alt text. The name on the rail comes from the case too. The cover gets `rounded-image` and `shadow-screen` only if the file has no transparency, as on `/work` (the Miri cover is transparent, with its own shadows). A card without a published case keeps its texts and picture from the code. The look of the card is the same either way.
 
 The top line of a card has three parts side by side, all on the left, 24 px apart, with no number, dot or other sign between them: two phrases and the year, `text-label`, uppercase. The numbers are only on the rail.
+
+Cards with a published case show Concept, the format and the year from the case (now Miri: Concept, Mobile app, 2026; Daylit: Concept, Web app, 2026). The texts in the code, used without a published case:
 
 | Card | First | Second | Year |
 | --- | --- | --- | --- |
@@ -47,7 +51,7 @@ The top line of a card has three parts side by side, all on the left, 24 px apar
 | RentFlow | Concept | web app | 2026 |
 | SeMA | Concept | web redesign | 2026 |
 
-A card leads to its case page only if that case is published in Keystatic. The case is found by the field "Project color" (the Studio card is the project Daylit, key `studio`). Such a card has the link "View case" under the tags, and the whole card is the link: the same look, hover and focus as on `/work` (see [work.md](work.md)). Without a published case the card has no link and no "View case". For now only SeMA has one.
+A card leads to its case page only if that case is published in Keystatic. The case is found by the field "Project color" (the Studio card is the project Daylit, key `studio`). Such a card has the link "View case" under the tags, and the whole card is the link: the same look, hover and focus as on `/work` (see [work.md](work.md)). Without a published case the card has no link and no "View case". For now Miri and Daylit have one.
 
 ## 4. How I work
 

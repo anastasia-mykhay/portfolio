@@ -8,12 +8,12 @@ Both pages take everything from Keystatic (`content/work/<slug>/index.mdoc`). Th
 
 - Only published cases. A draft (`draft: true`) is never shown: not in the list, not in "Other projects", not among the prepared addresses, and its own address shows "not found". All of this is decided in one place, `app/(site)/work/cases.ts`. The only exception is the preview (see below), which only the signed-in editor can open.
 - Order: the field "Order on the site".
-- The home page cards find their case by the field "Project color", so each colour should belong to one published case. If two have the same colour, the first in order is used.
+- The home page cards find their case by the field "Project color", so each colour should belong to one published case. If two have the same colour, the first in order is used. A card with a published case takes from it the name, subtitle, Concept, format, year, Question, Decision, tags and the cover with its alt text (see [homepage.md](homepage.md)). The fields "Role" and "Short description" are not on the home page cards.
 - The word "Concept" is the same for every case. It is in the code, not in the admin.
 - The line above the name is Concept, format, year, as on the home page cards: only a 24 px gap (`gap-6`) between them, no dots. Empty parts are left out.
 - An empty field disappears together with its line, dot or block.
 - Pictures keep their own proportions: width and height are read from the file. A picture whose file is missing is not shown.
-- Pictures get rounded corners (`rounded-image`) and a shadow (`shadow-screen`) only if the file has no transparency. A picture with transparent pixels (for example the Miri phones, whose corners and shadow are drawn in the file) is shown without them, so no rectangle appears around it. This applies to the cards on `/work`, the cover at the top of the case, the pictures in the case text and "Other projects". It is read from the file together with the size, nothing to set in the admin.
+- Pictures get rounded corners (`rounded-image`) and a shadow (`shadow-screen`) only if the file has no transparency. A picture with transparent pixels (for example the Miri phones, whose corners and shadow are drawn in the file) is shown without them, so no rectangle appears around it. This applies to the cards on `/work` and on the home page, the cover at the top of the case, the pictures in the case text and "Other projects". It is read from the file together with the size, nothing to set in the admin.
 - The text and the pictures of the case go in the same order as in the admin.
 - A paragraph in the case text that holds only pictures becomes just those pictures, so they take the whole column. This works even if the pictures are wrapped in bold, italic or strikethrough in the admin (`**![alt](src)**`); the wrapping is dropped. A paragraph with any text stays a paragraph. Decided in `app/(site)/work/cases.ts`, the case files are not changed.
 
