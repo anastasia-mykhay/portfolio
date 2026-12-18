@@ -20,7 +20,12 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   const preview = await getPreview();
 
   return (
-    <html lang="en" className={archivo.variable}>
+    /* viewTransitionName: між сторінками розчиняється весь екран. Без цього React лишає лише <main> (див. PageMain.tsx). */
+    <html
+      lang="en"
+      className={archivo.variable}
+      style={{ viewTransitionName: "root" }}
+    >
       <body>
         <SiteHeader caseSlugs={cases.map(({ slug }) => slug)} />
         {children}

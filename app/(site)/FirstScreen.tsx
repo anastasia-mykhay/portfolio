@@ -2,7 +2,12 @@
 
 import { useRef, type ComponentProps } from "react";
 import { gsap, useGSAP } from "./gsap";
-import { animateIn, isMotionReduced, type MotionKind } from "./motion";
+import {
+  animateIn,
+  isMotionReduced,
+  onPageShown,
+  type MotionKind,
+} from "./motion";
 
 /**
  * Перший екран сторінки: секція, у якій елементи з data-enter виходять по черзі.
@@ -18,7 +23,7 @@ export function FirstScreen(props: ComponentProps<"section">) {
   useGSAP(
     () => {
       const isReduced = isMotionReduced();
-      const timeline = gsap.timeline();
+      const timeline = gsap.timeline({ paused: true });
 
       gsap.utils.toArray<HTMLElement>("[data-enter]").forEach((element) => {
         animateIn(
@@ -29,6 +34,8 @@ export function FirstScreen(props: ComponentProps<"section">) {
           isReduced,
         );
       });
+
+      return onPageShown(() => timeline.play());
     },
     { scope: section },
   );

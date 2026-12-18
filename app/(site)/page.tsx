@@ -4,11 +4,12 @@ import { AboutSection } from "./AboutSection";
 import { ContactSection } from "./ContactSection";
 import { FirstScreen } from "./FirstScreen";
 import { HowIWorkSection } from "./HowIWorkSection";
+import { PageMain } from "./PageMain";
 import { ProjectsSection } from "./ProjectsSection";
 
 export default function Home() {
   return (
-    <main>
+    <PageMain>
       {/* Перший екран. Бічні поля: 24 px, а вміст не ширший за max-w-page. data-home-hero: разом із шапкою займає один екран (правило в globals.css). */}
       <FirstScreen
         data-home-hero
@@ -97,6 +98,6 @@ export default function Home() {
         <AboutSection />
         <ContactSection />
       </div>
-    </main>
+    </PageMain>
   );
 }

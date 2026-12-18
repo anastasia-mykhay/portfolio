@@ -200,3 +200,28 @@
     opacity: 1;
   }
 }
+
+/*
+  Перехід між сторінками: простий crossfade, 200 мс, весь екран одним знімком.
+  Для посилань усередині сайту його запускає PageMain.tsx, а для посилань, які
+  завантажують сторінку заново («/#projects», «/#contact», кнопки), правило
+  @view-transition. В адмінці цього файлу немає, тому переходу там теж немає.
+*/
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+/* Сторінка не розчиняється окремо від фону: інакше між темними сторінками блимає світлий. */
+main {
+  view-transition-name: none !important;
+}

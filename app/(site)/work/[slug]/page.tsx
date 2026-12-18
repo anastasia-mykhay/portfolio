@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PageMain } from "../../PageMain";
 import { pageMetadata } from "../../pageMetadata";
 import { RevealSection } from "../../RevealSection";
 import { getPublishedCases } from "../cases";
@@ -56,7 +57,7 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
   const otherCases = cases.filter((item) => item !== project);
 
   return (
-    <main>
+    <PageMain>
       <CaseHero project={project} />
       <RevealSection as="div" className="flex flex-col gap-16 px-6 py-section">
         {(project.question || project.decision) && (
@@ -65,6 +66,6 @@ export default async function CasePage({ params }: PageProps<"/work/[slug]">) {
         {project.content.length > 0 && <CaseText content={project.content} />}
         {otherCases.length > 0 && <OtherWorks cases={otherCases} />}
       </RevealSection>
-    </main>
+    </PageMain>
   );
 }

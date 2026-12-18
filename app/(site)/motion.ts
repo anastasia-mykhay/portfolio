@@ -23,6 +23,33 @@ const REST = { x: 0, y: 0, rotation: 0, scale: 1 };
 /* Зменшений рух: усе лише проявляється на місці, за однаковий час. */
 const REDUCED_FADE = 0.6;
 
+/* Після переходу з іншої сторінки рух чекає, поки crossfade майже проявить нову (с). */
+const CROSSFADE_WAIT = 0.1;
+
+/* Чи показували вже якусь сторінку від завантаження вкладки: перша відкривається без crossfade. */
+let hasShownPage = false;
+
+/**
+ * Запускає рух сторінки, лише коли її справді видно. Під час переходу браузер ненадовго
+ * не малює кадри, а час GSAP іде далі: без цього початок виїзду заголовка губиться.
+ * Повертає функцію, яка скасовує запуск.
+ */
+export function onPageShown(start: () => void) {
+  const wait = hasShownPage ? CROSSFADE_WAIT : 0;
+  let delayed: gsap.core.Tween | undefined;
+  let frame = requestAnimationFrame(() => {
+    frame = requestAnimationFrame(() => {
+      hasShownPage = true;
+      delayed = gsap.delayedCall(wait, start);
+    });
+  });
+
+  return () => {
+    cancelAnimationFrame(frame);
+    delayed?.kill();
+  };
+}
+
 export function isMotionReduced() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }

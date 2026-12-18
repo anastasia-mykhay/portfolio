@@ -1,4 +1,5 @@
 import { FirstScreen } from "../FirstScreen";
+import { PageMain } from "../PageMain";
 import { RevealSection } from "../RevealSection";
 import { pageMetadata } from "../pageMetadata";
 import { CaseCard } from "./CaseCard";
@@ -13,7 +14,7 @@ export default async function Work() {
   const cases = await getPublishedCases();
 
   return (
-    <main>
+    <PageMain>
       {/* Темна смуга під меню: без неї кнопка меню звисала б на світлий фон. */}
       <div aria-hidden="true" className="bg-canvas-dark pb-8" />
       <FirstScreen className="px-6 py-section">
@@ -41,6 +42,6 @@ export default async function Work() {
           ))}
         </RevealSection>
       </FirstScreen>
-    </main>
+    </PageMain>
   );
 }

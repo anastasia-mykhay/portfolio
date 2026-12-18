@@ -1,4 +1,5 @@
 import { pageMetadata } from "../pageMetadata";
+import { PageMain } from "../PageMain";
 import { IntroSection } from "./IntroSection";
 import { InvitationSection } from "./InvitationSection";
 import { PerspectiveSection } from "./PerspectiveSection";
@@ -12,12 +13,12 @@ export const metadata = pageMetadata({
 /** Сторінка «About me». Тексти й порядок такі самі, як у docs/about.md. */
 export default function About() {
   return (
-    <main>
+    <PageMain>
       <IntroSection />
       <ThinkingSection />
       <PerspectiveSection />
       <PhotographySection />
       <InvitationSection />
-    </main>
+    </PageMain>
   );
 }

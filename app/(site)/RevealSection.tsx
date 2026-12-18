@@ -3,7 +3,12 @@
 import { useRef, type ComponentProps } from "react";
 import { dropDecision } from "./dropDecision";
 import { gsap, ScrollTrigger, useGSAP } from "./gsap";
-import { animateIn, isMotionReduced, type MotionKind } from "./motion";
+import {
+  animateIn,
+  isMotionReduced,
+  onPageShown,
+  type MotionKind,
+} from "./motion";
 
 /* Проміжок між сусідніми елементами, що виходять разом (с). */
 const LINE_GAP = 0.2;
@@ -104,9 +109,8 @@ export function RevealSection({ as = "section", ...props }: RevealSectionProps) 
         });
       });
 
-      // Трохи чекаємо: під час переходу Next.js ще не прокрутив нову сторінку на її місце.
-      gsap.delayedCall(
-        0.05,
+      // Чекаємо, поки сторінку видно: до того Next.js ще не прокрутив її на місце.
+      const cancelStart = onPageShown(
         contextSafe(() => {
           ScrollTrigger.batch([...kinds.keys()], {
             start: revealStart,
@@ -120,6 +124,7 @@ export function RevealSection({ as = "section", ...props }: RevealSectionProps) 
       );
 
       return () => {
+        cancelStart();
         delete root.dataset.revealReady;
       };
     },
