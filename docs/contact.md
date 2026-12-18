@@ -47,22 +47,24 @@ Under the intro there is **one** divider: 1 px `line-dark`, full content width, 
 
 **Visitor question:** How else can I reach this designer?
 
-A list. Each channel is a title (`h2`, `text-label`, uppercase, `text-muted-on-dark`), 8 px, and a link (`text-body-l`). Links are underlined, `text-on-dark`, hover `link-hover`, with a visible focus outline (`outline-text-on-dark`, with offset). No icons, no dividers. The only button in the list is "Copy email". A new channel (for example a CV) is added as one more item; nothing is shown for channels that do not exist yet.
+A list. Each channel is a title (`h2`, `text-label`, uppercase, `text-muted-on-dark`), 8 px, and a link (`text-body-l`). Links are underlined, `text-on-dark`, hover `link-hover`, with a visible focus outline (`outline-text-on-dark`, with offset). No dividers. The only button and the only icon in the list is "Copy email". A new channel (for example a CV) is added as one more item; nothing is shown for channels that do not exist yet.
 
-1. **Email.** The address is visible as text; the link is `mailto:`. Under it, the "Copy email" button (see below).
+1. **Email.** The address is visible as text; the link is `mailto:`. At its top right, the "Copy email" icon (see below).
 2. **LinkedIn.** Link text: **View my profile**. Opens in the same tab. The profile address is provided by the designer.
 
 The email must stay on one line at all four widths for an address of 29 characters (3 of them dots). If a longer line does not fit, it wraps instead of causing horizontal scroll.
 
 ### "Copy email" button
 
-Required by the homework. It sits 16 px under the address, on the left, at all widths: the existing `Button`, `secondary`, size `md`, for a dark background.
+Required by the homework. It is an icon without a border: two sheets, 24 px, raised at the top right of the address, like a footnote mark. The area to click is 32 × 40 px. Its name for screen readers is "Copy email". It is drawn only for this place (`app/(site)/contact/EmailChannel.tsx`).
 
 | State | What the visitor sees | What a screen reader hears |
 | --- | --- | --- |
-| Default | **Copy email** | |
-| Copied | The button text is **Copied** for 2 seconds, then **Copy email** again. | "Copied" |
-| Copying failed | The button stays **Copy email**. Under it, 8 px: **Couldn’t copy. Please select the address instead.** (`text-small`, `text-on-dark`). It stays until the next click and wraps within the width of the email item. | The same sentence |
+| Default | The icon, `text-on-dark` | "Copy email, button" |
+| Hover, focus | The icon is `link-hover` on hover; above it, on the right, the small label **Copy email** (`text-small`, `text-muted-on-dark`). Focus: the usual outline, at once | |
+| Pressed | The icon gets slightly smaller | |
+| Copied | A check mark and the label **Copied** for 2 seconds, then the two sheets again | "Copied" |
+| Copying failed | The icon stays. Under the address, 8 px: **Couldn’t copy. Please select the address instead.** (`text-small`, `text-on-dark`). It stays until the next click and wraps within the width of the email item | The same sentence |
 
 Both messages are announced through a live region (`role="status"`) that is always on the page.
 

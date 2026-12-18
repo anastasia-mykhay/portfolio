@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Button } from "@/components/Button";
 
 type EmailChannelProps = {
   /** Частини адреси до знака равлика, поділені крапками. */
@@ -12,6 +11,29 @@ type EmailChannelProps = {
 
 type CopyState = "idle" | "copied" | "failed";
 
+/** Іконка лише для цієї кнопки: два аркуші, а після копіювання галочка. */
+function CopyIcon({ isCopied }: { isCopied: boolean }) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      aria-hidden="true"
+      className="size-6"
+    >
+      {isCopied ? (
+        <path d="M4 10.5l4 4 8-9" />
+      ) : (
+        <>
+          <rect x="7" y="7" width="10" height="10" rx="2" />
+          <path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2" />
+        </>
+      )}
+    </svg>
+  );
+}
+
 const copyMessages: Record<CopyState, string> = {
   idle: "",
   copied: "Copied",
@@ -20,7 +42,7 @@ const copyMessages: Record<CopyState, string> = {
 
 const subscribe = () => () => {};
 
-/** Email на сторінці «Contact»: адреса складається вже в браузері, поруч кнопка копіювання. */
+/** Email на сторінці «Contact»: адреса складається вже в браузері, поруч іконка копіювання. */
 export function EmailChannel({ localParts, domainParts }: EmailChannelProps) {
   // У HTML із сервера (і без JavaScript) значення false, у браузері true.
   const isInBrowser = useSyncExternalStore(
@@ -57,7 +79,7 @@ export function EmailChannel({ localParts, domainParts }: EmailChannelProps) {
     <div className="flex flex-col items-start gap-2">
       <h2 className="text-label text-text-muted-on-dark uppercase">Email</h2>
       {/* Виняток лише тут: text-body-l. min-h-lh тримає висоту рядка до появи адреси. */}
-      <p className="flex min-h-lh max-w-full text-body-l">
+      <div className="relative flex min-h-lh max-w-full text-body-l">
         {address && (
           <a
             // Поштові програми чекають адресу після mailto: без кодування.
@@ -67,14 +89,30 @@ export function EmailChannel({ localParts, domainParts }: EmailChannelProps) {
             {address}
           </a>
         )}
-      </p>
-      {/* Без JavaScript кнопки не видно й вона не в черзі Tab, але місце тримає. */}
-      <div className={`mt-2 ${isInBrowser ? "" : "invisible"}`}>
-        <Button variant="secondary" background="dark" onClick={copyAddress}>
-          {copyState === "copied" ? copyMessages.copied : "Copy email"}
-        </Button>
+        {/* Іконка 24 px праворуч угорі біля адреси, зона натискання 32 × 40 px, тому й на 320 px сторінка не ширша за екран. Стоїть поза рядком, щоб не звужувати адресу. */}
+        {address && (
+          <>
+            <button
+              type="button"
+              aria-label="Copy email"
+              onClick={copyAddress}
+              className="peer absolute top-0 left-full -mt-3 -ml-1 flex h-10 w-8 cursor-pointer items-center justify-end rounded-control text-text-on-dark outline-text-on-dark transition duration-200 hover:text-link-hover focus-visible:outline-2 active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100"
+            >
+              <CopyIcon isCopied={copyState === "copied"} />
+            </button>
+            {/* Підпис над іконкою: на наведення й фокус, а після копіювання «Copied». Скрінрідер читає назву кнопки й role="status". */}
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute right-0 bottom-full mb-2 text-small whitespace-nowrap text-text-muted-on-dark transition-opacity duration-200 peer-hover:opacity-100 peer-focus-visible:opacity-100 motion-reduce:transition-none ${
+                copyState === "copied" ? "opacity-100" : "opacity-0"
+              }`}
+            >
+              {copyState === "copied" ? copyMessages.copied : "Copy email"}
+            </span>
+          </>
+        )}
       </div>
-      {/* Елемент є завжди, щоб скрінрідер зачитав текст. «Copied» уже видно на кнопці, тому тут воно приховане. w-0 min-w-full: довгий текст переноситься й не розширює колонку. */}
+      {/* Елемент є завжди, щоб скрінрідер зачитав текст. «Copied» уже видно над іконкою, тому тут воно приховане. w-0 min-w-full: довгий текст переноситься й не розширює колонку. */}
       <p
         role="status"
         className={
