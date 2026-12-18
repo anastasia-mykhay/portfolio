@@ -5,6 +5,7 @@ import { RoleItem } from "@/components/RoleItem";
 import { getPublishedCases, type CaseImageData } from "./work/cases";
 import { isPreviewImage } from "./work/preview";
 import { screenClass } from "./work/screenClass";
+import { ScreenTilt } from "./work/ScreenTilt";
 import { ViewCaseLink } from "./work/ViewCaseLink";
 import { ProjectDots } from "./ProjectDots";
 import { RevealSection } from "./RevealSection";
@@ -216,7 +217,8 @@ export async function ProjectsSection() {
                 </div>
 
                 {/* На компʼютері сторона скріншота чергується. */}
-                <div
+                <ScreenTilt
+                  isClickable={Boolean(project.caseSlug)}
                   className={`flex items-center justify-center max-lg:order-1 ${
                     index % 2 ? "lg:order-first" : ""
                   }`}
@@ -245,7 +247,7 @@ export async function ProjectsSection() {
                       Screens in progress
                     </p>
                   )}
-                </div>
+                </ScreenTilt>
               </article>
             ))}
           </div>

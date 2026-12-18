@@ -46,8 +46,10 @@ export function FormField({
     defaultValue,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": describedBy,
-    className: `w-full rounded-field bg-transparent px-4 py-3 text-body text-text-on-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-text-on-dark ${
-      error ? "border-2 border-error" : "border border-text-muted-on-dark"
+    className: `w-full rounded-field bg-transparent px-4 py-3 text-body text-text-on-dark outline-text-on-dark transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none ${
+      error
+        ? "border-2 border-error"
+        : "border border-text-muted-on-dark hover:border-accent"
     }`,
   };
 

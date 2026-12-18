@@ -3,6 +3,7 @@ import { Pill } from "@/components/Pill";
 import { RoleItem } from "@/components/RoleItem";
 import type { Case } from "./cases";
 import { screenClass } from "./screenClass";
+import { ScreenTilt } from "./ScreenTilt";
 import { isPreviewImage } from "./preview";
 import { ViewCaseLink } from "./ViewCaseLink";
 
@@ -80,7 +81,8 @@ export function CaseCard({ project, isReversed, isFirst }: CaseCardProps) {
       </div>
 
       {cover && (
-        <div
+        <ScreenTilt
+          isClickable
           className={`flex items-center justify-center max-lg:order-1 ${
             isReversed ? "lg:order-first" : ""
           }`}
@@ -95,7 +97,7 @@ export function CaseCard({ project, isReversed, isFirst }: CaseCardProps) {
             loading={isFirst ? "eager" : "lazy"}
             className={`h-auto max-w-full ${screenClass(cover.opaque)}`}
           />
-        </div>
+        </ScreenTilt>
       )}
     </article>
   );

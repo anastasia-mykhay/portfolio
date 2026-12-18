@@ -22,7 +22,10 @@ type ButtonProps = {
 };
 
 const base =
-  "inline-flex items-center justify-center rounded-control border text-center uppercase no-underline transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none";
+  "inline-flex items-center justify-center rounded-control border text-center uppercase no-underline transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none";
+
+/* Натискання: ледь стискається одразу, а повертається плавно: так видно й швидкий клік. Вимкнена кнопка цього не робить, зі зменшеним рухом теж. */
+const pressed = "active:scale-97 active:duration-0 motion-reduce:active:scale-100";
 
 const sizeClasses = {
   md: "px-4 py-2 text-label",
@@ -31,7 +34,8 @@ const sizeClasses = {
 
 const backgrounds = {
   dark: {
-    focus: "focus-visible:outline-text-on-dark",
+    /* Колір контуру стоїть завжди, тому на фокус контур видно одразу, без переходу. */
+    focus: "outline-text-on-dark",
     primary:
       "border-accent bg-accent text-text hover:border-text-on-dark hover:bg-text-on-dark",
     secondary:
@@ -41,7 +45,7 @@ const backgrounds = {
     hint: "text-text-muted-on-dark",
   },
   light: {
-    focus: "focus-visible:outline-text",
+    focus: "outline-text",
     primary:
       "border-text-muted bg-accent text-text hover:border-canvas-dark hover:bg-canvas-dark hover:text-text-on-dark",
     secondary: "border-text-muted text-text hover:bg-accent",
@@ -90,7 +94,7 @@ export function Button({
     );
   }
 
-  const className = `${shared} ${colors[variant]}`;
+  const className = `${shared} ${pressed} ${colors[variant]}`;
 
   if (href) {
     return (

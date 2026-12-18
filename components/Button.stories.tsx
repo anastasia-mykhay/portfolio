@@ -26,11 +26,12 @@ const description = `
 | \`primary\`, hover | заливка \`text-on-dark\` | заливка \`canvas-dark\`, текст \`text-on-dark\` |
 | \`secondary\` | межа \`text-muted-on-dark\`, текст \`text-on-dark\` | межа \`text-muted\`, текст \`text\` |
 | \`secondary\`, hover | межа й текст \`accent\` | заливка \`accent\` |
-| focus-visible | контур \`text-on-dark\` з відступом | контур \`text\` з відступом |
+| focus-visible | контур \`text-on-dark\` з відступом, одразу | контур \`text\` з відступом, одразу |
+| натискання | ледь стискається (97%) | ледь стискається (97%) |
 | disabled, \`primary\` | заливка \`line-dark\`, текст \`text-muted-on-dark\` | заливка \`line\`, текст \`text-muted\` |
 | disabled, \`secondary\` | межа \`line-dark\`, текст \`text-muted-on-dark\` | межа \`line\`, текст \`text-muted\` |
 
-Hover перевіряється мишею, focus-visible клавішею Tab. Зі зменшеним рухом кольори змінюються без переходу.
+Hover перевіряється мишею, focus-visible клавішею Tab, натискання: затисніть кнопку. Зміни плавні, 200 мс, а натискання видно одразу, щоб його було помітно й під час швидкого кліку. Зі зменшеним рухом кольори змінюються без переходу, а кнопка не стискається. Вимкнена кнопка на натискання не реагує.
 
 ### Доступність
 
