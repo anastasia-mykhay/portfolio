@@ -22,7 +22,7 @@ type ButtonProps = {
 };
 
 const base =
-  "inline-flex items-center justify-center rounded-control border text-center uppercase no-underline transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none";
+  "inline-flex items-center justify-center rounded-control border text-center uppercase no-underline transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-4";
 
 /* Натискання: ледь стискається й темнішає одразу, а повертається плавно: так видно й швидкий клік. Вимкнена кнопка цього не робить, зі зменшеним рухом теж. */
 const pressed = "active:scale-97 active:duration-0 motion-reduce:active:scale-100";

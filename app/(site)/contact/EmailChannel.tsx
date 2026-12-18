@@ -96,14 +96,14 @@ export function EmailChannel({ localParts, domainParts }: EmailChannelProps) {
               type="button"
               aria-label="Copy email"
               onClick={copyAddress}
-              className="peer absolute top-0 left-full -mt-3 -ml-1 flex h-10 w-8 cursor-pointer items-center justify-end rounded-control text-text-on-dark outline-text-on-dark transition duration-200 hover:text-link-hover focus-visible:outline-2 active:scale-90 motion-reduce:transition-none motion-reduce:active:scale-100"
+              className="peer absolute top-0 left-full -mt-3 -ml-1 flex h-10 w-8 cursor-pointer items-center justify-end rounded-control text-text-on-dark outline-text-on-dark transition duration-200 hover:text-link-hover focus-visible:outline-2 active:scale-90 motion-reduce:active:scale-100"
             >
               <CopyIcon isCopied={copyState === "copied"} />
             </button>
             {/* Підпис над іконкою: на наведення й фокус, а після копіювання «Copied». Скрінрідер читає назву кнопки й role="status". */}
             <span
               aria-hidden="true"
-              className={`pointer-events-none absolute right-0 bottom-full mb-2 text-small whitespace-nowrap text-text-muted-on-dark transition-opacity duration-200 peer-hover:opacity-100 peer-focus-visible:opacity-100 motion-reduce:transition-none ${
+              className={`pointer-events-none absolute right-0 bottom-full mb-2 text-small whitespace-nowrap text-text-muted-on-dark transition-opacity duration-200 peer-hover:opacity-100 peer-focus-visible:opacity-100 ${
                 copyState === "copied" ? "opacity-100" : "opacity-0"
               }`}
             >

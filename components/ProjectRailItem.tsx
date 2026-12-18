@@ -59,7 +59,7 @@ export function ProjectRailItem({
       <Marker
         variant="filled"
         className={[
-          "transition-colors duration-400 motion-reduce:transition-none",
+          "transition-colors duration-400",
           dotClasses[project][isCurrent ? "current" : "idle"],
         ].join(" ")}
       />

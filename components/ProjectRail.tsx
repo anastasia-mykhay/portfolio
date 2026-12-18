@@ -95,7 +95,7 @@ export function ProjectRail({ items, className }: ProjectRailProps) {
             <span className="flex h-12 items-center">
               <span
                 className={[
-                  "size-ring shrink-0 rounded-control border border-text transition-opacity duration-300 motion-reduce:transition-none",
+                  "size-ring shrink-0 rounded-control border border-text transition-opacity duration-300",
                   currentIndex === -1 ? "opacity-0" : "opacity-100",
                 ].join(" ")}
               />

@@ -50,7 +50,7 @@ export function FormField({
     defaultValue,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": describedBy,
-    className: `w-full rounded-field bg-transparent px-4 py-3 text-body text-text-on-dark transition-colors duration-200 focus-visible:outline-2 motion-reduce:transition-none ${
+    className: `w-full rounded-field bg-transparent px-4 py-3 text-body text-text-on-dark transition-colors duration-200 focus-visible:outline-2 ${
       error
         ? "border-2 border-error outline-error focus-visible:outline-offset-0"
         : "border border-text-muted-on-dark outline-accent hover:border-accent focus-visible:-outline-offset-1"
