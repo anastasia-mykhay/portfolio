@@ -1,3 +1,4 @@
+import { FirstScreen } from "../FirstScreen";
 import { pageMetadata } from "../pageMetadata";
 import { CaseCard } from "./CaseCard";
 import { getPublishedCases } from "./cases";
@@ -5,6 +6,12 @@ import { getPublishedCases } from "./cases";
 export const metadata = pageMetadata({
   title: "Projects by Anastasiya Mykhaylovska",
 });
+
+/* Перші дві картки виходять разом із першим екраном, одна за одною. */
+const FIRST_CARDS = [
+  { "data-enter": "picture", "data-enter-at": "0.25" },
+  { "data-enter": "picture", "data-enter-at": "0.37" },
+];
 
 /** Список кейсів із Keystatic. Бічні поля, ширина й заголовок такі самі, як у блоці Projects головної. */
 export default async function Work() {
@@ -14,21 +21,25 @@ export default async function Work() {
     <main>
       {/* Темна смуга під меню: без неї кнопка меню звисала б на світлий фон. */}
       <div aria-hidden="true" className="bg-canvas-dark pb-8" />
-      <div className="px-6 py-section">
+      <FirstScreen className="px-6 py-section">
         <div className="mx-auto flex w-full max-w-page flex-col gap-8">
           <div className="border-b border-line pb-6">
-            <h1 className="text-display-l">Projects</h1>
+            <h1 data-enter="line-short" className="text-display-l">Projects</h1>
           </div>
           {cases.map((project, index) => (
-            <CaseCard
+            <div
               key={project.slug}
-              project={project}
-              isReversed={index % 2 === 1}
-              isFirst={index === 0}
-            />
+              {...FIRST_CARDS[index]}
+            >
+              <CaseCard
+                project={project}
+                isReversed={index % 2 === 1}
+                isFirst={index === 0}
+              />
+            </div>
           ))}
         </div>
-      </div>
+      </FirstScreen>
     </main>
   );
 }

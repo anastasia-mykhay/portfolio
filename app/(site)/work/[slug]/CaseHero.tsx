@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { BackToProjects } from "@/components/BackToProjects";
+import { FirstScreen } from "../../FirstScreen";
 import type { Case } from "../cases";
 import { screenClass } from "../screenClass";
 import { isPreviewImage } from "../preview";
@@ -13,12 +14,12 @@ export function CaseHero({ project }: { project: Case }) {
   const { cover } = project;
 
   return (
-    <section
+    <FirstScreen
       aria-labelledby="case-title"
       className="relative bg-canvas-dark text-text-on-dark lg:grid lg:min-h-svh lg:grid-cols-2"
     >
       {/* 24 px від верхнього й лівого краю вікна, а не від max-w-page. */}
-      <div className="absolute top-6 left-6">
+      <div data-enter="fade" className="absolute top-6 left-6">
         <BackToProjects />
       </div>
 
@@ -31,9 +32,15 @@ export function CaseHero({ project }: { project: Case }) {
         <div className="mx-auto w-full max-w-page pt-10 lg:grid lg:grid-cols-2 lg:pb-10">
           {/* Винятки лише тут: text-display-l для h1 і text-step для підзаголовка. */}
           <h1 id="case-title" className="text-display-l lg:pr-10">
-            {project.name}
+            <span data-enter="line-short" data-enter-at="0.1" className="block">
+              {project.name}
+            </span>
             {project.subtitle && (
-              <span className="mt-3 ml-12 block text-step lg:ml-8 xl:ml-12">
+              <span
+                data-enter="text"
+                data-enter-at="0.4"
+                className="mt-3 ml-12 block text-step lg:ml-8 xl:ml-12"
+              >
                 {project.subtitle}
               </span>
             )}
@@ -49,6 +56,8 @@ export function CaseHero({ project }: { project: Case }) {
       >
         {cover && (
           <Image
+            data-enter="picture"
+            data-enter-at="0.5"
             src={cover.src}
             unoptimized={isPreviewImage(cover.src)}
             alt={cover.alt}
@@ -60,6 +69,6 @@ export function CaseHero({ project }: { project: Case }) {
           />
         )}
       </div>
-    </section>
+    </FirstScreen>
   );
 }

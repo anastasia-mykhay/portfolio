@@ -1,10 +1,11 @@
 import Image from "next/image";
 import portrait from "@/assets/portrait.jpg";
+import { FirstScreen } from "../FirstScreen";
 
 /** Перший блок сторінки «About me»: заголовок, вступ і портрет на темному фоні. */
 export function IntroSection() {
   return (
-    <section
+    <FirstScreen
       id="about-intro"
       aria-labelledby="about-intro-title"
       className="bg-canvas-dark px-6 py-section text-text-on-dark"
@@ -18,18 +19,32 @@ export function IntroSection() {
             id="about-intro-title"
             className="text-display-m md:grid md:grid-cols-8 md:gap-x-6"
           >
-            <span className="block md:col-span-full">I like to </span>
-            <span className="block md:col-span-7 md:col-start-2">
+            <span data-enter="line-short" className="block md:col-span-full">
+              I like to{" "}
+            </span>
+            <span
+              data-enter="line-short"
+              data-enter-at="0.2"
+              className="block md:col-span-7 md:col-start-2"
+            >
               understand{" "}
             </span>
-            <span className="block md:col-span-6 md:col-start-3">
+            <span
+              data-enter="line-short"
+              data-enter-at="0.4"
+              className="block md:col-span-6 md:col-start-3"
+            >
               before I design
             </span>
           </h1>
 
           {/* Два задані рядки лише від xl: вужче вони не вміщаються від своєї колонки, тому текст переноситься сам. */}
           <div className="md:grid md:grid-cols-8 md:gap-x-6">
-            <p className="text-body md:col-span-5 md:col-start-4">
+            <p
+              data-enter="text"
+              data-enter-at="0.75"
+              className="text-body md:col-span-5 md:col-start-4"
+            >
               <span className="xl:block">
                 I’m a designer who starts with questions and turns what{" "}
               </span>
@@ -40,8 +55,13 @@ export function IntroSection() {
           </div>
         </div>
 
+        {/* Портрет виходить із 0.55 с: до того рядки заголовка вже проїхали його місце. */}
         {/* Виняток лише тут: портрет із rounded-image і без тіні. */}
-        <div className="grid grid-cols-12 gap-x-6 md:col-span-4 md:col-start-1 md:row-start-1 md:block lg:col-span-3">
+        <div
+          data-enter="picture"
+          data-enter-at="0.55"
+          className="grid grid-cols-12 gap-x-6 md:col-span-4 md:col-start-1 md:row-start-1 md:block lg:col-span-3"
+        >
           <Image
             src={portrait}
             alt="Portrait of Anastasiya Mykhaylovska"
@@ -51,6 +71,6 @@ export function IntroSection() {
           />
         </div>
       </div>
-    </section>
+    </FirstScreen>
   );
 }
