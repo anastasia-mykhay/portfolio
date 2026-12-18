@@ -25,6 +25,7 @@ function renderNode(node: CaseNode, key: number): ReactNode {
       return (
         <Image
           key={key}
+          data-reveal="picture"
           src={src}
           unoptimized={isPreviewImage(src)}
           alt={alt}
@@ -37,19 +38,23 @@ function renderNode(node: CaseNode, key: number): ReactNode {
     }
     case "h2":
       return (
-        <h2 key={key} className="mt-8 text-step first:mt-0">
+        <h2 key={key} data-reveal="row" className="mt-8 text-step first:mt-0">
           {children}
         </h2>
       );
     case "h3":
       return (
-        <h3 key={key} className="mt-4 text-body-l first:mt-0">
+        <h3
+          key={key}
+          data-reveal="row"
+          className="mt-4 text-body-l first:mt-0"
+        >
           {children}
         </h3>
       );
     case "p":
       return (
-        <p key={key} className={textWidth}>
+        <p key={key} data-reveal="row" className={textWidth}>
           {children}
         </p>
       );
@@ -81,8 +86,14 @@ function renderNode(node: CaseNode, key: number): ReactNode {
           {children}
         </a>
       );
+    case "li":
+      return (
+        <li key={key} data-reveal="row">
+          {children}
+        </li>
+      );
     default:
-      /* Решта (li, strong, em, br та інші) лишається звичайними тегами. */
+      /* Решта (strong, em, br та інші) лишається звичайними тегами. */
       return createElement(node.name, { key }, children);
   }
 }

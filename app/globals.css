@@ -173,14 +173,21 @@
 }
 
 /*
-  Перший екран (FirstScreen.tsx): елементи сховані, поки не почалась анімація,
-  інакше вони блимнуть. Якщо за 4 с код анімації не запустився (збій мережі),
-  браузер показує їх сам. Без JavaScript усе видно одразу.
+  Перший екран (FirstScreen.tsx) і поява при скролі (RevealSection.tsx): елементи
+  сховані, поки не почалась анімація, інакше вони блимнуть. Якщо за 4 с код
+  анімації не запустився (збій мережі), браузер показує їх сам. Коли RevealSection
+  готова, запасний показ вимкнено: інакше все зʼявилося б до скролу.
+  Без JavaScript і в друці все видно одразу.
 */
-@media (scripting: enabled) {
-  [data-enter] {
+@media screen and (scripting: enabled) {
+  [data-enter],
+  [data-reveal] {
     opacity: 0;
     animation: enter-fallback 1ms 4s forwards;
+  }
+
+  [data-reveal-ready] [data-reveal] {
+    animation: none;
   }
 }
 

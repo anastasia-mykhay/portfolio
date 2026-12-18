@@ -1,3 +1,5 @@
+import { RevealSection } from "./RevealSection";
+
 /*
   Порядок і тексти такі самі, як у docs/homepage.md. Рядки розбиті за змістом.
   color: повний клас кольору заголовка, щоб Tailwind його побачив. Колір проєкту
@@ -46,18 +48,25 @@ const steps = [
 export function HowIWorkSection() {
   return (
     // Блок заввишки щонайменше з екран, як hero, а вміст стоїть посередині по висоті.
-    <section
+    <RevealSection
       aria-labelledby="how-i-work-title"
       className="flex min-h-svh flex-col justify-center bg-canvas-dark px-6 py-section text-text-on-dark"
     >
       {/* Назва блоку й велика фраза оформлені так само, як у «About me». */}
       <div className="mx-auto flex w-full max-w-page flex-col gap-16 py-8">
         <div className="flex flex-col gap-6">
-          <h2 id="how-i-work-title" className="text-label uppercase">
+          <h2
+            id="how-i-work-title"
+            data-reveal="row"
+            className="text-label uppercase"
+          >
             How I work
           </h2>
           {/* До md фраза переноситься сама. Від md другий рядок зсунутий на три колонки з 12, а третій притиснутий до правого краю: рядки довші, ніж в «About me», тому сходинки ширші. */}
-          <p className="text-display-m text-balance md:grid md:grid-cols-12 md:gap-x-6">
+          <p
+            data-reveal="lines"
+            className="text-display-m text-balance md:grid md:grid-cols-12 md:gap-x-6"
+          >
             <span className="md:col-span-full">Every project is different, </span>
             <span className="md:col-span-9 md:col-start-4">
               but these four steps{" "}
@@ -71,6 +80,7 @@ export function HowIWorkSection() {
           {steps.map((step) => (
             <li
               key={step.title}
+              data-reveal="row"
               className="flex flex-col gap-4 md:odd:col-start-1 md:even:col-start-2"
             >
               {/* Виняток лише тут: text-body-l для назви кроку. */}
@@ -86,6 +96,6 @@ export function HowIWorkSection() {
           ))}
         </ol>
       </div>
-    </section>
+    </RevealSection>
   );
 }

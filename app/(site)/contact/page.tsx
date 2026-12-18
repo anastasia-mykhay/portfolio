@@ -1,4 +1,6 @@
 import { pageMetadata } from "../pageMetadata";
+import { DrawnLine } from "../DrawnLine";
+import { RevealSection } from "../RevealSection";
 import { ChannelsSection } from "./ChannelsSection";
 import { FormSection } from "./FormSection";
 import { IntroSection } from "./IntroSection";
@@ -15,10 +17,14 @@ export default function Contact() {
       <div className="mx-auto w-full max-w-page py-8">
         <IntroSection />
         {/* Єдина лінія на сторінці, по 48 px над і під нею. Від lg канали в колонках 1–6, форма в 7–12. */}
-        <div className="mt-12 flex flex-col gap-12 border-t border-line-dark pt-12 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6">
+        <RevealSection
+          as="div"
+          className="relative mt-12 flex flex-col gap-12 border-t border-transparent pt-12 lg:grid lg:grid-cols-12 lg:items-start lg:gap-x-6"
+        >
+          <DrawnLine side="top" isOnDark />
           <ChannelsSection />
           <FormSection />
-        </div>
+        </RevealSection>
       </div>
     </main>
   );

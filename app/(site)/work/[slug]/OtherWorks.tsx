@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { DrawnLine } from "../../DrawnLine";
 import type { Case } from "../cases";
 import { screenClass } from "../screenClass";
 import { isPreviewImage } from "../preview";
@@ -14,9 +15,11 @@ export function OtherWorks({ cases }: { cases: Case[] }) {
       {/* Виняток лише тут: text-step. */}
       <h2
         id="other-works-title"
-        className="border-b border-line pb-6 text-step"
+        data-reveal="row"
+        className="relative border-b border-transparent pb-6 text-step"
       >
         Other projects
+        <DrawnLine side="bottom" />
       </h2>
       <ul className="grid gap-8 md:grid-cols-2">
         {cases.map((project) => (

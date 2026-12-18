@@ -15,12 +15,20 @@ export function QuestionAndDecision({ project }: { project: Case }) {
           ({ title, text, marker }) =>
             text && (
               <div key={title} className="flex flex-col gap-2">
-                <h2 className="flex items-center gap-4 text-label-strong uppercase">
+                <h2
+                  data-reveal="row"
+                  className="flex items-center gap-4 text-label-strong uppercase"
+                >
                   <Marker variant={marker} />
                   {title}
                 </h2>
                 {/* Виняток лише тут: text-body-l. Ширина така сама, як в абзаців CaseText. */}
-                <p className="text-body-l md:max-w-5/6 xl:max-w-3/4">{text}</p>
+                <p
+                  data-reveal="row"
+                  className="text-body-l md:max-w-5/6 xl:max-w-3/4"
+                >
+                  {text}
+                </p>
               </div>
             ),
         )}

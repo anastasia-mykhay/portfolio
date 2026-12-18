@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { ContactForm } from "./ContactForm";
+import { RevealSection } from "./RevealSection";
 
 /** Блок контактної форми на темному фоні. Ціль кнопки «Discuss your project». */
 export function ContactSection() {
   return (
-    <section
+    <RevealSection
       id="contact"
       aria-labelledby="contact-title"
       className="bg-canvas-dark px-6 py-section text-text-on-dark"
@@ -12,7 +13,11 @@ export function ContactSection() {
       {/* Від lg дві колонки: заголовок ліворуч, форма праворуч; lg:mt-6 і xl:mt-3 ставлять перший рядок заголовка на рівень першого поля. До lg одна колонка. */}
       <div className="mx-auto flex w-full max-w-page flex-col gap-10 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
         {/* Три задані рядки. Виняток лише тут: слово «talk» курсивом кольору accent. */}
-        <h2 id="contact-title" className="text-display-m lg:mt-6 xl:mt-3">
+        <h2
+          id="contact-title"
+          data-reveal="lines"
+          className="text-display-m lg:mt-6 xl:mt-3"
+        >
           <span className="block">
             Let’s <em className="text-accent italic">talk</em>{" "}
           </span>
@@ -20,7 +25,7 @@ export function ContactSection() {
           <span className="block">project</span>
         </h2>
         {/* Рядок під формою є лише на головній, тому стоїть тут, а не в ContactForm. */}
-        <div className="flex flex-col gap-2">
+        <div data-reveal="row" className="flex flex-col gap-2">
           <ContactForm />
           <p className="text-small text-text-muted-on-dark">
             Prefer email or LinkedIn? Visit my{" "}
@@ -34,6 +39,6 @@ export function ContactSection() {
           </p>
         </div>
       </div>
-    </section>
+    </RevealSection>
   );
 }

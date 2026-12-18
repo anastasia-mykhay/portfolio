@@ -21,11 +21,14 @@ export function ChannelsSection() {
       {/* До md один під одним, від md поруч у рядок, від lg знову стовпчиком. */}
       <ul className="flex flex-col gap-8 md:flex-row md:flex-wrap md:gap-x-16 lg:flex-col">
         {email && (
-          <li className="max-w-full lg:self-start">
+          <li data-reveal="row" className="max-w-full lg:self-start">
             <EmailChannel {...email} />
           </li>
         )}
-        <li className="flex max-w-full flex-col items-start gap-2 lg:self-start">
+        <li
+          data-reveal="row"
+          className="flex max-w-full flex-col items-start gap-2 lg:self-start"
+        >
           <h2 className="text-label text-text-muted-on-dark uppercase">
             LinkedIn
           </h2>
