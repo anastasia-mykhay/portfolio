@@ -109,18 +109,21 @@ Checked with the Windows 10 switch (Settings → Ease of Access → Display → 
 
 PageSpeed Insights, live home page, Mobile tab, the lower block "Diagnose performance issues" (lab test on an emulated Moto G Power).
 
-| | Before (2026-12-16, no new motion) | After |
+| | Before (2026-12-16, no new motion) | After (2026-12-19) |
 | --- | --- | --- |
-| Performance | 92 | |
-| LCP (Largest Contentful Paint) | 0.8 s | |
-| CLS (Cumulative Layout Shift) | 0 | |
-| Accessibility | 96 | |
+| Performance | 92 | 91 |
+| LCP (Largest Contentful Paint) | 0.8 s | 0.8 s |
+| CLS (Cumulative Layout Shift) | 0 | 0 |
+| Accessibility | 96 | 100 |
+| Speed Index | 8.0 s | 9.8 s |
 
-Notes on the "before" test:
+What the numbers mean:
 
-- The LCP element is the hero word "AI-assisted". Once the hero entrance starts hidden, LCP is expected to grow: that is the price of the entrance, not a bug.
-- Performance is held back mostly by Speed Index (8.0 s), which is not part of homework 7.
-- Accessibility: the only contrast problem is the word "Design" in the About me block on the home page, an agreed exception (see CLAUDE.md). If Accessibility rises after the animations, it is because PageSpeed sees elements that are still hidden, not because anything was fixed.
+- **Performance** is the same: one point is within the normal difference between two runs.
+- **LCP** is the same number, but it measures another element. Before, it was the hero word "AI-assisted". Now the title starts hidden, so PageSpeed takes the name in the menu ("Mykhaylovska"), which is visible from the start. The title itself appears later than before: that is the price of the entrance.
+- **CLS** stayed 0, because only shift, scale, rotation and opacity are animated.
+- **Accessibility** rose, but nothing was fixed. The only contrast problem is the word "Design" in the About me block on the home page, an agreed exception (see CLAUDE.md). That block now waits hidden until someone scrolls to it, so PageSpeed does not see it.
+- **Speed Index** was slow before the animations and is a little slower now: PageSpeed sees the first screen filling up step by step. It is not part of homework 7.
 
 ## Not on the site
 
