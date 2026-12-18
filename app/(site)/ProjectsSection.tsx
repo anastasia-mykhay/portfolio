@@ -6,6 +6,8 @@ import { getPublishedCases, type CaseImageData } from "./work/cases";
 import { isPreviewImage } from "./work/preview";
 import { screenClass } from "./work/screenClass";
 import { ViewCaseLink } from "./work/ViewCaseLink";
+import { ProjectDots } from "./ProjectDots";
+import { RevealSection } from "./RevealSection";
 import miriHome from "@/assets/miri-home.png";
 import rentflowDashboard from "@/assets/rentflow-dashboard.png";
 import semaHomepage from "@/assets/sema-homepage.png";
@@ -132,14 +134,19 @@ export async function ProjectsSection() {
   }));
 
   return (
-    <section
+    <RevealSection
       id="projects"
       aria-labelledby="projects-title"
       className="px-6 py-section"
     >
       <div className="mx-auto flex w-full max-w-page flex-col gap-8">
         <div className="border-b border-line pb-6">
-          <h2 id="projects-title" className="text-display-l">
+          {/* Слово й лінія не рухаються: тут грають лише крапки. */}
+          <h2
+            id="projects-title"
+            className="flex items-center gap-3 text-display-l md:gap-4 lg:gap-6"
+          >
+            <ProjectDots />
             Projects
           </h2>
         </div>
@@ -175,16 +182,21 @@ export async function ProjectsSection() {
                   </h3>
                   {/* lg:mt-8 разом із gap-8 колонки дає 64 px після підзаголовка. */}
                   <div className="flex flex-col gap-3 border-t border-text/35 pt-4 lg:mt-8">
-                    <RoleItem
-                      marker="hollow"
-                      title="Question"
-                      text={project.question}
-                    />
-                    <RoleItem
-                      marker="filled"
-                      title="Decision"
-                      text={project.decision}
-                    />
+                    {/* Картка стоїть на місці, рухається лише крапка Question → Decision. Дві сусідні обгортки потрібні їй (dropDecision.ts). */}
+                    <div>
+                      <RoleItem
+                        marker="hollow"
+                        title="Question"
+                        text={project.question}
+                      />
+                    </div>
+                    <div data-reveal="drop">
+                      <RoleItem
+                        marker="filled"
+                        title="Decision"
+                        text={project.decision}
+                      />
+                    </div>
                   </div>
                   <div className="flex flex-col gap-6 max-lg:order-2">
                     <ul className="flex flex-wrap gap-2">
@@ -239,6 +251,6 @@ export async function ProjectsSection() {
           </div>
         </div>
       </div>
-    </section>
+    </RevealSection>
   );
 }

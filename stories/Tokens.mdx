@@ -317,6 +317,22 @@ export const ContrastTable = ({ pairs, mode = "text" }) => {
 
 Токенів `--aspect-*` у системі немає: скріншоти показуємо в природних пропорціях без обрізання.
 
+## Крапки біля заголовка Projects
+
+Токен `spacing-title-dot` (0.22em): розмір чотирьох крапок біля слова «Projects» на головній. Рахується від розміру заголовка, тому крапки ростуть разом із ним. Для інших місць не використовується.
+
+<Unstyled>
+<div className="flex items-center gap-6 bg-canvas p-4 text-display-l text-text">
+  <div className="grid shrink-0 grid-cols-2 gap-1">
+    <span className="size-title-dot rounded-control bg-project-miri" />
+    <span className="size-title-dot rounded-control bg-project-studio" />
+    <span className="size-title-dot rounded-control bg-project-rentflow" />
+    <span className="size-title-dot rounded-control bg-project-sema" />
+  </div>
+  <span className="text-small">size-title-dot</span>
+</div>
+</Unstyled>
+
 ## Рух кільця
 
 Токени `spacing-ring-travel` (шлях кільця) і `ease-ring` (крива руху) призначені для руху кільця. Єдиний виняток: крива `ease-ring` у крапок `BackToProjects`. Шлях кільця дорівнює трьом крокам «крапка + проміжок `gap-3`» і рахується від `spacing-dot`. Наведіть мишу на темний блок: кільце пройде свій шлях.
