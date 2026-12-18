@@ -24,7 +24,7 @@ type ButtonProps = {
 const base =
   "inline-flex items-center justify-center rounded-control border text-center uppercase no-underline transition duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 motion-reduce:transition-none";
 
-/* Натискання: ледь стискається одразу, а повертається плавно: так видно й швидкий клік. Вимкнена кнопка цього не робить, зі зменшеним рухом теж. */
+/* Натискання: ледь стискається й темнішає одразу, а повертається плавно: так видно й швидкий клік. Вимкнена кнопка цього не робить, зі зменшеним рухом теж. */
 const pressed = "active:scale-97 active:duration-0 motion-reduce:active:scale-100";
 
 const sizeClasses = {
@@ -37,7 +37,7 @@ const backgrounds = {
     /* Колір контуру стоїть завжди, тому на фокус контур видно одразу, без переходу. */
     focus: "outline-text-on-dark",
     primary:
-      "border-accent bg-accent text-text hover:border-text-on-dark hover:bg-text-on-dark",
+      "border-accent bg-accent text-text hover:border-accent-hover hover:bg-accent-hover hover:text-text-on-dark active:border-accent-pressed active:bg-accent-pressed active:text-text-on-dark",
     secondary:
       "border-text-muted-on-dark text-text-on-dark hover:border-accent hover:text-accent",
     disabledPrimary: "border-line-dark bg-line-dark text-text-muted-on-dark",

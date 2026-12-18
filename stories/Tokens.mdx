@@ -10,6 +10,8 @@ export const textPairs = [
   ["text-muted-on-dark", "canvas-dark"],
   ["link-hover", "canvas-dark"],
   ["text", "accent"],
+  ["text-on-dark", "accent-hover"],
+  ["text-on-dark", "accent-pressed"],
   ["accent", "canvas-dark"],
   ["error", "canvas-dark"],
   ["text", "project-miri"],
@@ -176,6 +178,14 @@ export const ContrastTable = ({ pairs, mode = "text" }) => {
     title="Інтерактив"
     subtitle="link-hover, accent"
     colors={{ "link-hover": "var(--color-link-hover)", accent: "var(--color-accent)" }}
+  />
+  <ColorItem
+    title="Основна кнопка на темному фоні"
+    subtitle="accent-hover: наведення, accent-pressed: натискання; текст text-on-dark"
+    colors={{
+      "accent-hover": "var(--color-accent-hover)",
+      "accent-pressed": "var(--color-accent-pressed)",
+    }}
   />
   <ColorItem
     title="Помилки"

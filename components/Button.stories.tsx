@@ -23,11 +23,11 @@ const description = `
 | Стан | На темному фоні | На світлому фоні |
 | --- | --- | --- |
 | \`primary\` | заливка \`accent\`, текст \`text\` | заливка \`accent\`, текст \`text\`, межа \`text-muted\` |
-| \`primary\`, hover | заливка \`text-on-dark\` | заливка \`canvas-dark\`, текст \`text-on-dark\` |
+| \`primary\`, hover | заливка \`accent-hover\`, текст \`text-on-dark\` | заливка \`canvas-dark\`, текст \`text-on-dark\` |
 | \`secondary\` | межа \`text-muted-on-dark\`, текст \`text-on-dark\` | межа \`text-muted\`, текст \`text\` |
 | \`secondary\`, hover | межа й текст \`accent\` | заливка \`accent\` |
 | focus-visible | контур \`text-on-dark\` з відступом, одразу | контур \`text\` з відступом, одразу |
-| натискання | ледь стискається (97%) | ледь стискається (97%) |
+| натискання | ледь стискається (97%); \`primary\` ще й темнішає: заливка \`accent-pressed\` | ледь стискається (97%) |
 | disabled, \`primary\` | заливка \`line-dark\`, текст \`text-muted-on-dark\` | заливка \`line\`, текст \`text-muted\` |
 | disabled, \`secondary\` | межа \`line-dark\`, текст \`text-muted-on-dark\` | межа \`line\`, текст \`text-muted\` |
 
@@ -41,7 +41,7 @@ Hover перевіряється мишею, focus-visible клавішею Tab,
 
 ### Токени
 
-- Кольори: \`accent\`, \`text\`, \`text-on-dark\`, \`text-muted\`, \`text-muted-on-dark\`, \`canvas-dark\`, \`line\`, \`line-dark\`.
+- Кольори: \`accent\`, \`accent-hover\`, \`accent-pressed\`, \`text\`, \`text-on-dark\`, \`text-muted\`, \`text-muted-on-dark\`, \`canvas-dark\`, \`line\`, \`line-dark\`.
 - Текст: \`text-label\` (\`md\`), \`text-body\` (\`lg\`), \`text-small\` (пояснення). Великі літери додає компонент.
 - Радіус: \`rounded-control\`.
 
