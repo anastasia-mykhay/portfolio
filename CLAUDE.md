@@ -16,6 +16,7 @@
 - `assets/`: картинки. Їх імпортують (`import miriHome from "@/assets/miri-home.png"`) і показують через `next/image`. Виняток: `app/favicon.ico`, `public/og-default.jpg` і картинки кейсів (див. «Правила»).
 - `keystatic.config.ts` (корінь проєкту): конфіг CMS. Кейси: `content/work/<slug>/index.mdoc`. Див. «CMS Keystatic».
 - Анімації: GSAP (`gsap`, `@gsap/react`). Плагіни зареєстровано в одному файлі `app/(site)/gsap.ts`; бери `gsap`, `useGSAP` і `ScrollTrigger` лише звідти. Інших бібліотек руху (`motion`, `framer-motion`) не додавай. В адмінці GSAP не використовуй.
+- Правила руху цього сайту: скіл `site-motion` (`.claude/skills/site-motion/SKILL.md`). Прочитай його, коли додаєш чи змінюєш сторінку, секцію, картку, кнопку або поле. Що вже рухається й чому: `docs/motion.md`.
 - Перехід між сторінками (crossfade, 200 мс): сторінка сайту бере `PageMain` (`app/(site)/PageMain.tsx`) замість `<main>`, решта налаштувань у `app/globals.css` («Перехід між сторінками»).
 - Команди: `npm run dev` (сайт, порт 3000), `npm run lint`, `npm run build` (спершу Storybook у `public/storybook`, потім сайт: збірка Next.js з перевіркою типів), `npm run storybook`, `npm run build-storybook`. Тестів немає.
 
@@ -210,4 +211,5 @@
 - Опис сторінки Contact (`/contact`), там само вигляд заголовка контактної секції головної й погоджені винятки: `docs/contact.md`
 - Опис списку кейсів (`/work`) і сторінки кейсу (`/work/[slug]`), там само погоджені винятки: `docs/work.md`
 - Спільне для всіх сторінок (меню й футер): `docs/layout.md`
+- Рух на сайті (що рухається й чому): `docs/motion.md`
 - Storybook: публікується разом із сайтом за шляхом `/storybook/`: https://portfolio-green-ten-17.vercel.app/storybook/. Локально: `npm run storybook`, http://localhost:6006
