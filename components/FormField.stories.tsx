@@ -24,9 +24,9 @@ const description = `
 | --- | --- |
 | default | межа \`text-muted-on-dark\`, без заливки |
 | hover | межа \`accent\`, плавно за 200 мс |
-| focus-visible | контур \`text-on-dark\` з відступом, одразу |
+| focus-visible (клацання або Tab) | одна лінія \`accent\` 2 px просто на межі, без відступу, одразу |
 | filled | текст \`text-on-dark\` |
-| error | товща межа \`error\`, під полем замість підказки іконка й текст \`error\`; на hover не змінюється |
+| error | товща межа \`error\`, під полем замість підказки іконка й текст \`error\`; на hover не змінюється, активне поле має лінію \`error\` 4 px |
 
 Перемикач \`showError\` в Controls вмикає помилку з текстом \`errorText\`. Hover перевіряється мишею, фокус клавішею Tab або клацанням у полі.
 
@@ -40,7 +40,7 @@ const description = `
 
 ### Токени
 
-- Кольори: \`text-on-dark\`, \`text-muted-on-dark\`, \`accent\` (hover), \`error\`.
+- Кольори: \`text-on-dark\`, \`text-muted-on-dark\`, \`accent\` (hover і активне поле), \`error\`.
 - Текст: \`text-body\` (значення), \`text-small\` (мітка, підказка, помилка).
 - Радіус: \`rounded-field\`.
 

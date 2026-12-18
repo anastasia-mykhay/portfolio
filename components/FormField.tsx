@@ -39,6 +39,10 @@ export function FormField({
   const hintId = `${fieldId}-hint`;
   const describedBy = error ? errorId : hint ? hintId : undefined;
 
+  /*
+    Активне поле: одна товща лінія без проміжку. Контур 2 px лягає просто на межу,
+    тому текст усередині не зсувається. У полі з помилкою він червоний.
+  */
   const control = {
     id: fieldId,
     name,
@@ -46,10 +50,10 @@ export function FormField({
     defaultValue,
     "aria-invalid": error ? true : undefined,
     "aria-describedby": describedBy,
-    className: `w-full rounded-field bg-transparent px-4 py-3 text-body text-text-on-dark outline-text-on-dark transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none ${
+    className: `w-full rounded-field bg-transparent px-4 py-3 text-body text-text-on-dark transition-colors duration-200 focus-visible:outline-2 motion-reduce:transition-none ${
       error
-        ? "border-2 border-error"
-        : "border border-text-muted-on-dark hover:border-accent"
+        ? "border-2 border-error outline-error focus-visible:outline-offset-0"
+        : "border border-text-muted-on-dark outline-accent hover:border-accent focus-visible:-outline-offset-1"
     }`,
   };
 
