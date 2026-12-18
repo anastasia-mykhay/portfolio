@@ -90,10 +90,13 @@ export default function Home() {
         </div>
       </FirstScreen>
 
-      <ProjectsSection />
-      <HowIWorkSection />
-      <AboutSection />
-      <ContactSection />
+      {/* Одна обгортка потрібна сітці першого екрана (globals.css): hero і решта секцій, рівно два рядки. */}
+      <div>
+        <ProjectsSection />
+        <HowIWorkSection />
+        <AboutSection />
+        <ContactSection />
+      </div>
     </main>
   );
 }
