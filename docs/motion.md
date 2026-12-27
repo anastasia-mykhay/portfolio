@@ -39,6 +39,7 @@ Plays each time the page opens, also after moving between pages through the menu
 | Home | Title lines "I design / AI-assisted / interfaces" → paragraphs → bottom bar. The dots in the bottom bar are static |
 | About | Title lines "I like to / understand / before I design" → portrait (0.55 s) → intro (0.75 s) |
 | Contact | "Let's talk" as one line (the words share a row and would run over each other) → intro |
+| Page not found | Heading as one line → text → buttons |
 | `/work` | "Projects" → the first card |
 | Case page | "Back to projects" fades in → name → subtitle → cover |
 

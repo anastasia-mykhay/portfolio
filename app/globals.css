@@ -225,3 +225,20 @@
 main {
   view-transition-name: none !important;
 }
+
+/*
+  Лише сторінка «не знайдено» (NotFoundSection.tsx): сторінка заввишки щонайменше
+  як вікно, а футер стоїть унизу. Умова про display: none потрібна, бо Next.js
+  не видаляє попередню сторінку, а ховає її.
+*/
+@layer base {
+  body:has(> main[data-fill-window]:not([style*="display: none"])) {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+
+    > main {
+      flex-grow: 1;
+    }
+  }
+}

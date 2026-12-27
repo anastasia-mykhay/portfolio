@@ -1,6 +1,6 @@
 # Shared by all pages
 
-The footer is on every page. The navigation is on every page except the pages of published cases (`/work/[slug]`), which have their own "Back to projects" button (the component `BackToProjects`), see [work.md](work.md). The "not found" page at an address like `/work/…` has the navigation and the footer. At any other unknown address the standard Next.js page is shown without them, as before. Only `app/(site)/layout.tsx` includes them.
+The footer is on every page. The navigation is on every page except the pages of published cases (`/work/[slug]`), which have their own "Back to projects" button (the component `BackToProjects`), see [work.md](work.md). The "not found" page has both. `app/(site)/layout.tsx` includes them, and for unknown addresses `app/global-not-found.tsx`.
 
 Design approved 2026-12-05. 375 has no prefix, 768 is `md:`, 1024 is `lg:`, 1440 is `xl:` (the content stays within `max-w-page`). Side padding is 24 px. Both blocks are dark: background `canvas-dark`.
 
@@ -17,6 +17,19 @@ The title (`title`) and `og:title` are always the same.
 
 - **Description** of all pages except the cases: "I design AI-assisted interfaces. Portfolio of Anastasiya Mykhaylovska."
 - **Shared share image:** `public/og-default.jpg`, 1200 × 630, approved 2026-12-14. `canvas-dark` background, "I design AI-assisted interfaces" in steps as in the hero, with the same thin italic, then four dots in the project colours (Miri, Studio, RentFlow, SeMA) and the name in normal case. It is a ready file: if the hero text, the project colours or their order change, it has to be made again.
+
+## Page not found (404)
+
+Approved 2026-12-27 (layout 1 of three). One look for every unknown address and for drafts.
+
+- Heading (`h1`, `text-display-l`): This page doesn’t exist
+- Text (`text-step`): The link may be out of date, or the address may contain a typo.
+- Buttons: View projects (primary, `/#projects`), Home page (secondary, `/`)
+- Browser tab: "Page not found". For an address under `/work/` the tab keeps the site title.
+
+One dark page with the navigation and the footer, at least as tall as the window, with the footer at the bottom. From 768 two halves, as on Contact: the heading on the left, the text and buttons on the right, with the buttons level with the last line of the heading. Below 768 one column. It enters like the Contact intro: heading, text, buttons.
+
+The content is in `app/(site)/NotFoundSection.tsx`. `app/global-not-found.tsx` shows it for addresses the site does not have (an experimental Next.js option, needed because the project has two root layouts), `app/(site)/not-found.tsx` for drafts and unknown cases.
 
 ## Navigation (id: nav)
 

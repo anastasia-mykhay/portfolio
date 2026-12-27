@@ -97,4 +97,4 @@ Only for the places named here.
 
 ## Later
 
-- The "not found" page is the standard Next.js one, without its own design.
+- The "not found" page: see [layout.md](layout.md), "Page not found".
