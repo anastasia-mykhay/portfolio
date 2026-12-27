@@ -57,14 +57,14 @@ export type Case = {
   slug: string;
   name: string;
   subtitle: string;
-  /** Частини верхнього рядка картки: Concept, формат, рік. Порожніх немає, між ними лише проміжок. */
+  /** Частини верхнього рядка картки: статус (Concept або Live), формат, рік. Порожніх немає, між ними лише проміжок. */
   labels: string[];
   role: string;
   description: string;
   question: string;
   decision: string;
   tags: string[];
-  /** Поле «Project color». За ним картка головної знаходить свій кейс. */
+  /** Поле «Project color». За ним рейка головної фарбує крапку. */
   color: keyof typeof fills;
   /** Повний клас заливки, щоб Tailwind його побачив. */
   fill: string;
@@ -80,6 +80,14 @@ const fills = {
   rentflow: "bg-project-rentflow",
   studio: "bg-project-studio",
   sema: "bg-project-sema",
+  /* Кейс про цей сайт: колір самого сайту, а не проєкту. Виняток лише для нього. */
+  portfolio: "bg-accent",
+};
+
+/** Перше слово верхнього рядка картки: поле «Status». */
+const statusLabels = {
+  concept: "Concept",
+  live: "Live",
 };
 
 /**
@@ -250,9 +258,11 @@ async function readCases(
       slug,
       name: entry.name,
       subtitle: entry.subtitle,
-      labels: ["Concept", entry.format, String(entry.year ?? "")].filter(
-        Boolean,
-      ),
+      labels: [
+        statusLabels[entry.status],
+        entry.format,
+        String(entry.year ?? ""),
+      ].filter(Boolean),
       role: entry.role,
       description: entry.description,
       question: entry.question,

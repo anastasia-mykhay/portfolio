@@ -26,7 +26,7 @@ Shared by all pages: moved to [layout.md](layout.md).
 
 - Headline: I design AI-assisted interfaces
 - Line 1: Turning AI features into screens built around the person using them.
-- Line 2: Four projects, each shown from the first question to the final screens, with the reasoning in between.
+- Line 2: Each project is shown from the first question to the final screens, with the reasoning in between.
 - Label: UI/UX designer · Human–AI interaction
 - Button: Discuss your project, in the top menu from 768; at 375 on the first screen, under the two lines (see [layout.md](layout.md))
 
@@ -36,22 +36,15 @@ The text stays as it is. Only the button is new.
 
 **Visitor question:** What has this designer made?
 
-Four cards in this order: Miri, Studio, RentFlow, SeMA. The order is fixed in the code.
+One card for every published case in Keystatic, in the order of the field "Order on the site" (changed 2026-12-27; planned: Miri, Daylit, Portfolio). A draft has no card. Nothing about the cards is written in the code.
 
-If a project has a published case in Keystatic (found by the field "Project color"; the Studio card is the project Daylit, key `studio`), its card takes from the case: the name, the subtitle, the top line (Concept, format, year), Question, Decision, the tags and the cover with its alt text. The name on the rail comes from the case too. The cover gets `rounded-image` and `shadow-screen` only if the file has no transparency, as on `/work` (the Miri cover is transparent, with its own shadows). A card without a published case keeps its texts and picture from the code. The look of the card is the same either way.
+A card takes from its case: the name, the subtitle, the top line (Status, format, year), Question, Decision, the tags and the cover with its alt text. The name and the dot colour on the rail come from the case too. The cover gets `rounded-image` and `shadow-screen` only if the file has no transparency, as on `/work`. Without a cover the card has only the text.
 
-The top line of a card has three parts side by side, all on the left, 24 px apart, with no number, dot or other sign between them: two phrases and the year, `text-label`, uppercase. The numbers are only on the rail.
+The top line of a card has three parts side by side, all on the left, 24 px apart, with no number, dot or other sign between them: the status (Concept or Live), the format and the year, `text-label`, uppercase. The numbers are only on the rail.
 
-Cards with a published case show Concept, the format and the year from the case (now Miri: Concept, Mobile app, 2026; Daylit: Concept, Web app, 2026). The texts in the code, used without a published case:
+Every card leads to its case page: it has the link "View case" under the tags, and the whole card is the link, with the same look, hover and focus as on `/work` (see [work.md](work.md)).
 
-| Card | First | Second | Year |
-| --- | --- | --- | --- |
-| Miri | Concept | mobile app | 2026 |
-| Studio | Web app | in progress | 2026 |
-| RentFlow | Concept | web app | 2026 |
-| SeMA | Concept | web redesign | 2026 |
-
-A card leads to its case page only if that case is published in Keystatic. The case is found by the field "Project color" (the Studio card is the project Daylit, key `studio`). Such a card has the link "View case" under the tags, and the whole card is the link: the same look, hover and focus as on `/work` (see [work.md](work.md)). Without a published case the card has no link and no "View case". For now Miri and Daylit have one.
+The four dots next to "Projects" and in other places are the site's signature. They keep the four project colours (Miri, Daylit, RentFlow, SeMA) and do not depend on the number of cards. The Portfolio case has the colour of the site itself (`accent`), so it has no dot of its own there.
 
 ## 4. How I work
 

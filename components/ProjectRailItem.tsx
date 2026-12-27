@@ -4,7 +4,7 @@ type ProjectRailItemProps = {
   /** Номер проєкту. Показується щонайменше двома цифрами: 1 стає «01», 10 лишається «10». */
   number: number;
   /** Проєкт, колір якого отримує крапка поточного пункту й пункту під мишею. */
-  project: "miri" | "rentflow" | "studio" | "sema";
+  project: "miri" | "rentflow" | "studio" | "sema" | "portfolio";
   /** Чи цей пункт поточний. Визначає той, хто складає рейку. */
   isCurrent: boolean;
   /** Доступна назва кнопки, наприклад «Go to project 01, Miri». Має містити видимий номер. */
@@ -33,6 +33,11 @@ const dotClasses: Record<
   sema: {
     idle: "text-line group-hover:text-project-sema",
     current: "text-project-sema",
+  },
+  /* Кейс про цей сайт має колір самого сайту. */
+  portfolio: {
+    idle: "text-line group-hover:text-accent",
+    current: "text-accent",
   },
 };
 

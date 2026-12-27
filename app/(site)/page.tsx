@@ -54,7 +54,7 @@ export default function Home() {
                 <Marker variant="hollow" className="text-accent" />
               </span>
               <p className="text-body text-text-muted-on-dark">
-                Four projects, each shown from the first question to the final
+                Each project is shown from the first question to the final
                 screens, with the reasoning in between.
               </p>
             </div>

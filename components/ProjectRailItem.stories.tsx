@@ -20,7 +20,7 @@ const description = `
 | Проп | Тип | Що це |
 | --- | --- | --- |
 | \`number\` | \`number\` | номер проєкту, щонайменше дві цифри: 1 стає «01» |
-| \`project\` | \`"miri" \\| "rentflow" \\| "studio" \\| "sema"\` | колір крапки в current і hover |
+| \`project\` | \`"miri" \\| "rentflow" \\| "studio" \\| "sema" \\| "portfolio"\` | колір крапки в current і hover |
 | \`isCurrent\` | \`boolean\` | чи пункт поточний |
 | \`label\` | \`string\` | доступна назва, наприклад «Go to project 01, Miri» |
 | \`onClick\` | \`() => void\` | що зробити після кліку |
@@ -48,11 +48,11 @@ const description = `
 
 ### Токени
 
-\`text\`, \`text-muted\`, \`line\`, кольори \`project-*\`, \`text-label\`. Крапка це компонент \`Marker\`. Фон \`canvas\` задає батьківський елемент.
+\`text\`, \`text-muted\`, \`line\`, кольори \`project-*\`, \`accent\` (лише кейс про цей сайт), \`text-label\`. Крапка це компонент \`Marker\`. Фон \`canvas\` задає батьківський елемент.
 
 ### Контраст
 
-Номери на \`canvas\` проходять норму 4.5 : 1: \`text-muted\` має 6.81 : 1, \`text\` має 15.49 : 1. Крапки \`line\`, \`project-miri\`, \`project-rentflow\` і \`project-studio\` нижче 3 : 1. Крапка \`project-sema\` вище.
+Номери на \`canvas\` проходять норму 4.5 : 1: \`text-muted\` має 6.81 : 1, \`text\` має 15.49 : 1. Крапки \`line\`, \`project-miri\`, \`project-rentflow\`, \`project-studio\` і \`accent\` нижче 3 : 1. Крапка \`project-sema\` вище.
 
 ### Коли використовувати
 
@@ -85,6 +85,7 @@ const examples = [
   { number: 2, project: "studio", name: "Studio" },
   { number: 3, project: "rentflow", name: "RentFlow" },
   { number: 4, project: "sema", name: "SeMA" },
+  { number: 5, project: "portfolio", name: "Portfolio" },
 ] as const;
 
 /** Пункт прикладу. Клік у прикладах нічого не робить. */
@@ -118,7 +119,7 @@ function DocsPage() {
       <Primary />
       <Controls />
       {/* Unstyled: щоб стилі сторінки docs не змінювали вигляд прикладів. */}
-      <h3>Default і current для чотирьох кольорів</h3>
+      <h3>Default і current для всіх кольорів</h3>
       <p>У кожному рядку ліворуч default, праворуч current.</p>
       <Unstyled>
         <div className="flex flex-col gap-2 bg-canvas p-6">
@@ -146,7 +147,7 @@ const meta = {
     },
     project: {
       control: "select",
-      options: ["miri", "studio", "rentflow", "sema"],
+      options: ["miri", "studio", "rentflow", "sema", "portfolio"],
       description: "Колір проєкту.",
     },
     isCurrent: { control: "boolean", description: "Чи пункт поточний." },

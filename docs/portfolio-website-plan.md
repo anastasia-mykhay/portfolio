@@ -14,7 +14,7 @@ Audience: mainly a client, meaning a business that needs a UI/UX designer for a 
 
 | Page | Address | Purpose | Description |
 | --- | --- | --- | --- |
-| Home | `/` | Shows what I design and my four projects, and invites a client to send a message. | [homepage.md](homepage.md) |
+| Home | `/` | Shows what I design and my projects, and invites a client to send a message. | [homepage.md](homepage.md) |
 | About | `/about` | Shows who I am and how I think, and invites the visitor to get in touch. | [about.md](about.md) |
 | Contact | `/contact` | Lets the visitor write through the form, by email or on LinkedIn. | [contact.md](contact.md) |
 | Projects | `/work` | Lists the published cases from Keystatic. | [work.md](work.md) |

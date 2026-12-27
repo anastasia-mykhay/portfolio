@@ -58,6 +58,24 @@ function renderNode(node: CaseNode, key: number): ReactNode {
           {children}
         </p>
       );
+    case "blockquote":
+      /* Цитата в кейсі це промпт. Лінія, мітка й текст проявляються разом, тому абзаци всередині без своєї появи. */
+      return (
+        <blockquote
+          key={key}
+          data-reveal="row"
+          className={`flex flex-col gap-3 border-l border-text pl-6 ${textWidth}`}
+        >
+          <p className="text-label text-text-muted uppercase">Prompt</p>
+          {node.children.map((child, index) =>
+            typeof child !== "string" && child.name === "p" ? (
+              <p key={index}>{child.children.map(renderNode)}</p>
+            ) : (
+              renderNode(child, index)
+            ),
+          )}
+        </blockquote>
+      );
     case "ul":
       return (
         <ul

@@ -72,6 +72,16 @@ export default config({
           label: "Format",
           description: "What kind of work it was, e.g. Web redesign.",
         }),
+        status: fields.select({
+          label: "Status",
+          description:
+            "The first word above the project name. Concept: a concept project. Live: a real, published website or app.",
+          options: [
+            { label: "Concept", value: "concept" },
+            { label: "Live", value: "live" },
+          ],
+          defaultValue: "concept",
+        }),
         tags: fields.array(
           fields.text({ label: "Tag", validation: { isRequired: true } }),
           {
@@ -104,6 +114,7 @@ export default config({
             { label: "Daylit", value: "studio" },
             { label: "RentFlow", value: "rentflow" },
             { label: "SeMA", value: "sema" },
+            { label: "Portfolio", value: "portfolio" },
           ],
           defaultValue: "miri",
         }),
