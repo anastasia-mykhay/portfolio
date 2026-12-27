@@ -1,0 +1,110 @@
+---
+name: Portfolio
+subtitle: Designed and built with AI
+role: UX/UI designer
+year: 2026
+format: Website
+status: live
+tags:
+  - Visual identity
+  - AI-assisted development
+question: >-
+  How can four unrelated projects share one website and still keep their own
+  identity?
+decision: >-
+  Each project has its own color, and the four colors return across the site as
+  a row of dots that became its signature.
+description: >-
+  My own portfolio website, which I designed and built with Claude Code. The case explains the main design decisions, the options I rejected and the reasons behind them.
+color: portfolio
+cover: /images/work/portfolio/cover.webp
+coverAlt: >-
+  Two views of the portfolio website: the Projects section on a desktop, with four colored dots and the Miri card, and in front of it the first screen on a phone
+ogImage: /images/work/portfolio/ogImage.png
+order: 3
+draft: true
+---
+## From Figma to a working site
+
+This is my own portfolio, a project I designed and built during AI UI/UX Engineering, an eight-week course. Until then, my work had ended in Figma, and I had never built a website.
+
+I was responsible for the concept, the visual direction and every design decision. Claude Code wrote the code from my instructions.
+
+The home page came first. I described my vision to Claude, compared about five variations at a time and explained which parts to keep, change or combine. The result was a single HTML prototype that set the direction for the other pages.
+
+## Four dots as a signature
+
+Color was assigned to the projects before it was used anywhere else. The dots grew out of that: one for each project, repeated on the opening screen, beside the Projects heading and on the button that leads back from a case study.
+
+An earlier footer carried the same four colors as a continuous line. Side by side they blended into a gradient, so the reference to four separate projects disappeared and only decoration remained. The line was also too harsh for the layout, so I removed it and kept the dots.
+
+![Above, an earlier footer with a thin line that blends the four project colors. Below, the four separate dots in three places: beside the job title, next to the Projects heading and on the Back to projects button](/images/work/portfolio/portfolio-dots.webp)
+
+## An accent that stays in the background
+
+My original palette consisted of the four project colors and had none for actions, such as the main button.
+
+I started with lilac. On finished pages it competed with the projects: their colors are muted and mostly warm, while the lilac was cool and more saturated than any of them. I compared several soft greens and settled on moss, which is close to the project palette in tone and still marks the main action clearly.
+
+![The first screen of the website in two versions. Left, the main button and small details are lilac. Right, they are moss green](/images/work/portfolio/portfolio-accent.webp)
+
+## A contact page held together by spacing
+
+Two of the first three layouts for the Contact page alternated light and dark areas, which broke a short page into unrelated parts. The third was entirely dark, but it placed ruled contact details beside the outlined form fields. The two sets of lines clashed, and the columns looked unbalanced.
+
+In the final layout, a single thin line sits below the heading and spacing separates the rest.
+
+![Four Contact page layouts. In the top row, two split into light and dark areas and one all dark with dividers beside the form. Below, the final dark page with one thin line under the heading](/images/work/portfolio/portfolio-contact.webp)
+
+## Directing the build
+
+I planned larger changes in one conversation and sent them as written briefs to another, which worked on the code.
+
+### Opening a case study
+
+> Change only the top of the case page. Remove the line with the format, Concept and the year, and the tags. The "Back to projects" button, the name, the subtitle and the cover stay. […]
+
+The opening became calmer, but the section below now looked unbalanced: the Question and the Decision stood side by side, and the Decision was roughly three times longer. I stacked them, so the answer follows the question.
+
+![The top of the Miri case page in two versions. Left, with the format, year and tags. Right, with only the name, subtitle and cover, centered in their halves](/images/work/portfolio/portfolio-case-top.webp)
+
+### Labeling the project cards
+
+> Change only the top line of the project cards on the home page. Remove the number (01, 02…) from the card […]. Remove the dots between the words. Instead, place two parts side by side, both on the left: the phrase and the year, separated only by a 24 px gap.
+
+The label now reads as two plain facts, and I applied the same treatment to the project cards on the other pages.
+
+## Equal in code, uneven on screen
+
+"How I work" presents four steps in a row. Claude gave the four columns equal widths, which was correct by measurement and wrong to the eye: the texts differed in length, so the gap after the first step looked far wider than the others.
+
+Each column now takes its width from its text, every step has exactly three lines, and the visible gaps are equal.
+
+![The How I work section in two versions. Above, four columns of equal width with uneven gaps between the texts. Below, the current section with equal gaps](/images/work/portfolio/portfolio-how-i-work.webp)
+
+## Beyond the finished projects
+
+The first plan consisted of a home page and four case studies. Each project card already carried a Question and a Decision, so the thinking behind a project was visible before anyone opened it.
+
+As the site took shape, I wanted visitors to see how I work beyond the finished projects. I added "How I work", a section on my process, and an About page that explains how I approach design. The site also gained a Contact page with a form, while two of the four planned case studies are published so far.
+
+## The result
+
+The site is live, and I can edit and extend the case studies without touching the code. I reviewed every page myself at four widths, from 375 to 1440 px.
+
+## Learning to defend a decision
+
+Working with Claude Code taught me to explain my design decisions. With several options in front of me, having a preference was not enough: I had to say what worked, what did not, and why. On the Contact page, for example, I kept the dark background of one layout and rejected its dividers because they clashed with the form.
+
+The clearer my reasoning became, the easier it was to direct the next version and recognize the strongest option. I now start by describing the overall vision and then work through the details, since they are what unify the pages and make the site feel like mine.
+
+### Stack
+
+- **Design and planning:** Claude, for visual variations and written briefs
+- **Development:** Claude Code, with Next.js, React and TypeScript
+- **Styling:** Tailwind CSS, with design tokens for color, type and spacing
+- **Components:** Storybook, to review each one and its states
+- **Content:** Keystatic, to edit and publish case studies without code
+- **Motion:** GSAP
+- **Contact form:** Resend, for email delivery
+- **Hosting:** Vercel
